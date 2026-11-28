@@ -1,1 +1,317 @@
 @import "tailwindcss";
+
+@theme {
+  /* Core Brand Sage & Forest Palette */
+  --color-brand-50: #F4F7F5;
+  --color-brand-100: #E6ECE8;
+  --color-brand-200: #CAD8CF;
+  --color-brand-300: #A6BFB0;
+  --color-brand-400: #72A28D;
+  --color-brand-500: #527D66;
+  --color-brand-600: #3D624F;
+  --color-brand-700: #2A4A3B;
+  --color-brand-800: #1D352A;
+  --color-brand-900: #14251D;
+  --color-brand-950: #0E1D18;
+
+  /* Terracotta & Sand Warm Accents */
+  --color-terracotta-50: #FFF7F4;
+  --color-terracotta-100: #FFECE4;
+  --color-terracotta-200: #F5DACF;
+  --color-terracotta-300: #ECBBA8;
+  --color-terracotta-400: #DF9477;
+  --color-terracotta-500: #E07A5F;
+  --color-terracotta-600: #C76348;
+
+  --color-sand-50: #FAF8F5;
+  --color-sand-100: #F5EFEB;
+  --color-sand-200: #ECE2DA;
+  --color-sand-300: #DECFC2;
+
+  /* Earth Wellness Palette (Approach 3) */
+  --color-earth-50: #F8F9F6;
+  --color-earth-100: #EFF3EE;
+  --color-earth-200: #DDE6DC;
+  --color-earth-300: #B9CCC7;
+  --color-earth-400: #7B9B88;
+  --color-earth-500: #476856;
+  --color-earth-600: #345242;
+  --color-earth-700: #2A4336;
+  --color-earth-800: #1F3229;
+  --color-earth-900: #15221C;
+
+  /* Approach 1 Midnight & Approach 2 Violet */
+  --color-midnight: #0b0f17;
+  --color-midnight-surface: #131b26;
+  --color-midnight-light: #1b2535;
+  --color-portal-50: #f5f3ff;
+  --color-portal-100: #ede9fe;
+  --color-portal-200: #ddd6fe;
+  --color-portal-500: #8b5cf6;
+  --color-portal-600: #7c3aed;
+  --color-portal-700: #6d28d9;
+
+  /* Material 3 Wellness Design Tokens (Chores, Goals, Life Goals, Media, Messaging, Sponsors) */
+  --color-surface-bright: #faf9f6;
+  --color-surface: #faf9f6;
+  --color-surface-dim: #dbdad7;
+  --color-surface-variant: #e3e2df;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f4f3f0;
+  --color-surface-container: #efeeeb;
+  --color-surface-container-high: #e9e8e5;
+  --color-surface-container-highest: #e3e2df;
+  --color-surface-tint: #476556;
+  --color-background: #faf9f6;
+  --color-on-surface: #1a1c1a;
+  --color-on-surface-variant: #424844;
+  --color-on-background: #1a1c1a;
+  --color-inverse-surface: #2f312f;
+  --color-inverse-on-surface: #f2f1ee;
+  --color-outline: #727974;
+  --color-outline-variant: #c2c8c2;
+
+  --color-primary: #042217;
+  --color-primary-container: #1b382b;
+  --color-on-primary: #ffffff;
+  --color-on-primary-container: #82a291;
+  --color-primary-fixed: #c9ead7;
+  --color-primary-fixed-dim: #adcebc;
+  --color-on-primary-fixed: #022015;
+  --color-on-primary-fixed-variant: #304d3f;
+  --color-inverse-primary: #adcebc;
+
+  --color-secondary: #38684f;
+  --color-secondary-container: #b7ebcc;
+  --color-on-secondary: #ffffff;
+  --color-on-secondary-container: #3c6c53;
+  --color-secondary-fixed: #baeecf;
+  --color-secondary-fixed-dim: #9fd2b3;
+  --color-on-secondary-fixed: #002112;
+  --color-on-secondary-fixed-variant: #1f4f38;
+
+  --color-tertiary: #3e0c00;
+  --color-tertiary-container: #5e1d07;
+  --color-on-tertiary: #ffffff;
+  --color-on-tertiary-container: #e18164;
+  --color-tertiary-fixed: #ffdbd0;
+  --color-tertiary-fixed-dim: #ffb59f;
+  --color-on-tertiary-fixed: #3a0a00;
+  --color-on-tertiary-fixed-variant: #793019;
+
+  /* Spacing tokens */
+  --spacing-space-lg: 1.5rem;
+  --spacing-space-xl: 2.25rem;
+  --spacing-gutter: 1rem;
+  --spacing-space-md: 1rem;
+  --spacing-space-sm: 0.5rem;
+  --spacing-space-xs: 0.25rem;
+  --spacing-margin: 1.25rem;
+
+  /* Font families */
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-serif: "Source Serif 4", "Playfair Display", Georgia, serif;
+  --font-newsreader: "Newsreader", Georgia, serif;
+  --font-signature: "Caveat", cursive;
+
+  /* Shadows */
+  --shadow-soft: 0 4px 20px -2px rgba(42, 74, 59, 0.06), 0 2px 6px -1px rgba(0, 0, 0, 0.02);
+  --shadow-card: 0 8px 30px rgba(26, 46, 36, 0.05);
+  --shadow-elevated: 0 14px 34px -4px rgba(29, 53, 42, 0.12);
+}
+
+@layer base {
+  body {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* Custom typography utility classes matching Stitch M3 specs */
+.font-headline-xl-mobile {
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 26px;
+  line-height: 34px;
+  font-weight: 600;
+}
+.font-headline-lg-mobile {
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+}
+.font-headline-md {
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 600;
+}
+.font-title-md {
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+}
+.font-body-lg {
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+}
+.font-body-md {
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+}
+.font-body-sm {
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 400;
+}
+.font-label-md {
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.04em;
+  font-weight: 600;
+}
+.font-label-sm {
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: 11px;
+  line-height: 14px;
+  letter-spacing: 0.06em;
+  font-weight: 700;
+}
+
+.signature-font {
+  font-family: "Caveat", cursive;
+}
+
+.font-serif-title {
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+.font-newsreader {
+  font-family: "Newsreader", Georgia, serif;
+}
+
+/* Custom decorative classes from Stitch designs */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.sunburst-gradient {
+  background: radial-gradient(circle at 50% 120%, rgba(245, 178, 127, 0.28) 0%, rgba(230, 236, 232, 0.1) 70%, transparent 100%);
+}
+
+.badge-ring {
+  background: conic-gradient(#3D624F 0% 72%, #E2ECE5 72% 100%);
+}
+
+.bg-ambient-mesh {
+  background-color: #080c13;
+  background-image:
+    radial-gradient(circle at 10% 15%, rgba(56, 189, 248, 0.08) 0%, transparent 45%),
+    radial-gradient(circle at 90% 40%, rgba(168, 85, 247, 0.09) 0%, transparent 50%),
+    radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.06) 0%, transparent 50%);
+}
+
+.glass-card-dark {
+  background: linear-gradient(135deg, rgba(23, 32, 48, 0.72) 0%, rgba(14, 21, 33, 0.82) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5), inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+}
+
+.hero-glow-ring {
+  box-shadow: 0 0 35px -5px rgba(56, 189, 248, 0.25), inset 0 0 20px rgba(56, 189, 248, 0.15);
+}
+
+.text-glow-cyan {
+  text-shadow: 0 0 15px rgba(56, 189, 248, 0.5);
+}
+
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  line-height: 1;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.material-symbols-filled {
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+/* Custom Range Slider for Daily Check-In */
+input[type="range"].checkin-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  background: transparent;
+}
+input[type="range"].checkin-range::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 8px;
+  cursor: pointer;
+  background: #E5EDE8;
+  border-radius: 9999px;
+}
+input[type="range"].checkin-range::-webkit-slider-thumb {
+  height: 24px;
+  width: 24px;
+  border-radius: 50%;
+  background: #244238;
+  cursor: pointer;
+  -webkit-appearance: none;
+  margin-top: -8px;
+  box-shadow: 0 2px 8px rgba(36, 66, 56, 0.25), 0 0 0 4px #FFFFFF;
+  transition: transform 0.15s ease;
+}
+
+/* Screen Transition Animations */
+@keyframes animPush {
+  from { opacity: 0; transform: translateX(24px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes animPushBack {
+  from { opacity: 0; transform: translateX(-24px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes animSlideUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes animFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.screen-enter-push {
+  animation: animPush 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.screen-enter-push_back {
+  animation: animPushBack 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.screen-enter-slide_up {
+  animation: animSlideUp 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.screen-enter-none {
+  animation: animFade 120ms ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .screen-enter-push,
+  .screen-enter-push_back,
+  .screen-enter-slide_up,
+  .screen-enter-none {
+    animation: none;
+  }
+}

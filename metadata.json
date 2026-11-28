@@ -1,6 +1,6 @@
 {
-  "name": "",
-  "description": "",
+  "name": "Dry Ground Recovery",
+  "description": "Men's sober living resident portal for Dry Ground Recovery in Nashville, TN — tracking sobriety milestones, intake & house rules, local AA/NA/CA meetings, daily check-ins, community chores, recovery audio, and sponsor connections.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
