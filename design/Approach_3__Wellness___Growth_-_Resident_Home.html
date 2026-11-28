@@ -1,0 +1,415 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport">
+<title>Dry Ground Recovery - Resident Wellness</title>
+<!-- Tailwind CSS v3 with plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Custom Configuration -->
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            earth: {
+              50: '#F8F9F6',
+              100: '#EFF3EE',
+              200: '#DDE6DC',
+              300: '#B9CCC7',
+              400: '#7B9B88',
+              500: '#476856',
+              600: '#345242',
+              700: '#2A4336',
+              800: '#1F3229',
+              900: '#15221C'
+            },
+            terracotta: {
+              50: '#FDF7F4',
+              100: '#FAEDE7',
+              200: '#F5DACF',
+              300: '#ECBBA8',
+              400: '#DF9477',
+              500: '#CE6C49',
+              600: '#B45331'
+            },
+            sand: {
+              50: '#FAF8F5',
+              100: '#F3EFE9',
+              200: '#E7DFD4'
+            }
+          },
+          fontFamily: {
+            serif: ['Georgia', 'Cambria', 'serif'],
+            sans: ['-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+<!-- Typography & Layout Styles -->
+<style data-purpose="custom-typography">
+    .font-serif-title {
+      font-family: 'Georgia', 'Playfair Display', serif;
+    }
+    .safe-top {
+      padding-top: env(safe-area-inset-top, 20px);
+    }
+    .safe-bottom {
+      padding-bottom: env(safe-area-inset-bottom, 20px);
+    }
+  </style>
+<!-- Visual Effects & Atmosphere -->
+<style data-purpose="visual-effects">
+    .glass-card {
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .card-subtle-shadow {
+      box-shadow: 0 4px 20px -2px rgba(42, 67, 54, 0.05), 0 2px 6px -1px rgba(0, 0, 0, 0.02);
+    }
+    .gentle-border {
+      border: 1px solid rgba(221, 230, 220, 0.7);
+    }
+    /* Hide scrollbar for clean app experience */
+    ::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+</head>
+<body class="bg-sand-50 text-earth-900 font-sans antialiased min-h-screen flex justify-center selection:bg-terracotta-200" data-__gcrweb-annotatedpagecontent-processed="2D3B44FB8E31BC62CC238B94DA14A59B">
+<!-- Mobile Viewport Container (iOS Form Factor Frame) -->
+<div class="w-full max-w-[430px] min-h-screen flex flex-col bg-sand-50 relative pb-28 shadow-2xl overflow-x-hidden">
+<!-- BEGIN: TopBar -->
+<header class="sticky top-0 z-40 bg-sand-50/90 backdrop-blur-md safe-top px-5 pt-3 pb-3 border-b border-earth-200/50" data-purpose="top-navigation">
+<div class="flex items-center justify-between">
+<!-- Left: Brand Logo & Title -->
+<div class="flex items-center gap-2.5">
+<img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOi7ZDVrSEEK8TU2cTtxwD4GTzRd20XDm2oAysJi2GNwe-uenMlz8_lzAMB0S-jDWMvcDISxwBC3_C3w35lgIogxmaml16AesohkgXS0ZNLcqym68nt6WysfkQloiA_oc9yH_Prk2jDlGpDhSzg6oE8M0SNmkfSx5mbwD-qcnPw18f8ZfsIKS0ZhWBy8Q5WxvSTxnf4nSs8F0mj9XljVNWOjStDxfH9Jk-LvYJ9M5Hq0aCJZ8Al93u" alt="Dry Ground Recovery Logo" class="w-9 h-9 object-contain rounded-lg border border-earth-200/80 shadow-sm">
+<div>
+<div class="text-[14px] font-bold tracking-tight text-earth-800 leading-tight uppercase">Dry Ground</div>
+<div class="text-[10px] font-medium tracking-wider text-earth-500 uppercase">Recovery Housing</div>
+</div>
+</div>
+<!-- Right: Actions (Notification & User Profile) -->
+<div class="flex items-center gap-2.5">
+<!-- Notification Bell with Warm Dot -->
+<button aria-label="Notifications" class="relative w-9 h-9 rounded-full bg-white flex items-center justify-center border border-earth-200 text-earth-700 hover:bg-earth-50 transition active:scale-95 shadow-sm" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+<path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+</svg>
+<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-terracotta-500 ring-2 ring-white"></span>
+</button>
+<!-- User Profile Avatar Pill -->
+<button aria-label="Profile Account" class="w-9 h-9 rounded-full bg-earth-200/80 p-0.5 border border-earth-300 flex items-center justify-center text-earth-700 hover:ring-2 hover:ring-earth-400 transition active:scale-95" type="button">
+<span class="text-xs font-semibold text-earth-800">JD</span>
+</button>
+</div>
+</div>
+</header>
+<!-- END: TopBar -->
+<!-- BEGIN: MainContent -->
+<main class="px-5 pt-4 space-y-6 flex-1">
+<!-- BEGIN: HeroGreeting -->
+<section class="relative rounded-3xl overflow-hidden bg-gradient-to-b from-[#e3ece4] via-[#f1eee6] to-[#fbf8f3] border border-earth-200/80 p-5 shadow-sm" data-purpose="greeting-banner">
+<!-- Subtle Landscape & Sunrise Illustration SVG -->
+<div class="absolute -right-4 -bottom-2 pointer-events-none opacity-85 w-48 h-32">
+<svg class="w-full h-full" fill="none" viewBox="0 0 200 130">
+<!-- Dawn Sun -->
+<circle cx="140" cy="55" fill="#FAD1B5" r="28"></circle>
+<!-- Soft Sun Rays -->
+<line stroke="#F6BD94" stroke-linecap="round" stroke-width="2.5" x1="140" x2="140" y1="18" y2="10"></line>
+<line stroke="#F6BD94" stroke-linecap="round" stroke-width="2.5" x1="168" x2="174" y1="28" y2="22"></line>
+<line stroke="#F6BD94" stroke-linecap="round" stroke-width="2.5" x1="112" x2="106" y1="28" y2="22"></line>
+<!-- Layered Misty Hills -->
+<path d="M20 130 C70 90, 130 95, 200 130 Z" fill="#B3CBBC" fill-opacity="0.5"></path>
+<path d="M60 130 C120 80, 160 100, 220 130 Z" fill="#88A893" fill-opacity="0.6"></path>
+<path d="M-10 130 C50 105, 110 105, 180 130 Z" fill="#587A67" fill-opacity="0.75"></path>
+</svg>
+</div>
+<div class="relative z-10 max-w-[270px]">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/70 border border-earth-200 text-earth-700 text-[11px] font-medium mb-2.5">
+<span class="w-1.5 h-1.5 rounded-full bg-terracotta-500"></span>
+            Today’s Focus • Nashville
+          </span>
+<h1 class="font-serif-title text-2xl leading-tight font-normal text-earth-900">
+            Good morning, <br><span class="font-semibold italic text-earth-800">Jordan.</span>
+</h1>
+<p class="text-xs text-earth-600 mt-2 font-normal leading-relaxed">
+            Keep going. Recovery is a journey, not a race. One breath, one step at a time.
+          </p>
+</div>
+</section>
+<!-- END: HeroGreeting -->
+<!-- BEGIN: MilestoneAndStats -->
+<section class="space-y-3" data-purpose="recovery-metrics">
+<!-- Milestone Circular Tracker Feature Card -->
+<div class="bg-white rounded-3xl p-5 border border-earth-200/80 card-subtle-shadow flex items-center justify-between gap-4">
+<!-- Circular Progress Ring -->
+<div class="relative w-28 h-28 flex-shrink-0 flex items-center justify-center">
+<svg class="w-28 h-28 -rotate-90 transform" viewBox="0 0 100 100">
+<!-- Background Ring -->
+<circle cx="50" cy="50" fill="transparent" r="40" stroke="#EFF3EE" stroke-width="8"></circle>
+<!-- Progress Arc (approx 75% complete for visual balance) -->
+<circle cx="50" cy="50" fill="transparent" r="40" stroke="#476856" stroke-dasharray="251.2" stroke-dashoffset="65" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<!-- Circular Center Content -->
+<div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+<span class="text-2xl font-bold tracking-tight text-earth-800 leading-none">34</span>
+<span class="text-[10px] font-medium text-earth-600 mt-0.5 tracking-tight uppercase">Days Clean</span>
+</div>
+</div>
+<!-- Milestones Reflection Message -->
+<div class="flex-1 pr-1">
+<div class="flex items-center gap-1.5 text-earth-600 text-xs font-medium mb-1">
+<!-- Leaf Icon -->
+<svg class="w-3.5 h-3.5 text-earth-500" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24">
+<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+<path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+</svg>
+<span>Keep moving forward</span>
+</div>
+<p class="text-xs text-earth-700 leading-snug">
+              Progress is progress. You are 7 days away from your <strong class="text-earth-900 font-semibold">40-Day Oak Milestone</strong>.
+            </p>
+<div class="mt-3 flex items-center gap-2">
+<span class="text-[11px] font-semibold text-earth-600 bg-earth-50 px-2 py-0.5 rounded-md border border-earth-200">
+                Phase 1 Resident
+              </span>
+</div>
+</div>
+</div>
+<!-- Metric Stat Cards Grid -->
+<div class="grid grid-cols-2 gap-3">
+<!-- Stat 1: 12 Steps Progress -->
+<div class="bg-white rounded-2xl p-4 border border-earth-200/80 card-subtle-shadow flex flex-col justify-between">
+<div class="flex items-center justify-between mb-2">
+<div class="w-8 h-8 rounded-xl bg-earth-100 flex items-center justify-center text-earth-700">
+<!-- Target / Discernment Icon -->
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<circle cx="12" cy="12" r="10"></circle>
+<circle cx="12" cy="12" r="6"></circle>
+<circle cx="12" cy="12" r="2"></circle>
+</svg>
+</div>
+<span class="text-[10px] font-semibold text-earth-500 uppercase tracking-wide">Program</span>
+</div>
+<div>
+<div class="text-lg font-bold text-earth-900">Step 4</div>
+<div class="text-xs text-earth-500">(12 Steps Study)</div>
+</div>
+</div>
+<!-- Stat 2: Goal Alignment -->
+<div class="bg-white rounded-2xl p-4 border border-earth-200/80 card-subtle-shadow flex flex-col justify-between">
+<div class="flex items-center justify-between mb-2">
+<div class="w-8 h-8 rounded-xl bg-terracotta-100 flex items-center justify-center text-terracotta-600">
+<!-- Uplift Trend Icon -->
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<line x1="18" x2="18" y1="20" y2="10"></line>
+<line x1="12" x2="12" y1="20" y2="4"></line>
+<line x1="6" x2="6" y1="20" y2="14"></line>
+</svg>
+</div>
+<span class="text-[10px] font-semibold text-terracotta-600 uppercase tracking-wide">Status</span>
+</div>
+<div>
+<div class="text-lg font-bold text-earth-900">On Track</div>
+<div class="text-xs text-earth-500">Your Goals • 100%</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: MilestoneAndStats -->
+<!-- BEGIN: AiRecoveryCompanion -->
+<section data-purpose="ai-recovery-companion">
+<div class="group relative overflow-hidden rounded-2xl bg-gradient-to-r from-earth-700 to-earth-800 text-white p-4 shadow-md transition hover:shadow-lg">
+<!-- Subtle Glow Overlay -->
+<div class="absolute -right-10 -bottom-10 w-32 h-32 bg-earth-500/30 rounded-full blur-2xl"></div>
+<div class="relative z-10 flex items-start justify-between gap-3">
+<div class="flex gap-3">
+<!-- AI Sparkle Icon -->
+<div class="w-10 h-10 rounded-xl bg-white/10 backdrop-blur-md flex items-center justify-center text-terracotta-200 flex-shrink-0 border border-white/15">
+<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+<path d="M12 2L14.2 8.3L20.5 10.5L14.2 12.7L12 19L9.8 12.7L3.5 10.5L9.8 8.3L12 2Z"></path>
+</svg>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<h2 class="text-sm font-semibold tracking-tight text-white">Your Recovery Companion</h2>
+<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-white/20 text-earth-100 tracking-wide uppercase">AI</span>
+</div>
+<p class="text-xs text-earth-200/90 mt-1 leading-snug">
+                  Personalized 24/7 support, check-ins, cravings tools &amp; reflection guidance.
+                </p>
+</div>
+</div>
+<!-- Action Arrow Button -->
+<button aria-label="Open Recovery Companion" class="mt-1 w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-white border border-white/20 group-hover:bg-white group-hover:text-earth-800 transition" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24">
+<polyline points="9 18 15 12 9 6"></polyline>
+</svg>
+</button>
+</div>
+<!-- Quick Suggestion Chip -->
+<div class="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between text-[11px] text-earth-200">
+<span>“How can I manage evening anxiety today?”</span>
+<span class="text-terracotta-200 font-medium hover:underline cursor-pointer">Chat now →</span>
+</div>
+</div>
+</section>
+<!-- END: AiRecoveryCompanion -->
+<!-- BEGIN: TodayInYourRecovery -->
+<section class="space-y-3" data-purpose="daily-recovery-actions">
+<div class="flex items-center justify-between">
+<h2 class="text-sm font-bold uppercase tracking-wider text-earth-800">Today in Your Recovery</h2>
+<span class="text-xs text-earth-500 font-medium">3 Pending</span>
+</div>
+<div class="space-y-2.5">
+<!-- Item 1: Daily Devotional -->
+<article class="bg-white rounded-2xl p-3.5 border border-earth-200/80 card-subtle-shadow flex items-center justify-between gap-3 hover:border-earth-300 transition cursor-pointer">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-terracotta-50 border border-terracotta-200 flex items-center justify-center text-terracotta-600">
+<!-- Warm Sun / Devotional Icon -->
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<circle cx="12" cy="12" r="4"></circle>
+<path d="M12 2v2"></path>
+<path d="M12 20v2"></path>
+<path d="m4.93 4.93 1.41 1.41"></path>
+<path d="m17.66 17.66 1.41 1.41"></path>
+<path d="M2 12h2"></path>
+<path d="M20 12h2"></path>
+<path d="m6.34 17.66-1.41 1.41"></path>
+<path d="m19.07 4.93-1.41 1.41"></path>
+</svg>
+</div>
+<div>
+<h3 class="text-sm font-semibold text-earth-900 leading-tight">Daily Devotional</h3>
+<p class="text-xs text-earth-500 mt-0.5">A new calm reflection for today</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-terracotta-500"></span>
+<svg class="w-4 h-4 text-earth-400" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<polyline points="9 18 15 12 9 6"></polyline>
+</svg>
+</div>
+</article>
+<!-- Item 2: 12 Steps Study -->
+<article class="bg-white rounded-2xl p-3.5 border border-earth-200/80 card-subtle-shadow flex items-center justify-between gap-3 hover:border-earth-300 transition cursor-pointer">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-earth-100 border border-earth-200 flex items-center justify-center text-earth-700">
+<!-- Book / Study Icon -->
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+<path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+</svg>
+</div>
+<div>
+<h3 class="text-sm font-semibold text-earth-900 leading-tight">12 Steps</h3>
+<p class="text-xs text-earth-500 mt-0.5">Read, learn, and work Step 4 exercises</p>
+</div>
+</div>
+<svg class="w-4 h-4 text-earth-400" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<polyline points="9 18 15 12 9 6"></polyline>
+</svg>
+</article>
+<!-- Item 3: Meetings Near You -->
+<article class="bg-white rounded-2xl p-3.5 border border-earth-200/80 card-subtle-shadow flex items-center justify-between gap-3 hover:border-earth-300 transition cursor-pointer">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-sand-100 border border-earth-200 flex items-center justify-center text-earth-700">
+<!-- Compass / Location Heart Icon -->
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
+</svg>
+</div>
+<div>
+<h3 class="text-sm font-semibold text-earth-900 leading-tight">Meetings Near You</h3>
+<p class="text-xs text-earth-500 mt-0.5">AA • NA • CA • 7:00 PM West End</p>
+</div>
+</div>
+<svg class="w-4 h-4 text-earth-400" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<polyline points="9 18 15 12 9 6"></polyline>
+</svg>
+</article>
+</div>
+</section>
+<!-- END: TodayInYourRecovery -->
+<!-- BEGIN: CalmingQuoteCard -->
+<section class="pt-2" data-purpose="mindful-quote-card">
+<div class="relative overflow-hidden rounded-2xl bg-earth-100/70 border border-earth-200/90 p-5 text-center">
+<div class="text-earth-400 mb-2 flex justify-center">
+<!-- Calming Double Quote Icon -->
+<svg class="w-6 h-6 opacity-75" fill="currentColor" viewBox="0 0 24 24">
+<path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"></path>
+</svg>
+</div>
+<blockquote class="font-serif-title text-base italic text-earth-800 leading-relaxed">
+            “One step at a time, one day at a time.”
+          </blockquote>
+<p class="text-[11px] uppercase tracking-wider text-earth-500 font-semibold mt-2">
+            Dry Ground Daily Anchor
+          </p>
+</div>
+</section>
+<!-- END: CalmingQuoteCard -->
+</main>
+<!-- END: MainContent -->
+<!-- BEGIN: BottomTabBar -->
+<nav class="fixed bottom-0 left-0 right-0 max-w-[430px] mx-auto bg-white/95 backdrop-blur-lg border-t border-earth-200 safe-bottom px-4 pt-2 pb-2 z-50 flex items-center justify-around shadow-lg" data-purpose="bottom-tab-bar">
+<!-- Tab 1: Home (Active) -->
+<a aria-label="Home" class="flex flex-col items-center gap-1 py-1 px-3 text-earth-700 font-semibold" href="#home">
+<div class="w-6 h-6 flex items-center justify-center text-earth-700">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24">
+<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+<polyline points="9 22 9 12 15 12 15 22"></polyline>
+</svg>
+</div>
+<span class="text-[11px] leading-none">Home</span>
+</a>
+<!-- Tab 2: Growth -->
+<a aria-label="Growth" class="flex flex-col items-center gap-1 py-1 px-3 text-earth-500 hover:text-earth-800 transition" href="#growth">
+<div class="w-6 h-6 flex items-center justify-center">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+</svg>
+</div>
+<span class="text-[11px] leading-none font-medium">Growth</span>
+</a>
+<!-- Tab 3: Floating Organic Center Action (Check-in / Reflection) -->
+<div class="relative -top-3 flex flex-col items-center">
+<button aria-label="Daily Check-in or Log" class="w-12 h-12 rounded-full bg-earth-600 text-white flex items-center justify-center shadow-lg shadow-earth-700/30 border-2 border-white hover:bg-earth-700 active:scale-95 transition" type="button">
+<!-- Sparkle / Plus Icon -->
+<svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+<path d="M12 2L14 8L20 10L14 12L12 18L10 12L4 10L10 8L12 2Z"></path>
+</svg>
+</button>
+</div>
+<!-- Tab 4: Community -->
+<a aria-label="Community" class="flex flex-col items-center gap-1 py-1 px-3 text-earth-500 hover:text-earth-800 transition" href="#community">
+<div class="w-6 h-6 flex items-center justify-center">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+<circle cx="9" cy="7" r="4"></circle>
+<path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+<path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+</svg>
+</div>
+<span class="text-[11px] leading-none font-medium">Community</span>
+</a>
+<!-- Tab 5: More / Menu -->
+<a aria-label="More" class="flex flex-col items-center gap-1 py-1 px-3 text-earth-500 hover:text-earth-800 transition" href="#more">
+<div class="w-6 h-6 flex items-center justify-center">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<line x1="4" x2="20" y1="12" y2="12"></line>
+<line x1="4" x2="20" y1="6" y2="6"></line>
+<line x1="4" x2="20" y1="18" y2="18"></line>
+</svg>
+</div>
+<span class="text-[11px] leading-none font-medium">More</span>
+</a>
+</nav>
+<!-- END: BottomTabBar -->
+</div>
+
+
+</body></html>

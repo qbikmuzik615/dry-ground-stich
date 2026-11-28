@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Dry Ground Recovery - Resident Dashboard</title>
+<!-- Tailwind CSS CDN with Plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Plus Jakarta Sans & Inter for clean wellness aesthetic -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Playfair+Display:ital,wght@0,600;1,500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#F4F7F5',
+              100: '#E6ECE8',
+              200: '#CAD8CF',
+              300: '#A6BFB0',
+              500: '#527D66',
+              600: '#3D624F',
+              700: '#2A4A3B',
+              800: '#1D352A',
+              900: '#14251D',
+            },
+            terracotta: {
+              50: '#FFF7F4',
+              100: '#FFECE4',
+              500: '#E07A5F',
+              600: '#C76348'
+            },
+            sand: {
+              50: '#FAF8F5',
+              100: '#F5EFEB',
+              200: '#ECE2DA',
+              300: '#DECFC2'
+            },
+            calmSage: '#EBF1ED'
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif']
+          },
+          boxShadow: {
+            'soft': '0 4px 20px -2px rgba(42, 74, 59, 0.06), 0 2px 6px -1px rgba(0, 0, 0, 0.02)',
+            'card': '0 8px 30px rgba(26, 46, 36, 0.05)',
+            'elevated': '0 14px 34px -4px rgba(29, 53, 42, 0.12)'
+          }
+        }
+      }
+    }
+  </script>
+<!-- BEGIN: Custom Style Definitions -->
+<style data-purpose="base-theme">
+    body {
+      background-color: #ECEFE8;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* Smooth custom scrollbar for mobile container */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<style data-purpose="layout-decorations">
+    .sunburst-gradient {
+      background: radial-gradient(circle at 50% 120%, rgba(245, 178, 127, 0.28) 0%, rgba(230, 236, 232, 0.1) 70%, transparent 100%);
+    }
+    .badge-ring {
+      background: conic-gradient(#3D624F 0% 72%, #E2ECE5 72% 100%);
+    }
+  </style>
+<!-- END: Custom Style Definitions -->
+<meta content="mobile_tab" name="shell-type"/><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="flex justify-center items-center min-h-screen p-0 sm:py-6 text-slate-800 antialiased selection:bg-brand-500 selection:text-white" data-__gcrweb-annotatedpagecontent-processed="2D3B44FB8E31BC62CC238B94DA14A59B">
+<!-- BEGIN: MobileDeviceFrame -->
+<main class="w-full max-w-[430px] bg-[#FAF8F5] min-h-screen sm:min-h-[920px] sm:max-h-[932px] sm:rounded-[48px] sm:shadow-2xl overflow-hidden flex flex-col relative border-0 sm:border-[8px] border-slate-900/90 shadow-2xl"><div class="flex flex-col w-full pb-12 select-none">
+<!-- Top Navigation & Context Bar -->
+<div class="w-full px-margin pt-3 pb-4 bg-surface-container-lowest shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-xl bg-primary-container/10 flex items-center justify-center p-1.5 shadow-sm">
+<!-- House Roots Emblem (Visual Brand Motif) -->
+<svg class="w-full h-full text-primary" fill="currentColor" viewbox="0 0 100 100">
+<path d="M50 14 L20 40 L28 40 L28 62 L72 62 L72 40 L80 40 Z"></path>
+<path d="M60 22 L68 22 L68 33 L60 33 Z"></path>
+<rect fill="#FAF8F5" height="18" rx="1" width="12" x="44" y="44"></rect>
+<line stroke="currentColor" stroke-width="2" x1="50" x2="50" y1="44" y2="62"></line>
+<line stroke="currentColor" stroke-width="2" x1="44" x2="56" y1="52" y2="52"></line>
+<path d="M12 64 Q50 63 88 64" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3"></path>
+<path d="M50 64 Q48 76 38 82 Q30 86 22 84 M38 82 Q34 91 26 93 M50 64 Q52 78 62 84 Q72 87 78 84 M62 84 Q66 92 74 94 M50 64 Q50 82 50 96" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3"></path>
+</svg>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-secondary tracking-widest uppercase block">Dry Ground Recovery</span>
+<h1 class="font-title-md text-title-md text-on-surface">House Chores &amp; Order</h1>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed font-label-md text-label-md font-bold shadow-sm">
+          JD
+        </div>
+</div>
+</div>
+<!-- House Meta Badges -->
+<div class="flex items-center justify-between text-body-sm pt-1">
+<div class="flex items-center gap-1.5 text-on-surface-variant font-body-sm">
+<span class="material-symbols-outlined text-[16px] text-secondary">home_pin</span>
+<span class="font-medium text-on-surface">Creekside House</span>
+<span class="text-outline-variant">•</span>
+<span>Nashville, TN</span>
+</div>
+<span class="font-label-sm text-label-sm bg-surface-container-high px-2 py-0.5 rounded-full text-on-surface-variant">
+        Week 4 Rotation
+      </span>
+</div>
+<!-- Accountability Progress Strip -->
+<div class="mt-1 bg-surface-container-low p-2.5 rounded-xl flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-secondary flex items-center justify-center text-on-secondary">
+<span class="material-symbols-outlined text-[15px]">verified</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface leading-tight font-semibold">100% On-Time House Record</p>
+<p class="font-body-sm text-[11px] text-on-surface-variant leading-none mt-0.5">Manager Audit: Friday 7:00 PM</p>
+</div>
+</div>
+<span class="font-label-sm text-[10px] uppercase font-bold tracking-wider px-2 py-1 rounded bg-secondary-container text-on-secondary-container">
+        Solid Standing
+      </span>
+</div>
+</div>
+<div class="px-margin flex flex-col gap-space-lg pt-space-md">
+<!-- Primary Hero Card: Personal Duty Assignment -->
+<section class="relative bg-surface-container-lowest rounded-2xl p-space-md shadow-card overflow-hidden">
+<!-- Decorative Organic Arc Accent -->
+<div class="absolute -right-12 -top-12 w-36 h-36 bg-gradient-to-br from-secondary-fixed/40 via-surface-tint/5 to-transparent rounded-full pointer-events-none"></div>
+<div class="flex items-center justify-between mb-2">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm font-semibold uppercase tracking-wider text-secondary bg-secondary-container/60 px-2.5 py-1 rounded-full">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+          Your Weekly Assignment
+        </span>
+<span class="font-label-sm text-label-sm text-on-tertiary-container bg-tertiary-fixed/60 px-2 py-0.5 rounded-md flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">timer</span>
+          Due in 4h 15m
+        </span>
+</div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-1">
+        Deep Kitchen Sanitization &amp; Dish Rotation
+      </h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">
+        Main kitchen zone • Keep the communal hearth immaculate for the brotherhood.
+      </p>
+<!-- Requirements Checklist Interactive Container -->
+<div class="bg-surface-container-low rounded-xl p-3.5 flex flex-col gap-2.5 mb-space-md">
+<div class="flex items-center justify-between text-label-sm text-on-surface-variant pb-1">
+<span class="uppercase tracking-wider font-semibold">Sanitization Protocol</span>
+<span class="font-semibold text-secondary" id="progress-indicator">2 of 4 done</span>
+</div>
+<!-- Task Item 1 -->
+<label class="flex items-start gap-3 cursor-pointer group select-none">
+<input checked="" class="task-checkbox mt-0.5 w-5 h-5 rounded-md text-secondary focus:ring-0 cursor-pointer bg-surface-container-lowest" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface line-through opacity-60 group-hover:opacity-80 transition-opacity">
+            Wipe down all countertops, sink basin &amp; stove stovetop
+          </span>
+</label>
+<!-- Task Item 2 -->
+<label class="flex items-start gap-3 cursor-pointer group select-none">
+<input checked="" class="task-checkbox mt-0.5 w-5 h-5 rounded-md text-secondary focus:ring-0 cursor-pointer bg-surface-container-lowest" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface line-through opacity-60 group-hover:opacity-80 transition-opacity">
+            Empty, unload clean racks, and restart evening dishwasher
+          </span>
+</label>
+<!-- Task Item 3 -->
+<label class="flex items-start gap-3 cursor-pointer group select-none">
+<input class="task-checkbox mt-0.5 w-5 h-5 rounded-md text-secondary focus:ring-0 cursor-pointer bg-surface-container-lowest" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface group-hover:text-primary transition-colors">
+            Take kitchen recycling &amp; main trash bin to rear exterior alley cans
+          </span>
+</label>
+<!-- Task Item 4 -->
+<label class="flex items-start gap-3 cursor-pointer group select-none">
+<input class="task-checkbox mt-0.5 w-5 h-5 rounded-md text-secondary focus:ring-0 cursor-pointer bg-surface-container-lowest" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface group-hover:text-primary transition-colors">
+            Restock dish liquid, sponges &amp; hang 2 fresh dry towels
+          </span>
+</label>
+</div>
+<!-- Action Footer & Manager Seal -->
+<div class="flex flex-col gap-2.5">
+<button class="w-full py-3.5 px-4 bg-primary text-on-primary rounded-xl font-title-md text-title-md font-semibold flex items-center justify-center gap-2 shadow-soft active:scale-[0.98] transition-transform" id="complete-btn">
+<span class="material-symbols-outlined text-[20px]">task_alt</span>
+<span id="complete-btn-text">Mark Completed for Today</span>
+</button>
+<div class="flex items-center justify-between text-label-sm text-on-surface-variant px-1 pt-1">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-secondary">verified_user</span>
+            Last verified: Yesterday by Dave (Mgr)
+          </span>
+<span class="text-outline">Weekly Reset: Sunday 6 PM</span>
+</div>
+</div>
+</section>
+<!-- House Chores Overview & Filter Chips -->
+<section class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Household Roster</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Daily shared duties for Creekside residents</p>
+</div>
+<div class="text-right">
+<span class="font-label-md text-label-md font-bold text-secondary bg-secondary-fixed/50 px-2 py-1 rounded-lg">
+            11 / 14 Done
+          </span>
+</div>
+</div>
+<!-- Scrollable Category Filters -->
+<div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1 text-label-md -mx-margin px-margin">
+<button class="px-3.5 py-1.5 rounded-full bg-primary text-on-primary font-semibold whitespace-nowrap shadow-sm">
+          All Areas (14)
+        </button>
+<button class="px-3.5 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant font-medium whitespace-nowrap hover:bg-surface-container-highest transition-colors">
+          My Tasks (1)
+        </button>
+<button class="px-3.5 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant font-medium whitespace-nowrap hover:bg-surface-container-highest transition-colors">
+          Kitchen
+        </button>
+<button class="px-3.5 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant font-medium whitespace-nowrap hover:bg-surface-container-highest transition-colors">
+          Living Room
+        </button>
+<button class="px-3.5 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant font-medium whitespace-nowrap hover:bg-surface-container-highest transition-colors">
+          Bathrooms
+        </button>
+<button class="px-3.5 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant font-medium whitespace-nowrap hover:bg-surface-container-highest transition-colors">
+          Exterior
+        </button>
+</div>
+</section>
+<!-- Collapsible Living Area Accordion Cards -->
+<div class="flex flex-col gap-3">
+<!-- Group 1: Kitchen & Dining (Expanded by Default) -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-md shadow-card flex flex-col gap-3">
+<button class="w-full flex items-center justify-between text-left focus:outline-none" onclick="toggleAccordion('kitchen-content', 'kitchen-icon')">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[19px]">skillet</span>
+</div>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface">Kitchen &amp; Dining Hearth</h3>
+<p class="font-body-sm text-[12px] text-on-surface-variant">2 of 3 completed today</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm font-semibold bg-tertiary-fixed-dim/40 text-on-tertiary-fixed-variant px-2 py-0.5 rounded-md">
+              1 Active
+            </span>
+<span class="material-symbols-outlined text-outline transition-transform duration-200" id="kitchen-icon">expand_less</span>
+</div>
+</button>
+<div class="flex flex-col gap-2 pt-1" id="kitchen-content">
+<!-- Item 1: Jordan D (Self) -->
+<div class="p-3 rounded-xl bg-secondary-fixed/20 flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-label-sm text-xs font-bold">
+                JD
+              </div>
+<div>
+<div class="flex items-center gap-1.5">
+<span class="font-title-md text-[13px] font-semibold text-on-surface">Jordan D. (You)</span>
+<span class="font-label-sm text-[10px] text-secondary font-bold">ASSIGNED</span>
+</div>
+<p class="font-body-sm text-[12px] text-on-surface-variant">Sanitization &amp; dish rotation</p>
+</div>
+</div>
+<span class="font-label-sm text-[11px] font-semibold text-on-tertiary-container bg-surface-container-lowest px-2 py-0.5 rounded shadow-sm">
+              In Progress
+            </span>
+</div>
+<!-- Item 2: Mike K -->
+<div class="p-3 rounded-xl bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center font-label-sm text-xs font-semibold">
+                MK
+              </div>
+<div>
+<span class="font-title-md text-[13px] font-semibold text-on-surface">Mike K.</span>
+<p class="font-body-sm text-[12px] text-on-surface-variant">Refrigerator purge &amp; microwave wipe</p>
+</div>
+</div>
+<div class="flex items-center gap-1 text-secondary font-label-sm text-[11px] font-semibold">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+              Done 8:30 AM
+            </div>
+</div>
+<!-- Item 3: Tyler W -->
+<div class="p-3 rounded-xl bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center font-label-sm text-xs font-semibold">
+                TW
+              </div>
+<div>
+<span class="font-title-md text-[13px] font-semibold text-on-surface">Tyler W.</span>
+<p class="font-body-sm text-[12px] text-on-surface-variant">Dining table clear &amp; floor sweep</p>
+</div>
+</div>
+<div class="flex items-center gap-1 text-secondary font-label-sm text-[11px] font-semibold">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+              Done 9:15 AM
+            </div>
+</div>
+</div>
+</div>
+<!-- Group 2: Living Room & Fellowship Space -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-md shadow-card flex flex-col gap-2">
+<button class="w-full flex items-center justify-between text-left focus:outline-none" onclick="toggleAccordion('living-content', 'living-icon')">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[19px]">weekend</span>
+</div>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface">Living Room &amp; Fellowship Area</h3>
+<p class="font-body-sm text-[12px] text-on-surface-variant">All 2 tasks completed</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm font-semibold bg-secondary-fixed/60 text-on-secondary-fixed-variant px-2 py-0.5 rounded-md flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">done_all</span> 100%
+            </span>
+<span class="material-symbols-outlined text-outline transition-transform duration-200" id="living-icon">expand_more</span>
+</div>
+</button>
+<div class="hidden flex flex-col gap-2 pt-2" id="living-content">
+<!-- Item 1: Alex L -->
+<div class="p-3 rounded-xl bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center font-label-sm text-xs font-semibold">
+                AL
+              </div>
+<div>
+<span class="font-title-md text-[13px] font-semibold text-on-surface">Alex L.</span>
+<p class="font-body-sm text-[12px] text-on-surface-variant">Couch vacuum &amp; throw arrangement</p>
+</div>
+</div>
+<div class="flex items-center gap-1 text-secondary font-label-sm text-[11px] font-semibold">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+              Done 7:45 AM
+            </div>
+</div>
+<!-- Item 2: Robert S -->
+<div class="p-3 rounded-xl bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center font-label-sm text-xs font-semibold">
+                RS
+              </div>
+<div>
+<span class="font-title-md text-[13px] font-semibold text-on-surface">Robert S.</span>
+<p class="font-body-sm text-[12px] text-on-surface-variant">Dust electronics, blinds &amp; floor mop</p>
+</div>
+</div>
+<div class="flex items-center gap-1 text-secondary font-label-sm text-[11px] font-semibold">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+              Done 10:00 AM
+            </div>
+</div>
+</div>
+</div>
+<!-- Group 3: Common Bathrooms -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-md shadow-card flex flex-col gap-2">
+<button class="w-full flex items-center justify-between text-left focus:outline-none" onclick="toggleAccordion('bath-content', 'bath-icon')">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[19px]">clean_hands</span>
+</div>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface">Common Bathrooms</h3>
+<p class="font-body-sm text-[12px] text-on-surface-variant">1 of 2 completed</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm font-semibold bg-surface-container-highest text-on-surface-variant px-2 py-0.5 rounded-md">
+              1 Pending
+            </span>
+<span class="material-symbols-outlined text-outline transition-transform duration-200" id="bath-icon">expand_more</span>
+</div>
+</button>
+<div class="hidden flex flex-col gap-2 pt-2" id="bath-content">
+<!-- Item 1: Jason D -->
+<div class="p-3 rounded-xl bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center font-label-sm text-xs font-semibold">
+                JD
+              </div>
+<div>
+<span class="font-title-md text-[13px] font-semibold text-on-surface">Jason D.</span>
+<p class="font-body-sm text-[12px] text-on-surface-variant">Downstairs half-bath &amp; mirror polish</p>
+</div>
+</div>
+<span class="font-label-sm text-[11px] font-semibold text-outline px-2 py-0.5 rounded bg-surface-container-high">
+              Pending tonight
+            </span>
+</div>
+<!-- Item 2: Chris M -->
+<div class="p-3 rounded-xl bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center font-label-sm text-xs font-semibold">
+                CM
+              </div>
+<div>
+<span class="font-title-md text-[13px] font-semibold text-on-surface">Chris M.</span>
+<p class="font-body-sm text-[12px] text-on-surface-variant">Upstairs shower scrub &amp; fresh mats</p>
+</div>
+</div>
+<div class="flex items-center gap-1 text-secondary font-label-sm text-[11px] font-semibold">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+              Done 8:05 AM
+            </div>
+</div>
+</div>
+</div>
+<!-- Group 4: Exterior & Waste Management -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-md shadow-card flex flex-col gap-2">
+<button class="w-full flex items-center justify-between text-left focus:outline-none" onclick="toggleAccordion('exterior-content', 'exterior-icon')">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[19px]">yard</span>
+</div>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface">Exterior Porch &amp; Grounds</h3>
+<p class="font-body-sm text-[12px] text-on-surface-variant">1 task verified</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm font-semibold bg-secondary-fixed/60 text-on-secondary-fixed-variant px-2 py-0.5 rounded-md flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">done_all</span> 100%
+            </span>
+<span class="material-symbols-outlined text-outline transition-transform duration-200" id="exterior-icon">expand_more</span>
+</div>
+</button>
+<div class="hidden flex flex-col gap-2 pt-2" id="exterior-content">
+<!-- Item 1: Ben R -->
+<div class="p-3 rounded-xl bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center font-label-sm text-xs font-semibold">
+                BR
+              </div>
+<div>
+<span class="font-title-md text-[13px] font-semibold text-on-surface">Ben R.</span>
+<p class="font-body-sm text-[12px] text-on-surface-variant">Front porch sweep &amp; curb trash roll-out</p>
+</div>
+</div>
+<div class="flex items-center gap-1 text-secondary font-label-sm text-[11px] font-semibold">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+              Done 7:15 AM
+            </div>
+</div>
+</div>
+</div>
+</div>
+<!-- Sober Living Peer Accountability & Supply Note -->
+<div class="bg-surface-container-high rounded-2xl p-space-md flex flex-col gap-3">
+<div class="flex items-start gap-3">
+<div class="w-9 h-9 rounded-xl bg-surface-container-lowest flex items-center justify-center text-secondary shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[20px]">handshake</span>
+</div>
+<div>
+<h4 class="font-title-md text-[14px] text-on-surface font-semibold">Brotherhood Accountability</h4>
+<p class="font-body-sm text-[12px] text-on-surface-variant leading-relaxed mt-0.5">
+            Shared chores build self-respect and steady routine. Need cleaning supplies, have a shift conflict, or need a peer chore trade?
+          </p>
+</div>
+</div>
+<div class="flex items-center gap-2 pt-1">
+<button class="flex-1 py-2.5 px-3 bg-surface-container-lowest hover:bg-surface text-primary rounded-xl font-label-md text-label-md font-semibold text-center shadow-sm active:scale-[0.98] transition-all">
+          Request Supply Restock
+        </button>
+<button class="flex-1 py-2.5 px-3 bg-surface-container-lowest hover:bg-surface text-secondary rounded-xl font-label-md text-label-md font-semibold text-center shadow-sm active:scale-[0.98] transition-all">
+          Request Chore Trade
+        </button>
+</div>
+</div>
+</div>
+<!-- Client-side Interactive Behavior -->
+<script>
+    function toggleAccordion(contentId, iconId) {
+      const content = document.getElementById(contentId);
+      const icon = document.getElementById(iconId);
+      if (!content || !icon) return;
+
+      const isHidden = content.classList.contains('hidden');
+      if (isHidden) {
+        content.classList.remove('hidden');
+        icon.textContent = 'expand_less';
+      } else {
+        content.classList.add('hidden');
+        icon.textContent = 'expand_more';
+      }
+    }
+
+    // Checkbox and completion button micro-interactions
+    const checkboxes = document.querySelectorAll('.task-checkbox');
+    const progressText = document.getElementById('progress-indicator');
+    const completeBtn = document.getElementById('complete-btn');
+    const completeBtnText = document.getElementById('complete-btn-text');
+
+    function updateProgress() {
+      let checkedCount = 0;
+      checkboxes.forEach(cb => {
+        const textSpan = cb.nextElementSibling;
+        if (cb.checked) {
+          checkedCount++;
+          textSpan.classList.add('line-through', 'opacity-60');
+        } else {
+          textSpan.classList.remove('line-through', 'opacity-60');
+        }
+      });
+
+      if (progressText) {
+        progressText.textContent = `${checkedCount} of ${checkboxes.length} done`;
+      }
+
+      if (checkedCount === checkboxes.length) {
+        completeBtn.classList.remove('bg-primary');
+        completeBtn.classList.add('bg-secondary');
+        completeBtnText.textContent = 'Duty Fully Completed ✓';
+      } else {
+        completeBtn.classList.add('bg-primary');
+        completeBtn.classList.remove('bg-secondary');
+        completeBtnText.textContent = 'Mark Completed for Today';
+      }
+    }
+
+    checkboxes.forEach(cb => {
+      cb.addEventListener('change', updateProgress);
+    });
+
+    if (completeBtn) {
+      completeBtn.addEventListener('click', () => {
+        const allChecked = Array.from(checkboxes).every(cb => cb.checked);
+        checkboxes.forEach(cb => {
+          cb.checked = !allChecked;
+        });
+        updateProgress();
+      });
+    }
+  </script>
+</div></main>
+<!-- END: MobileDeviceFrame -->
+</body></html>

@@ -1,0 +1,452 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport">
+<title>Dry Ground Recovery - Meetings Near You</title>
+<!-- Tailwind CSS v3 CDN with forms & container queries -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration for custom theme matching Dry Ground Recovery -->
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0fdf4',
+              100: '#dcfce7',
+              200: '#bbf7d0',
+              500: '#22c55e',
+              600: '#16a34a',
+              700: '#15803d',
+              800: '#166534',
+              900: '#14532d',
+              dark: '#0d2818',
+            },
+            recovery: {
+              aa: '#2563eb',
+              na: '#059669',
+              ca: '#ea580c',
+              alanon: '#7c3aed',
+              darkBg: '#0f172a',
+              cardBg: '#1e293b'
+            }
+          },
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', '"SF Pro Display"', 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+<!-- Custom styles for layout, map rendering, and scrollbars -->
+<style data-purpose="mobile-frame">
+    body {
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+    /* Hide scrollbar for clean horizontal filter carousel */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<style data-purpose="map-styling">
+    /* Subtle pulsing animation for current location ping */
+    @keyframes pulse-ring {
+      0% {
+        transform: scale(0.95);
+        opacity: 0.8;
+      }
+      50% {
+        transform: scale(1.35);
+        opacity: 0.2;
+      }
+      100% {
+        transform: scale(0.95);
+        opacity: 0.8;
+      }
+    }
+    .ping-circle {
+      animation: pulse-ring 2.4s infinite cubic-bezier(0.4, 0, 0.6, 1);
+    }
+  </style>
+</head>
+<body class="bg-slate-900 text-slate-100 flex justify-center items-center min-h-screen p-0 sm:p-4" data-__gcrweb-annotatedpagecontent-processed="2D3B44FB8E31BC62CC238B94DA14A59B">
+<!-- BEGIN: PhoneShell (iOS Mobile Frame) -->
+<main class="w-full max-w-md bg-slate-950 min-h-screen sm:min-h-[880px] sm:max-h-[920px] sm:rounded-[44px] flex flex-col shadow-2xl relative overflow-hidden border border-slate-800">
+<!-- BEGIN: iOSStatusBar -->
+<header class="pt-3 px-6 pb-2 flex justify-between items-center text-xs font-semibold tracking-tight text-white select-none z-30">
+<span class="text-[14px]">9:41</span>
+<!-- Dynamic Island / Speaker Notch Simulation for clean aesthetics -->
+<div class="w-24 h-4 bg-black rounded-full border border-slate-800/60 hidden sm:block"></div>
+<div class="flex items-center space-x-1.5">
+<svg class="w-4 h-3.5 fill-current" viewBox="0 0 16 12">
+<rect height="4" rx="0.5" width="2.5" x="0" y="8"></rect>
+<rect height="6.5" rx="0.5" width="2.5" x="4.5" y="5.5"></rect>
+<rect height="9" rx="0.5" width="2.5" x="9" y="3"></rect>
+<rect height="11.5" rx="0.5" width="2.5" x="13.5" y="0.5"></rect>
+</svg>
+<svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 16 12">
+<path d="M8 2.5C10.8 2.5 13.3 3.6 15.1 5.4L8 12.5 0.9 5.4C2.7 3.6 5.2 2.5 8 2.5ZM8 0C4.4 0 1.2 1.5 -1.5e-07 3.9L8 12L16 3.9C14.8 1.5 11.6 0 8 0Z"></path>
+</svg>
+<div class="w-5 h-2.5 border border-white/80 rounded-[3px] p-0.5 flex items-center">
+<div class="bg-white h-full w-full rounded-[1px]"></div>
+</div>
+</div>
+</header>
+<!-- END: iOSStatusBar -->
+<!-- BEGIN: TopNavigation -->
+<section class="px-4 py-2 flex items-center justify-between z-20" data-purpose="top-navigation-bar">
+<button aria-label="Go Back" class="w-9 h-9 rounded-full bg-slate-800/80 active:bg-slate-700 flex items-center justify-center text-slate-200 transition-colors">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+<path d="M15 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<div class="text-center"><div class="flex items-center justify-center"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLPlj-2YeY1oECXFhZcrXf9wJE0icy4R_OH0V0vDgOV_SHCnQuFGBIKpDbmFmFFAwyAe5FhLdpX9HAZ9XAB0eN2BhOtoOtMcKiKmG2oiiU3WqdWBzmIxHRtGuUNGgpQQc7kq7H3e_fXVLuEIYXmGBb0wbKhluscPzParWyMqQMPLfAoBBlw4dGxUlb9mxFL3ixTAeZbyi1JXQ31zTU6-u2sn00Sr60acllx2b99CGftTU7kjZtdx8Y" alt="Dry Ground Recovery" class="w-7 h-7 object-contain inline-block mr-2"><h1 class="text-base font-bold text-white tracking-tight">Meetings Near You</h1></div><p class="text-[11px] text-slate-400 font-medium">Dry Ground Recovery Network</p></div>
+<button aria-label="Filter Options" class="w-9 h-9 rounded-full bg-slate-800/80 active:bg-slate-700 flex items-center justify-center text-slate-200 transition-colors relative">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+<path d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="absolute top-1 right-1 w-2 h-2 bg-emerald-500 rounded-full"></span>
+</button>
+</section>
+<!-- END: TopNavigation -->
+<!-- BEGIN: ScrollableContent -->
+<div class="flex-1 overflow-y-auto no-scrollbar pb-24 px-4 space-y-4" data-purpose="main-meetings-feed">
+<!-- BEGIN: SearchAndLocation -->
+<section class="relative mt-1" data-purpose="search-location-bar">
+<div class="flex items-center bg-slate-800/90 border border-slate-700/80 rounded-2xl px-3.5 py-2.5 shadow-inner backdrop-blur-sm">
+<svg class="w-4 h-4 text-emerald-400 mr-2.5 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+<path clip-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" fill-rule="evenodd"></path>
+</svg>
+<input class="bg-transparent border-0 p-0 text-sm font-medium text-slate-100 placeholder-slate-400 focus:ring-0 focus:outline-none w-full" placeholder="Search ZIP, city, or meeting name..." type="text" value="Creekside Dr, Nashville, TN 37211" __gcruniqueid="1">
+<button class="ml-2 px-2 py-1 text-[11px] font-semibold bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg flex items-center space-x-1 shrink-0 transition-colors">
+<span>Radius: 5mi</span>
+</button>
+</div>
+</section>
+<!-- END: SearchAndLocation -->
+<!-- BEGIN: CategoryFilters -->
+<nav aria-label="Fellowship selection" class="flex items-center space-x-2 overflow-x-auto no-scrollbar py-0.5" data-purpose="fellowship-category-filters">
+<button class="px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-900 shadow-sm shrink-0">
+          All (18)
+        </button>
+<button class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-blue-600/30 text-blue-300 border border-blue-500/40 hover:bg-blue-600/40 shrink-0 flex items-center space-x-1.5">
+<span class="w-2 h-2 rounded-full bg-blue-400"></span>
+<span>AA</span>
+</button>
+<button class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-emerald-600/30 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-600/40 shrink-0 flex items-center space-x-1.5">
+<span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+<span>NA</span>
+</button>
+<button class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-amber-600/30 text-amber-300 border border-amber-500/40 hover:bg-amber-600/40 shrink-0 flex items-center space-x-1.5">
+<span class="w-2 h-2 rounded-full bg-amber-400"></span>
+<span>CA</span>
+</button>
+<button class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-purple-600/30 text-purple-300 border border-purple-500/40 hover:bg-purple-600/40 shrink-0 flex items-center space-x-1.5">
+<span class="w-2 h-2 rounded-full bg-purple-400"></span>
+<span>Al-Anon</span>
+</button>
+</nav>
+<!-- END: CategoryFilters -->
+<!-- BEGIN: InteractiveMapPreview -->
+<section class="relative rounded-2xl overflow-hidden border border-slate-700/80 bg-slate-900 shadow-lg" data-purpose="map-view-card">
+<!-- Stylized Map Canvas / SVG vector representation of Nashville area -->
+<div class="h-44 w-full bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 relative">
+<!-- Abstract Grid / Street Lines -->
+<svg class="absolute inset-0 w-full h-full opacity-20 stroke-slate-500" xmlns="http://www.w3.org/2000/svg">
+<line stroke-width="1.5" x1="0" x2="400" y1="40" y2="40"></line>
+<line stroke-dasharray="6,4" stroke-width="3" x1="0" x2="400" y1="110" y2="120"></line>
+<line stroke-width="1" x1="0" x2="400" y1="150" y2="150"></line>
+<line stroke-width="1.5" x1="70" x2="70" y1="0" y2="200"></line>
+<line stroke-width="3" x1="180" x2="160" y1="0" y2="200"></line>
+<line stroke-width="1.5" x1="280" x2="310" y1="0" y2="200"></line>
+<!-- Cumberland river curve -->
+<path d="M 0,30 Q 120,70 200,30 T 400,60" fill="none" opacity="0.4" stroke="#0284c7" stroke-width="6"></path>
+</svg>
+<!-- Current User Pin (Dry Ground House) -->
+<div class="absolute top-[52%] left-[42%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
+<div class="relative flex items-center justify-center">
+<span class="absolute w-8 h-8 rounded-full bg-emerald-500/40 ping-circle"></span>
+<div class="w-4 h-4 bg-emerald-400 rounded-full border-2 border-white shadow-md z-10"></div>
+</div>
+<span class="text-[9px] font-bold bg-slate-900/90 text-emerald-300 px-1.5 py-0.5 rounded shadow mt-1 border border-emerald-500/30">
+              You (Davidson House)
+            </span>
+</div>
+<!-- Meeting Pin 1: AA Midtown -->
+<div class="absolute top-[28%] left-[24%] flex items-center group cursor-pointer">
+<div class="w-6 h-6 rounded-full bg-blue-600 text-white font-bold text-[9px] flex items-center justify-center shadow-lg border border-white">
+              AA
+            </div>
+<span class="text-[9px] bg-slate-950/80 text-blue-200 px-1 rounded ml-1 font-medium hidden sm:inline">2.1 mi</span>
+</div>
+<!-- Meeting Pin 2: NA Recovery Together -->
+<div class="absolute top-[68%] left-[68%] flex items-center group cursor-pointer">
+<div class="w-6 h-6 rounded-full bg-emerald-600 text-white font-bold text-[9px] flex items-center justify-center shadow-lg border border-white">
+              NA
+            </div>
+<span class="text-[9px] bg-slate-950/80 text-emerald-200 px-1 rounded ml-1 font-medium hidden sm:inline">3.4 mi</span>
+</div>
+<!-- Meeting Pin 3: CA Freedom Group -->
+<div class="absolute top-[35%] left-[80%] flex items-center group cursor-pointer">
+<div class="w-6 h-6 rounded-full bg-amber-600 text-white font-bold text-[9px] flex items-center justify-center shadow-lg border border-white">
+              CA
+            </div>
+</div>
+</div>
+<!-- Map Footer Badge Overlay -->
+<div class="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between pointer-events-none">
+<div class="bg-slate-950/85 backdrop-blur-md px-2.5 py-1 rounded-lg border border-slate-700/60 flex items-center space-x-1.5 text-[11px] text-slate-300">
+<span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
+<span>Showing 3 verified meetings today</span>
+</div>
+<button class="pointer-events-auto bg-slate-900/90 hover:bg-slate-800 text-[11px] font-semibold text-slate-200 px-2.5 py-1 rounded-lg border border-slate-700/80 shadow transition-colors flex items-center space-x-1">
+<span>Expand Map</span>
+<svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+</div>
+</section>
+<!-- END: InteractiveMapPreview -->
+<!-- BEGIN: TransportationBanner -->
+<section class="bg-gradient-to-r from-emerald-950/70 via-slate-900/80 to-teal-950/70 border border-emerald-700/40 rounded-2xl p-3.5 flex items-start space-x-3 shadow-md" data-purpose="resident-transit-assistance">
+<div class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center shrink-0 text-emerald-400">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+<path d="M8 7h8m-8 4h8m-6 4h4m-8 4h12a2 2 0 002-2V7a2 2 0 00-2-2H6a2 2 0 00-2 2v10a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<div class="flex-1">
+<div class="flex items-center justify-between">
+<h4 class="text-xs font-bold text-emerald-300 uppercase tracking-wider">Free Resident Transit</h4>
+<span class="text-[10px] font-semibold bg-emerald-500/20 text-emerald-300 px-1.5 py-0.5 rounded border border-emerald-400/30">Active Pass</span>
+</div>
+<p class="text-xs text-slate-300 mt-0.5 leading-snug">
+            Bus Route 52 stop is a <span class="font-semibold text-white">3-min walk</span>. Need a ride to a mandatory meeting?
+          </p>
+<div class="mt-2 flex items-center space-x-2">
+<button class="text-[11px] font-semibold text-emerald-300 hover:text-white underline underline-offset-2 flex items-center space-x-1">
+<span>Request Uber / Ride Assist</span>
+<svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+</div>
+</div>
+</section>
+<!-- END: TransportationBanner -->
+<!-- BEGIN: MeetingListings -->
+<section class="space-y-3" data-purpose="meeting-feed-cards">
+<div class="flex items-center justify-between pt-1">
+<h2 class="text-sm font-bold text-white tracking-wide">Upcoming Meetings</h2>
+<span class="text-xs text-slate-400">Sorted by time</span>
+</div>
+<!-- Meeting Card 1: AA Midtown Group -->
+<article class="bg-slate-800/80 hover:bg-slate-800 transition border border-slate-700/80 rounded-2xl p-4 shadow-md relative" data-purpose="meeting-card-aa">
+<div class="flex items-start justify-between">
+<div class="flex items-start space-x-3">
+<div class="w-10 h-10 rounded-xl bg-blue-600/25 border border-blue-500/40 text-blue-400 font-extrabold flex items-center justify-center text-sm shrink-0">
+                AA
+              </div>
+<div>
+<div class="flex items-center space-x-2">
+<h3 class="text-sm font-bold text-white leading-tight">AA – Midtown Group</h3>
+<span class="inline-flex items-center px-1.5 py-0.2 rounded text-[10px] font-medium bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                    Open
+                  </span>
+</div>
+<p class="text-xs text-blue-300 font-medium mt-0.5 flex items-center space-x-1">
+<span>2.1 mi</span>
+<span>•</span>
+<span class="text-emerald-400 font-semibold">Today, 7:00 PM</span>
+<span>•</span>
+<span>Open Discussion</span>
+</p>
+</div>
+</div>
+<button aria-label="Meeting actions" class="text-slate-400 hover:text-white p-1">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</button>
+</div>
+<div class="mt-3 flex items-start space-x-1.5 text-xs text-slate-300">
+<svg class="w-3.5 h-3.5 text-slate-400 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="truncate">1234 Music Row Ave, Nashville, TN</span>
+</div>
+<!-- Feature badges & navigation CTA -->
+<div class="mt-3.5 pt-3 border-t border-slate-700/60 flex items-center justify-between flex-wrap gap-2">
+<div class="flex items-center space-x-1.5">
+<span class="text-[10px] px-2 py-0.5 rounded-full bg-slate-700/70 text-slate-300 font-medium">In-Person</span>
+<span class="text-[10px] px-2 py-0.5 rounded-full bg-slate-700/70 text-slate-300 font-medium">Wheelchair Accessible</span>
+</div>
+<button class="bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold px-3 py-1.5 rounded-xl flex items-center space-x-1 shadow transition-colors">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span>Directions</span>
+</button>
+</div>
+</article>
+<!-- Meeting Card 2: NA Recovery Together -->
+<article class="bg-slate-800/80 hover:bg-slate-800 transition border border-slate-700/80 rounded-2xl p-4 shadow-md relative" data-purpose="meeting-card-na">
+<div class="flex items-start justify-between">
+<div class="flex items-start space-x-3">
+<div class="w-10 h-10 rounded-xl bg-emerald-600/25 border border-emerald-500/40 text-emerald-400 font-extrabold flex items-center justify-center text-sm shrink-0">
+                NA
+              </div>
+<div>
+<div class="flex items-center space-x-2">
+<h3 class="text-sm font-bold text-white leading-tight">NA – Recovery Together</h3>
+<span class="inline-flex items-center px-1.5 py-0.2 rounded text-[10px] font-medium bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                    Step Study
+                  </span>
+</div>
+<p class="text-xs text-emerald-300 font-medium mt-0.5 flex items-center space-x-1">
+<span>3.4 mi</span>
+<span>•</span>
+<span class="text-emerald-400 font-semibold">Today, 7:30 PM</span>
+<span>•</span>
+<span>Speaker Meeting</span>
+</p>
+</div>
+</div>
+<button aria-label="Meeting actions" class="text-slate-400 hover:text-white p-1">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</button>
+</div>
+<div class="mt-3 flex items-start space-x-1.5 text-xs text-slate-300">
+<svg class="w-3.5 h-3.5 text-slate-400 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="truncate">890 Thompson Ln, Nashville, TN</span>
+</div>
+<!-- Feature badges & navigation CTA -->
+<div class="mt-3.5 pt-3 border-t border-slate-700/60 flex items-center justify-between flex-wrap gap-2">
+<div class="flex items-center space-x-1.5">
+<span class="text-[10px] px-2 py-0.5 rounded-full bg-slate-700/70 text-slate-300 font-medium">In-Person</span>
+<span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-900/50 text-emerald-300 border border-emerald-600/30 font-medium">Sign-off Available</span>
+</div>
+<button class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold px-3 py-1.5 rounded-xl flex items-center space-x-1 shadow transition-colors">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span>Directions</span>
+</button>
+</div>
+</article>
+<!-- Meeting Card 3: CA Freedom Group -->
+<article class="bg-slate-800/80 hover:bg-slate-800 transition border border-slate-700/80 rounded-2xl p-4 shadow-md relative" data-purpose="meeting-card-ca">
+<div class="flex items-start justify-between">
+<div class="flex items-start space-x-3">
+<div class="w-10 h-10 rounded-xl bg-amber-600/25 border border-amber-500/40 text-amber-400 font-extrabold flex items-center justify-center text-sm shrink-0">
+                CA
+              </div>
+<div>
+<div class="flex items-center space-x-2">
+<h3 class="text-sm font-bold text-white leading-tight">CA – Freedom Group</h3>
+<span class="inline-flex items-center px-1.5 py-0.2 rounded text-[10px] font-medium bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                    Hybrid
+                  </span>
+</div>
+<p class="text-xs text-amber-300 font-medium mt-0.5 flex items-center space-x-1">
+<span>4.8 mi</span>
+<span>•</span>
+<span class="text-slate-200">Tomorrow, 6:00 PM</span>
+<span>•</span>
+<span>Big Book</span>
+</p>
+</div>
+</div>
+<button aria-label="Meeting actions" class="text-slate-400 hover:text-white p-1">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</button>
+</div>
+<div class="mt-3 flex items-start space-x-1.5 text-xs text-slate-300">
+<svg class="w-3.5 h-3.5 text-slate-400 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="truncate">5260 Hickory Hollow Pkwy, Antioch, TN</span>
+</div>
+<!-- Feature badges & navigation CTA -->
+<div class="mt-3.5 pt-3 border-t border-slate-700/60 flex items-center justify-between flex-wrap gap-2">
+<div class="flex items-center space-x-1.5">
+<span class="text-[10px] px-2 py-0.5 rounded-full bg-slate-700/70 text-slate-300 font-medium">In-Person + Zoom</span>
+</div>
+<button class="bg-slate-700 hover:bg-slate-600 text-white text-xs font-semibold px-3 py-1.5 rounded-xl flex items-center space-x-1 shadow transition-colors">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span>View Info</span>
+</button>
+</div>
+</article>
+</section>
+<!-- END: MeetingListings -->
+<!-- BEGIN: AttendanceCardCallout -->
+<section class="bg-slate-900 border border-slate-800 rounded-2xl p-4 text-center" data-purpose="attendance-proof-card">
+<p class="text-xs font-semibold text-slate-300">Need attendance verification signed?</p>
+<p class="text-[11px] text-slate-400 mt-1">House managers can accept chair digital signatures directly in this app.</p>
+<button class="mt-2 text-xs font-bold text-emerald-400 hover:text-emerald-300 inline-flex items-center space-x-1">
+<span>Open Digital Meeting Attendance Slip</span>
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+</section>
+<!-- END: AttendanceCardCallout -->
+</div>
+<!-- END: ScrollableContent -->
+<!-- BEGIN: BottomNavigation -->
+<nav class="absolute bottom-0 left-0 right-0 bg-slate-950/95 border-t border-slate-800/90 px-4 pt-2.5 pb-7 flex justify-around items-center backdrop-blur-md z-30" data-purpose="app-tab-bar">
+<!-- Tab 1: Home -->
+<a class="flex flex-col items-center text-slate-400 hover:text-white transition-colors" href="#">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+<path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="text-[10px] mt-1 font-medium">Home</span>
+</a>
+<!-- Tab 2: Meetings (Active Tab) -->
+<a class="flex flex-col items-center text-emerald-400 font-semibold" href="#">
+<div class="relative">
+<svg class="w-5 h-5 fill-emerald-500/20 stroke-emerald-400" stroke-width="2" viewBox="0 0 24 24">
+<path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 bg-emerald-400 rounded-full"></span>
+</div>
+<span class="text-[10px] mt-1">Meetings</span>
+</a>
+<!-- Tab 3: Action Center (+) -->
+<a class="flex flex-col items-center -mt-4" href="#">
+<div class="w-12 h-12 rounded-full bg-gradient-to-tr from-emerald-600 to-teal-500 text-white flex items-center justify-center shadow-lg shadow-emerald-900/50 border-2 border-slate-950 active:scale-95 transition-transform">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+<path d="M12 4v16m8-8H4" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<span class="text-[10px] mt-0.5 text-slate-400 font-medium">Check-in</span>
+</a>
+<!-- Tab 4: Resources -->
+<a class="flex flex-col items-center text-slate-400 hover:text-white transition-colors" href="#">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+<path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="text-[10px] mt-1 font-medium">Resources</span>
+</a>
+<!-- Tab 5: More -->
+<a class="flex flex-col items-center text-slate-400 hover:text-white transition-colors" href="#">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+<path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="text-[10px] mt-1 font-medium">More</span>
+</a>
+</nav>
+<!-- END: BottomNavigation -->
+<!-- BEGIN: iOSHomeIndicator -->
+<div class="absolute bottom-1.5 left-1/2 -translate-x-1/2 w-32 h-1 bg-slate-600 rounded-full z-40 pointer-events-none"></div>
+<!-- END: iOSHomeIndicator -->
+</main>
+<!-- END: PhoneShell -->
+
+
+</body></html>

@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Daily Check-In &amp; Evening Reflection - Dry Ground Recovery</title>
+<!-- Google Fonts: Newsreader for display serif & Plus Jakarta Sans for clean body -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS v3 CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              900: '#1B332B',
+              800: '#244238',
+              700: '#2D5243',
+              600: '#3D6857',
+              500: '#528370',
+              300: '#8FB4A2',
+              200: '#B6D1C4',
+              100: '#DCEBE3',
+              50: '#F2F7F4'
+            },
+            parchment: {
+              DEFAULT: '#F7F5EE',
+              card: '#FFFFFF',
+              sand: '#EFECE2',
+              terracotta: '#D47E5B',
+              ochre: '#D89C63'
+            }
+          },
+          fontFamily: {
+            serif: ['Newsreader', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          boxShadow: {
+            'soft': '0 4px 20px -2px rgba(36, 66, 56, 0.05)',
+            'card': '0 2px 12px rgba(36, 66, 56, 0.04), 0 1px 3px rgba(36, 66, 56, 0.02)',
+            'floating': '0 12px 30px -4px rgba(36, 66, 56, 0.12)'
+          }
+        }
+      }
+    }
+  </script>
+<!-- BEGIN: Custom Styles -->
+<style data-purpose="base-layout">
+    body {
+      background-color: #F7F5EE;
+      color: #1F2E28;
+      -webkit-tap-highlight-color: transparent;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    
+    /* Subtle custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 4px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #DCEBE3;
+      border-radius: 9999px;
+    }
+  </style>
+<style data-purpose="interactive-elements">
+    /* Range Slider Styling */
+    input[type=range] {
+      -webkit-appearance: none;
+      width: 100%;
+      background: transparent;
+    }
+    input[type=range]:focus {
+      outline: none;
+    }
+    input[type=range]::-webkit-slider-runnable-track {
+      width: 100%;
+      height: 8px;
+      cursor: pointer;
+      background: #E5EDE8;
+      border-radius: 9999px;
+    }
+    input[type=range]::-webkit-slider-thumb {
+      height: 24px;
+      width: 24px;
+      border-radius: 50%;
+      background: #244238;
+      cursor: pointer;
+      -webkit-appearance: none;
+      margin-top: -8px;
+      box-shadow: 0 2px 8px rgba(36, 66, 56, 0.25), 0 0 0 4px #FFFFFF;
+      transition: transform 0.15s ease;
+    }
+    input[type=range]::-webkit-slider-thumb:hover {
+      transform: scale(1.1);
+    }
+  </style>
+<!-- END: Custom Styles -->
+</head>
+<body class="min-h-screen pb-24 antialiased text-slate-800">
+<!-- Mobile Container Wrapper with iOS Notch / Safe Area spacing -->
+<div class="max-w-md mx-auto min-h-screen flex flex-col justify-between shadow-2xl bg-[#F7F5EE] relative overflow-x-hidden">
+<!-- BEGIN: TopAppHeader -->
+<header class="sticky top-0 z-30 bg-[#F7F5EE]/90 backdrop-blur-md px-5 pt-3 pb-3 border-b border-[#244238]/5">
+<!-- iOS Status Bar Placeholder Area -->
+<div class="flex items-center justify-between text-xs font-semibold text-[#244238]/70 mb-2">
+<span>9:41</span>
+<div class="flex items-center space-x-1.5">
+<svg class="w-3.5 h-3.5 fill-current" viewbox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 18.23c-.39.39-.39 1.02 0 1.41.39.39 1.02.39 1.41 0l.62-.62C8.01 20.25 9.91 21 12 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm0 16c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"></path></svg>
+<svg class="w-3.5 h-3.5 fill-current" viewbox="0 0 24 24"><path d="M12 4C7.31 4 3.07 5.9 0 8.98L12 21 24 8.98C20.93 5.9 16.69 4 12 4z"></path></svg>
+<svg class="w-4 h-4 fill-current" viewbox="0 0 24 24"><path d="M17 4h-3V2h-4v2H7c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2z"></path></svg>
+</div>
+</div>
+<!-- Main App Bar Header -->
+<div class="flex items-center justify-between pt-1">
+<!-- Back Navigation Button -->
+<button aria-label="Go back" class="w-10 h-10 rounded-full bg-white border border-[#E7E5DC] flex items-center justify-center text-brand-800 shadow-sm active:scale-95 transition-all" type="button">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewbox="0 0 24 24">
+<path d="M15.75 19.5L8.25 12l7.5-7.5" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<!-- Center Screen Title & Date Meta -->
+<div class="text-center">
+<h1 class="font-serif text-xl font-medium tracking-tight text-brand-900 leading-tight">Daily Check-In</h1>
+<span class="inline-flex items-center text-[11px] font-semibold uppercase tracking-wider text-brand-600 bg-brand-50 px-2.5 py-0.5 rounded-full border border-brand-100/60 mt-0.5">
+            Friday, Oct 24 • Evening
+          </span>
+</div>
+<!-- Dry Ground Rooted House Logo -->
+<div class="w-10 h-10 rounded-full bg-white border border-[#E7E5DC] flex items-center justify-center shadow-sm overflow-hidden p-1.5">
+<img alt="Dry Ground Recovery Housing Logo" class="w-full h-full object-contain filter contrast-125 opacity-90" src="https://lh3.googleusercontent.com/aida-public/AB6AXuACota62hI8xXD3abcTSq4jB6XxPh8CWGjUb-qSL7lEBFAnnJT3DJiUtbLIb2z0kKp6wa1l4oIgmkxnw1f6M8EVcqvCdhfrhrDGRf8bzLGvjLL54fdfqIwIrpHvK-3t5_Re69MJ2KfkQSP_bFiLSv4fBt244w0DAO7uPzmBW60xrAwlC9FTKCNotWac7htaE5kqeafOx26tYQji0dEpgRQpSDVSNm5KsNTboaFnNDRaJP-hkPAROmp6"/>
+</div>
+</div>
+</header>
+<!-- END: TopAppHeader -->
+<!-- BEGIN: MainContentScrollArea -->
+<main class="flex-1 px-4 py-4 space-y-4">
+<!-- SECTION: Warm Gentle Greeting Banner -->
+<!-- BEGIN: GreetingCard -->
+<section class="bg-gradient-to-r from-brand-50 via-white to-brand-50 rounded-2xl p-4 border border-brand-100 shadow-sm relative overflow-hidden" data-purpose="greeting-banner">
+<div class="absolute -right-4 -bottom-6 w-24 h-24 opacity-10 pointer-events-none">
+<svg fill="#244238" viewbox="0 0 100 100">
+<path d="M50 0 C60 30, 70 40, 100 50 C70 60, 60 70, 50 100 C40 70, 30 60, 0 50 C30 40, 40 30, 50 0 Z"></path>
+</svg>
+</div>
+<div class="relative z-10 flex items-start justify-between">
+<div>
+<div class="flex items-center space-x-2">
+<span class="w-2 h-2 rounded-full bg-brand-500 animate-pulse"></span>
+<p class="text-xs uppercase tracking-widest font-semibold text-brand-600">Evening Reflection</p>
+</div>
+<h2 class="font-serif text-2xl text-brand-900 mt-1 font-normal leading-snug">
+              Good evening, Jordan.
+            </h2>
+<p class="text-xs text-brand-700/80 mt-1">Take a steady breath. Reflect on today's path and progress.</p>
+</div>
+<span aria-label="Crescent Moon" class="text-2xl" role="img">🌙</span>
+</div>
+</section>
+<!-- END: GreetingCard -->
+<!-- SECTION: Circular Recovery Milestone Ring Card -->
+<!-- BEGIN: MilestoneCircularCard -->
+<section class="bg-white rounded-3xl p-5 border border-[#EAE7DD] shadow-card text-center relative overflow-hidden" data-purpose="milestone-progress">
+<!-- House & Phase Identifier Pill -->
+<div class="flex items-center justify-center space-x-2 mb-3">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-brand-50 text-brand-800 border border-brand-200/60">
+<svg class="w-3.5 h-3.5 text-brand-600" fill="currentColor" viewbox="0 0 20 20">
+<path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"></path>
+</svg>
+            Phase 1 • Creekside House
+          </span>
+</div>
+<!-- Prominent Circular Ring Visualization -->
+<div class="relative w-44 h-44 mx-auto my-2 flex items-center justify-center">
+<svg class="w-full h-full -rotate-90 transform" viewbox="0 0 160 160">
+<!-- Background Light Track -->
+<circle class="transition-all" cx="80" cy="80" fill="transparent" r="68" stroke="#E8EFEB" stroke-width="12"></circle>
+<!-- Progress Filled Stroke (24 out of 30 days ~ 80%) -->
+<circle class="transition-all duration-1000 ease-out" cx="80" cy="80" fill="transparent" r="68" stroke="#2D5243" stroke-dasharray="427.2" stroke-dashoffset="85.4" stroke-linecap="round" stroke-width="12"></circle>
+</svg>
+<!-- Inside Ring Center Typography -->
+<div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+<span class="font-serif text-5xl font-semibold tracking-tight text-brand-900 leading-none">24</span>
+<span class="text-[11px] font-bold tracking-[0.2em] uppercase text-brand-600 mt-1">Days Sober</span>
+<span class="text-[10px] text-brand-600/70 mt-0.5">One day at a time</span>
+</div>
+</div>
+<!-- Milestone Countdown Banner -->
+<div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-center gap-2 text-xs text-brand-800">
+<div class="w-6 h-6 rounded-full bg-parchment-terracotta/15 flex items-center justify-center text-parchment-terracotta">
+<svg class="w-3.5 h-3.5 fill-current" viewbox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
+</div>
+<div>
+<span class="font-medium text-slate-700">Next Milestone:</span>
+<span class="font-semibold text-brand-900">30-Day Oak Keytag</span>
+<span class="text-brand-600 font-medium"> (6 days to go)</span>
+</div>
+</div>
+</section>
+<!-- END: MilestoneCircularCard -->
+<!-- SECTION: Daily Quick Stats (Dual Grid) -->
+<!-- BEGIN: QuickStatsRow -->
+<section class="grid grid-cols-2 gap-3" data-purpose="quick-stats-row">
+<!-- Stat Card 1: Meetings -->
+<div class="bg-white p-3.5 rounded-2xl border border-[#EAE7DD] shadow-card flex flex-col justify-between">
+<div class="flex items-center justify-between mb-2">
+<span class="text-[11px] font-bold tracking-wider uppercase text-brand-600">Meetings</span>
+<span class="w-6 h-6 rounded-full bg-brand-50 flex items-center justify-center text-brand-700">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</span>
+</div>
+<div>
+<p class="text-sm font-semibold text-brand-900">1 Logged Today</p>
+<p class="text-[11px] text-slate-500 truncate mt-0.5">AA Midtown (Noon Group)</p>
+</div>
+</div>
+<!-- Stat Card 2: Current Step -->
+<div class="bg-white p-3.5 rounded-2xl border border-[#EAE7DD] shadow-card flex flex-col justify-between">
+<div class="flex items-center justify-between mb-2">
+<span class="text-[11px] font-bold tracking-wider uppercase text-brand-600">Active Step</span>
+<span class="w-6 h-6 rounded-full bg-parchment-sand flex items-center justify-center text-parchment-terracotta">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</span>
+</div>
+<div>
+<p class="text-sm font-semibold text-brand-900">Step 4</p>
+<p class="text-[11px] text-slate-500 truncate mt-0.5">Moral Inventory w/ Dan M.</p>
+</div>
+</div>
+</section>
+<!-- END: QuickStatsRow -->
+<!-- SECTION: Interactive Mood & Energy Selector -->
+<!-- BEGIN: MoodSelectorCard -->
+<section class="bg-white rounded-3xl p-5 border border-[#EAE7DD] shadow-card" data-purpose="mood-tracker">
+<div class="flex items-center justify-between mb-3">
+<div>
+<h3 class="font-serif text-lg font-medium text-brand-900">How are you feeling this evening?</h3>
+<p class="text-xs text-slate-500">Honest awareness is the anchor of recovery.</p>
+</div>
+<span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-brand-50 text-brand-700">Check-in</span>
+</div>
+<!-- Emoji Selector Options -->
+<div class="grid grid-cols-5 gap-2 my-4">
+<!-- Option 1 -->
+<button class="group flex flex-col items-center p-2 rounded-2xl border border-slate-100 hover:border-brand-200 transition-all text-center" type="button">
+<span class="text-2xl transition group-hover:scale-110">😔</span>
+<span class="text-[10px] font-semibold text-slate-600 mt-1 leading-tight">Struggling</span>
+</button>
+<!-- Option 2 -->
+<button class="group flex flex-col items-center p-2 rounded-2xl border border-slate-100 hover:border-brand-200 transition-all text-center" type="button">
+<span class="text-2xl transition group-hover:scale-110">😐</span>
+<span class="text-[10px] font-semibold text-slate-600 mt-1 leading-tight">Uneasy</span>
+</button>
+<!-- Option 3 (Selected State: Grounded) -->
+<button class="group flex flex-col items-center p-2 rounded-2xl bg-brand-50/80 border-2 border-brand-600 ring-2 ring-brand-100 text-center shadow-sm" type="button">
+<span class="text-2xl transform scale-110">🌿</span>
+<span class="text-[10px] font-bold text-brand-900 mt-1 leading-tight">Grounded</span>
+</button>
+<!-- Option 4 -->
+<button class="group flex flex-col items-center p-2 rounded-2xl border border-slate-100 hover:border-brand-200 transition-all text-center" type="button">
+<span class="text-2xl transition group-hover:scale-110">😊</span>
+<span class="text-[10px] font-semibold text-slate-600 mt-1 leading-tight">Grateful</span>
+</button>
+<!-- Option 5 -->
+<button class="group flex flex-col items-center p-2 rounded-2xl border border-slate-100 hover:border-brand-200 transition-all text-center" type="button">
+<span class="text-2xl transition group-hover:scale-110">💪</span>
+<span class="text-[10px] font-semibold text-slate-600 mt-1 leading-tight">Strong</span>
+</button>
+</div>
+<!-- Range Slider for Nuanced Feeling -->
+<div class="mt-4 px-1">
+<input aria-label="Mood intensity selector" class="w-full accent-brand-800" id="mood-intensity-slider" max="5" min="1" type="range" value="3"/>
+<div class="flex justify-between text-[10px] font-semibold uppercase text-brand-600/70 tracking-wider mt-2">
+<span>Heavy Heart</span>
+<span>Steady</span>
+<span>High Hope</span>
+</div>
+</div>
+<!-- Selected State Feedback Badge -->
+<div class="mt-3 bg-[#F6F8F6] p-2.5 rounded-xl border border-brand-100/80 flex items-center gap-2">
+<span class="text-sm">🍃</span>
+<p class="text-xs text-brand-800 font-medium">
+<strong class="font-semibold text-brand-900">Calm &amp; Grounded</strong> — Finding peace in today's quiet routine.
+          </p>
+</div>
+</section>
+<!-- END: MoodSelectorCard -->
+<!-- SECTION: Urges & Triggers Check -->
+<!-- BEGIN: TriggersCheckCard -->
+<section class="bg-white rounded-3xl p-5 border border-[#EAE7DD] shadow-card" data-purpose="cravings-trigger-check">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center space-x-2">
+<span class="w-2.5 h-2.5 rounded-full bg-parchment-terracotta"></span>
+<h3 class="font-serif text-lg font-medium text-brand-900">Urges or triggers today?</h3>
+</div>
+<span class="text-[11px] font-medium text-slate-400">Confidential</span>
+</div>
+<p class="text-xs text-slate-500 mb-3.5">
+          Identifying feelings without shame helps house staff keep you safe.
+        </p>
+<!-- Urge Level Chips / Selector -->
+<div class="grid grid-cols-4 gap-2">
+<!-- None (Active Selected) -->
+<button class="py-2.5 px-3 rounded-xl border-2 border-brand-700 bg-brand-800 text-white font-semibold text-xs text-center shadow-sm" type="button">
+            None
+          </button>
+<!-- Mild -->
+<button class="py-2.5 px-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-medium text-xs text-center transition" type="button">
+            Mild
+          </button>
+<!-- Moderate -->
+<button class="py-2.5 px-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-medium text-xs text-center transition" type="button">
+            Moderate
+          </button>
+<!-- Strong -->
+<button class="py-2.5 px-3 rounded-xl border border-amber-200 bg-amber-50/40 hover:bg-amber-100/50 text-amber-800 font-medium text-xs text-center transition" type="button">
+            Strong
+          </button>
+</div>
+<!-- Support Assurance Note -->
+<div class="mt-3.5 pt-3 border-t border-slate-100 flex items-start gap-2.5 text-xs text-slate-600">
+<svg class="w-4 h-4 text-brand-600 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<p class="leading-relaxed">
+            Reaching out to House Manager <span class="font-semibold text-brand-800">Marcus T.</span> or your peer mentor is always available with zero penalty.
+          </p>
+</div>
+</section>
+<!-- END: TriggersCheckCard -->
+<!-- SECTION: Spacious Evening Journal & Gratitude Card -->
+<!-- BEGIN: JournalInputCard -->
+<section class="bg-white rounded-3xl p-5 border border-[#EAE7DD] shadow-card" data-purpose="evening-journal">
+<div class="flex items-center justify-between mb-2">
+<div>
+<h3 class="font-serif text-lg font-medium text-brand-900">Evening Journal &amp; Gratitude</h3>
+<p class="text-xs text-slate-500">What went well today? What can you surrender to tomorrow?</p>
+</div>
+<!-- Dictation / Mic Button -->
+<button aria-label="Start voice dictation" class="w-9 h-9 rounded-full bg-brand-50 hover:bg-brand-100 border border-brand-200 flex items-center justify-center text-brand-700 shadow-sm transition active:scale-95" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15a3 3 0 003-3V6a3 3 0 00-6 0v6a3 3 0 003 3z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+<!-- Guided Prompt Box -->
+<div class="mt-3 relative">
+<textarea class="w-full rounded-2xl border border-slate-200 bg-[#FCFBF8] p-3.5 text-sm text-slate-800 placeholder-slate-400 focus:bg-white focus:border-brand-600 focus:ring-1 focus:ring-brand-600 transition resize-none leading-relaxed" id="journal-entry" placeholder="• Today I was grateful for...
+• One small victory was...
+• What I am surrendering tonight..." rows="6">Today was solid. Went to the 12:00 meeting at Midtown and had coffee with my sponsor afterwards. Talked through fear in Step 4. Feeling lighter tonight, and grateful for the quiet atmosphere here at Creekside.</textarea>
+<!-- Prompt Pill Suggestions -->
+<div class="flex flex-wrap gap-1.5 mt-2.5">
+<span class="inline-flex items-center text-[11px] font-medium bg-[#F1EFE8] text-brand-800 px-2.5 py-1 rounded-lg">
+              ✨ Grateful for fellowship
+            </span>
+<span class="inline-flex items-center text-[11px] font-medium bg-[#F1EFE8] text-brand-800 px-2.5 py-1 rounded-lg">
+              ☕ Clear-headed morning
+            </span>
+<span class="inline-flex items-center text-[11px] font-medium bg-[#F1EFE8] text-brand-800 px-2.5 py-1 rounded-lg">
+              🌱 Peaceful dinner
+            </span>
+</div>
+</div>
+<!-- Meta status line: character count and save state -->
+<div class="flex items-center justify-between mt-3 text-[11px] text-slate-400 font-medium pt-2 border-t border-slate-100">
+<span class="inline-flex items-center text-brand-700">
+<svg class="w-3 h-3 mr-1 text-brand-600" fill="currentColor" viewbox="0 0 20 20">
+<path clip-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" fill-rule="evenodd"></path>
+</svg>
+            Auto-saved at 9:38 PM
+          </span>
+<span>46 words • 282 chars</span>
+</div>
+</section>
+<!-- END: JournalInputCard -->
+<!-- SECTION: Lock-in Submit Button -->
+<!-- BEGIN: SubmitActionArea -->
+<section class="pt-2 pb-3" data-purpose="submit-section">
+<button class="w-full bg-brand-800 hover:bg-brand-900 active:scale-[0.99] text-white font-semibold py-4 px-6 rounded-2xl shadow-floating flex items-center justify-center space-x-2 transition-all duration-150 border border-brand-900" type="button">
+<span class="text-base tracking-wide">Complete Today's Check-In</span>
+<svg class="w-5 h-5 ml-1 text-brand-200" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<path d="M4.5 12.75l6 6 9-13.5" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<p class="text-center text-[11px] text-brand-700/80 mt-2 font-medium">
+          🌱 Your check-in counts directly toward your weekly recovery commitment.
+        </p>
+</section>
+<!-- END: SubmitActionArea -->
+</main>
+<!-- END: MainContentScrollArea -->
+<!-- BEGIN: BottomNavigationBar -->
+<nav class="sticky bottom-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#E8E5DC] px-6 py-2 pb-6 shadow-lg">
+<div class="flex items-center justify-between">
+<!-- Home -->
+<a class="flex flex-col items-center text-slate-400 hover:text-brand-800 transition" href="#home">
+<svg class="w-5 h-5 stroke-current" fill="none" stroke-width="1.8" viewbox="0 0 24 24">
+<path d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="text-[10px] font-medium mt-1">Home</span>
+</a>
+<!-- Check-In (Active) -->
+<a class="flex flex-col items-center text-brand-800 font-semibold relative" href="#checkin">
+<span class="absolute -top-1 w-1.5 h-1.5 rounded-full bg-brand-700"></span>
+<svg class="w-5 h-5 stroke-current text-brand-800" fill="none" stroke-width="2.2" viewbox="0 0 24 24">
+<path d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="text-[10px] mt-1 text-brand-800">Check-In</span>
+</a>
+<!-- Meetings -->
+<a class="flex flex-col items-center text-slate-400 hover:text-brand-800 transition" href="#meetings">
+<svg class="w-5 h-5 stroke-current" fill="none" stroke-width="1.8" viewbox="0 0 24 24">
+<path d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="text-[10px] font-medium mt-1">Meetings</span>
+</a>
+<!-- Resources / Handbook -->
+<a class="flex flex-col items-center text-slate-400 hover:text-brand-800 transition" href="#resources">
+<svg class="w-5 h-5 stroke-current" fill="none" stroke-width="1.8" viewbox="0 0 24 24">
+<path d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="text-[10px] font-medium mt-1">Resources</span>
+</a>
+<!-- Profile / House -->
+<a class="flex flex-col items-center text-slate-400 hover:text-brand-800 transition" href="#profile">
+<svg class="w-5 h-5 stroke-current" fill="none" stroke-width="1.8" viewbox="0 0 24 24">
+<path d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="text-[10px] font-medium mt-1">Profile</span>
+</a>
+</div>
+</nav>
+<!-- END: BottomNavigationBar -->
+</div>
+<!-- BEGIN: Interactive Feedback Script -->
+<script data-purpose="simple-interactions">
+    // Add lightweight client-side selection feedback
+    document.addEventListener('DOMContentLoaded', () => {
+      // Mood selector pill interactions
+      const moodButtons = document.querySelectorAll('[data-purpose="mood-tracker"] .grid button');
+      moodButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          moodButtons.forEach(b => {
+            b.classList.remove('bg-brand-50/80', 'border-2', 'border-brand-600', 'ring-2', 'ring-brand-100');
+            b.classList.add('border', 'border-slate-100');
+          });
+          btn.classList.add('bg-brand-50/80', 'border-2', 'border-brand-600', 'ring-2', 'ring-brand-100');
+          btn.classList.remove('border-slate-100');
+        });
+      });
+
+      // Urge chip interactions
+      const urgeButtons = document.querySelectorAll('[data-purpose="cravings-trigger-check"] .grid button');
+      urgeButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          urgeButtons.forEach(b => {
+            b.className = 'py-2.5 px-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-medium text-xs text-center transition';
+          });
+          btn.className = 'py-2.5 px-3 rounded-xl border-2 border-brand-700 bg-brand-800 text-white font-semibold text-xs text-center shadow-sm';
+        });
+      });
+    });
+  </script>
+<!-- END: Interactive Feedback Script -->
+</body></html>

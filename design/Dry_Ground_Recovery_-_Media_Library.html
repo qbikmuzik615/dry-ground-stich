@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Dry Ground Recovery - Resident Dashboard</title>
+<!-- Tailwind CSS CDN with Plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Plus Jakarta Sans & Inter for clean wellness aesthetic -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Playfair+Display:ital,wght@0,600;1,500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#F4F7F5',
+              100: '#E6ECE8',
+              200: '#CAD8CF',
+              300: '#A6BFB0',
+              500: '#527D66',
+              600: '#3D624F',
+              700: '#2A4A3B',
+              800: '#1D352A',
+              900: '#14251D',
+            },
+            terracotta: {
+              50: '#FFF7F4',
+              100: '#FFECE4',
+              500: '#E07A5F',
+              600: '#C76348'
+            },
+            sand: {
+              50: '#FAF8F5',
+              100: '#F5EFEB',
+              200: '#ECE2DA',
+              300: '#DECFC2'
+            },
+            calmSage: '#EBF1ED'
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif']
+          },
+          boxShadow: {
+            'soft': '0 4px 20px -2px rgba(42, 74, 59, 0.06), 0 2px 6px -1px rgba(0, 0, 0, 0.02)',
+            'card': '0 8px 30px rgba(26, 46, 36, 0.05)',
+            'elevated': '0 14px 34px -4px rgba(29, 53, 42, 0.12)'
+          }
+        }
+      }
+    }
+  </script>
+<!-- BEGIN: Custom Style Definitions -->
+<style data-purpose="base-theme">
+    body {
+      background-color: #ECEFE8;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* Smooth custom scrollbar for mobile container */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<style data-purpose="layout-decorations">
+    .sunburst-gradient {
+      background: radial-gradient(circle at 50% 120%, rgba(245, 178, 127, 0.28) 0%, rgba(230, 236, 232, 0.1) 70%, transparent 100%);
+    }
+    .badge-ring {
+      background: conic-gradient(#3D624F 0% 72%, #E2ECE5 72% 100%);
+    }
+  </style>
+<!-- END: Custom Style Definitions -->
+<meta content="mobile_tab" name="shell-type"/></head>
+<body class="flex justify-center items-center min-h-screen p-0 sm:py-6 text-slate-800 antialiased selection:bg-brand-500 selection:text-white" data-__gcrweb-annotatedpagecontent-processed="2D3B44FB8E31BC62CC238B94DA14A59B">
+<!-- BEGIN: MobileDeviceFrame -->
+<main class="w-full max-w-[430px] bg-[#FAF8F5] min-h-screen sm:min-h-[920px] sm:max-h-[932px] sm:rounded-[48px] sm:shadow-2xl overflow-hidden flex flex-col relative border-0 sm:border-[8px] border-slate-900/90 shadow-2xl"><div class="flex flex-col w-full pb-10">
+<!-- Header Nav & Subtitle Bar -->
+<div class="px-margin pt-4 pb-3 flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<button aria-label="Go back" class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[20px]">arrow_back</span>
+</button>
+<div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-secondary text-[18px]">graphic_eq</span>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Recovery Audio</h1>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span>Dry Ground</span>
+<span class="inline-block w-1 h-1 rounded-full bg-outline-variant"></span>
+<span>Nashville Sanctuary</span>
+</p>
+</div>
+</div>
+<div class="flex items-center gap-space-xs">
+<button aria-label="Saved Bookmarks" class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[20px]">bookmark</span>
+</button>
+<div class="w-10 h-10 rounded-full overflow-hidden shadow-sm bg-surface-container-high flex items-center justify-center">
+<img alt="Dry Ground Emblem" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0orlNK5eWjnnlYiNuf4uXTxggAPXrJsJhBwJa-uT3jvUj5ju0bmS7paxnSgl10N3Rj5kRzCyWIF114q90vozGaxZIv_YqDQDAwrqYRMuj-F2gZuLGEaSChflioducv0nxwM_RBpzHBORRtrIvUmGkNYZNUTL2UsTbrQeLbrPNnI0KJnhoCwlv1PQJZBfwUOCCnD51UVtfsmT-OhbPmkptnPnp4bUNcqIeqOPm1JzEyaHoYLq1rV4Q"/>
+</div>
+</div>
+</div>
+<!-- Search & Filter Bar -->
+<div class="px-margin mt-2 flex items-center gap-space-sm">
+<div class="flex-1 bg-surface-container-lowest rounded-full shadow-sm flex items-center px-4 py-2.5 gap-2.5">
+<span class="material-symbols-outlined text-outline text-[20px]">search</span>
+<input class="w-full bg-transparent border-0 p-0 text-on-surface font-body-sm text-body-sm placeholder:text-outline focus:ring-0 focus:outline-none" placeholder="Search speaker tapes, breathwork..." type="text"/>
+</div>
+<button aria-label="Filter audio" class="relative w-11 h-11 rounded-full bg-surface-container-lowest shadow-sm flex items-center justify-center text-on-surface active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[20px]">tune</span>
+<span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-tertiary-container"></span>
+</button>
+</div>
+<!-- Scrollable Categories -->
+<div class="mt-4 overflow-x-auto no-scrollbar px-margin flex items-center gap-2">
+<button class="whitespace-nowrap px-4 py-2 rounded-full bg-primary text-on-primary font-label-md text-label-md shadow-sm" type="button">
+      All Audio
+    </button>
+<button class="whitespace-nowrap px-4 py-2 rounded-full bg-surface-container-lowest text-on-surface font-label-md text-label-md active:bg-surface-container shadow-sm" type="button">
+      Speaker Tapes
+    </button>
+<button class="whitespace-nowrap px-4 py-2 rounded-full bg-surface-container-lowest text-on-surface font-label-md text-label-md active:bg-surface-container shadow-sm" type="button">
+      Guided Meditations
+    </button>
+<button class="whitespace-nowrap px-4 py-2 rounded-full bg-surface-container-lowest text-on-surface font-label-md text-label-md active:bg-surface-container shadow-sm" type="button">
+      12-Step Guides
+    </button>
+<button class="whitespace-nowrap px-4 py-2 rounded-full bg-surface-container-lowest text-on-surface font-label-md text-label-md active:bg-surface-container shadow-sm" type="button">
+      Devotionals &amp; Faith
+    </button>
+<button class="whitespace-nowrap px-4 py-2 rounded-full bg-surface-container-lowest text-on-surface font-label-md text-label-md active:bg-surface-container shadow-sm" type="button">
+      House Workshops
+    </button>
+</div>
+<!-- Offline Status Pill -->
+<div class="px-margin mt-3">
+<div class="bg-secondary-container/50 px-3.5 py-2 rounded-xl flex items-center justify-between text-on-secondary-container">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">cloud_done</span>
+<span class="font-label-sm text-label-sm">3 talks saved for offline listening</span>
+</div>
+<span class="font-label-sm text-label-sm opacity-75">No Wi-Fi needed</span>
+</div>
+</div>
+<!-- Continue Listening (Hero Card) -->
+<div class="px-margin mt-4">
+<div class="relative overflow-hidden rounded-2xl bg-primary text-on-primary shadow-lg p-5">
+<!-- Ambient Backing Blur Shape -->
+<div class="absolute -right-10 -bottom-10 w-44 h-44 rounded-full bg-secondary opacity-30 blur-2xl pointer-events-none"></div>
+<div class="relative z-10 flex items-start justify-between">
+<div>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-tertiary-container text-tertiary-fixed font-label-sm text-label-sm uppercase">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed animate-ping"></span>
+            Speaker Tape • 42 min
+          </span>
+<h2 class="mt-2.5 font-headline-md text-headline-md font-bold tracking-tight text-surface-container-lowest">
+            Finding Ground: The Power of Step One
+          </h2>
+<p class="font-body-sm text-body-sm text-surface-variant/90 mt-0.5">
+            Marcus Vance • House Director
+          </p>
+</div>
+<div class="w-11 h-11 rounded-xl bg-surface-container-lowest/10 backdrop-blur-md flex items-center justify-center shrink-0">
+<img alt="Dry Ground" class="w-8 h-8 rounded-lg object-cover opacity-90" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0orlNK5eWjnnlYiNuf4uXTxggAPXrJsJhBwJa-uT3jvUj5ju0bmS7paxnSgl10N3Rj5kRzCyWIF114q90vozGaxZIv_YqDQDAwrqYRMuj-F2gZuLGEaSChflioducv0nxwM_RBpzHBORRtrIvUmGkNYZNUTL2UsTbrQeLbrPNnI0KJnhoCwlv1PQJZBfwUOCCnD51UVtfsmT-OhbPmkptnPnp4bUNcqIeqOPm1JzEyaHoYLq1rV4Q"/>
+</div>
+</div>
+<!-- Scrubber & Time -->
+<div class="relative z-10 mt-5">
+<div class="w-full bg-surface-container-highest/20 rounded-full h-1.5 overflow-hidden">
+<div class="bg-tertiary-fixed-dim h-full rounded-full" style="width: 58%;"></div>
+</div>
+<div class="flex items-center justify-between mt-1.5 text-surface-variant font-label-sm text-label-sm">
+<span>24:15</span>
+<span>42:00</span>
+</div>
+</div>
+<!-- Playback Controls -->
+<div class="relative z-10 mt-3 pt-2 flex items-center justify-between">
+<div class="flex items-center gap-4 text-surface-container-lowest">
+<button aria-label="Rewind 15 seconds" class="active:scale-90 transition-transform" type="button">
+<span class="material-symbols-outlined text-[24px]">export_notes</span>
+</button>
+<button aria-label="Pause playback" class="w-12 h-12 rounded-full bg-surface-container-lowest text-primary shadow-md flex items-center justify-center active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">pause</span>
+</button>
+<button aria-label="Fast forward 30 seconds" class="active:scale-90 transition-transform" type="button">
+<span class="material-symbols-outlined text-[24px]">forward_30</span>
+</button>
+</div>
+<!-- Animated Audio Waveform Mockup -->
+<div class="flex items-center gap-1 h-6 px-3 rounded-lg bg-surface-container-lowest/10">
+<span class="w-0.5 h-3 bg-tertiary-fixed rounded-full animate-pulse"></span>
+<span class="w-0.5 h-5 bg-tertiary-fixed rounded-full animate-bounce"></span>
+<span class="w-0.5 h-2 bg-tertiary-fixed rounded-full animate-pulse"></span>
+<span class="w-0.5 h-6 bg-tertiary-fixed rounded-full animate-bounce"></span>
+<span class="w-0.5 h-3 bg-tertiary-fixed rounded-full animate-pulse"></span>
+</div>
+<button aria-label="Downloaded offline" class="text-surface-container-lowest opacity-90 active:scale-90 transition-transform" type="button">
+<span class="material-symbols-outlined text-[22px]">download_done</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Section Header -->
+<div class="px-margin mt-6 flex items-center justify-between">
+<div class="flex items-baseline gap-2">
+<h3 class="font-headline-md text-headline-md text-on-surface">Curated Sessions</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Nashville Catalog</span>
+</div>
+<button class="font-label-md text-label-md text-secondary font-semibold hover:underline" type="button">
+      View All
+    </button>
+</div>
+<!-- Audio Episode Cards Stack -->
+<div class="px-margin mt-3 flex flex-col gap-3">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest rounded-2xl p-4 shadow-sm flex flex-col gap-3 active:bg-surface-container-low transition-colors">
+<div class="flex items-start gap-3.5">
+<div class="relative w-16 h-16 rounded-xl overflow-hidden shrink-0 shadow-sm bg-surface-container">
+<img alt="Dry Ground Emblem" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0orlNK5eWjnnlYiNuf4uXTxggAPXrJsJhBwJa-uT3jvUj5ju0bmS7paxnSgl10N3Rj5kRzCyWIF114q90vozGaxZIv_YqDQDAwrqYRMuj-F2gZuLGEaSChflioducv0nxwM_RBpzHBORRtrIvUmGkNYZNUTL2UsTbrQeLbrPNnI0KJnhoCwlv1PQJZBfwUOCCnD51UVtfsmT-OhbPmkptnPnp4bUNcqIeqOPm1JzEyaHoYLq1rV4Q"/>
+<div class="absolute inset-0 bg-primary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[24px]" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-semibold">
+              Speaker Tape
+            </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">schedule</span>
+              38 min
+            </span>
+</div>
+<h4 class="font-title-md text-title-md text-on-surface font-semibold truncate mt-1">
+            Overcoming the First 30 Days: Stories of Resilience
+          </h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">
+            Jon Boucher • Founder, Dry Ground
+          </p>
+</div>
+</div>
+<!-- Progress scrubber & meta stats -->
+<div class="flex items-center justify-between pt-1">
+<div class="flex-1 max-w-[200px]">
+<div class="w-full bg-surface-container-highest rounded-full h-1">
+<div class="bg-secondary h-full rounded-full" style="width: 35%;"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant block mt-1">35% listened</span>
+</div>
+<div class="flex items-center gap-3 text-on-surface-variant font-label-sm text-label-sm">
+<span class="flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[14px]">headphones</span>
+            1.2k
+          </span>
+<button aria-label="Download talk" class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-on-surface active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[16px]">file_download</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest rounded-2xl p-4 shadow-sm flex items-center justify-between gap-3.5 active:bg-surface-container-low transition-colors">
+<div class="relative w-16 h-16 rounded-xl overflow-hidden shrink-0 shadow-sm bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Close up of river stones in still water bathed in warm morning light, serene meditation concept, muted sage and warm sand tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgqUAIN5CLoBs4VvHEl9R4c8glX8brXG2PC5ECOFvFEKx86BLX9Jo8-e4U9s-NvwC2--An-2hjF15SSAkLd5fidkC-4ruIAOx-S9lo7WB7kjy-OCTDmGdMDKlzxco8X0914JlEry4G-JPO5TOd5KqoNTsiL-cnDQN6-QNXl9K9m8r3rE-yC7p6bYkQB9wBPTtF42mWvOjcRzLASxGXewJ14-wD0HrwvLMBH_Mr3VE"/>
+<div class="absolute inset-0 bg-primary/10"></div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold">
+            Meditation
+          </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">15 min • Craving Reset</span>
+</div>
+<h4 class="font-title-md text-title-md text-on-surface font-semibold truncate mt-1">
+          Evening Urge Surfing &amp; Breathwork
+        </h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">
+          Serenity Sessions • Calming Anxiety
+        </p>
+</div>
+<button aria-label="Play Urge Surfing" class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-secondary active:scale-90 transition-transform shrink-0" type="button">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest rounded-2xl p-4 shadow-sm flex flex-col gap-2.5 active:bg-surface-container-low transition-colors">
+<div class="flex items-start justify-between gap-3">
+<div class="relative w-16 h-16 rounded-xl overflow-hidden shrink-0 shadow-sm bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="A vintage worn notebook journal with an ink pen resting on an aged wooden sanctuary desk, warm dramatic lighting, contemplative mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXmi1N0D3IAF2zn0ESo8hnvhfUPLsXHDSorV_X3VtsGyhvyjJxF6zN-aj0jiIs0tk6w_ANY4BMpxK_6LeKudlPmAfi-Zw_3NsJp5r2CT6VCzSZ5Oc7TkT3lPVSDENuNdavWP8UUX1cL_KrORJnKQ5y60nl9wBF43PBQA2z3xtah9ShYH9uc4aRucYTnfyzU562OwgGJaGpDQ1cP1Sva7w54RIwLJX3lwM13XKeTJ0"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm font-semibold">
+              Step Work
+            </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">52 min</span>
+</div>
+<h4 class="font-title-md text-title-md text-on-surface font-semibold truncate mt-1">
+            Step 4 Moral Inventory: Facing the Fear
+          </h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">
+            Step Workshop Series • Part 4 of 12
+          </p>
+</div>
+<button aria-label="Play Step 4" class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center active:scale-90 transition-transform shrink-0 shadow-sm" type="button">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+</div>
+<div class="flex items-center justify-between pt-1 border-t border-transparent">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-secondary">
+<span class="material-symbols-outlined text-[15px]">description</span>
+          PDF Workbook Included
+        </span>
+<button class="font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface" type="button">
+          View Notes
+        </button>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface-container-lowest rounded-2xl p-4 shadow-sm flex items-center justify-between gap-3.5 active:bg-surface-container-low transition-colors">
+<div class="relative w-16 h-16 rounded-xl overflow-hidden shrink-0 shadow-sm bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="A circle of wooden chairs in a sunlit historic brick sanctuary room in Nashville, warm ambient light, safe recovery environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkAuGjlYBEkIjsiu37lYdIhMObAc0sqEEmCDkKKYzQT0YRza22pU0g-Gskw0kW-Imz17S9r422j_JnDECDBmxBHgaq-V955xRtqApHM1bVBv-jpW7xjEkxi0UJPt9myuApNfOA1Imc-0t-WaQsENOTEv700oUGDTvHo0gnSP6jH9oAV4NYPuFa8kUYyG-8_HSIRWlrE1jDW5I3aysEJppVRaf3e8XwxmJ8NJQ-oMA"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-semibold">
+            Speaker Tape
+          </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">45 min • Full Story</span>
+</div>
+<h4 class="font-title-md text-title-md text-on-surface font-semibold truncate mt-1">
+          Nashville Men's Group: Faith in the Storm
+        </h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">
+          David R. • Creekside Alumni
+        </p>
+</div>
+<button aria-label="Play Nashville Men's Group" class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-secondary active:scale-90 transition-transform shrink-0" type="button">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+</div>
+<!-- Card 5 -->
+<div class="bg-surface-container-lowest rounded-2xl p-4 shadow-sm flex items-center justify-between gap-3.5 active:bg-surface-container-low transition-colors">
+<div class="relative w-16 h-16 rounded-xl overflow-hidden shrink-0 shadow-sm bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Quiet golden sunrise piercing through misty Tennessee forest trees, calm morning reflection, soft warm light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgsrAWZH7Qlp5Xf2IfbD3Y1lQKVdQ42zxBkhcbeSrQdsUA-bEov6AHjCWe3utcA0FsEiMv_v22UZIGpE7dv1POauZbwPTwENPI6I_lxPHvfEUf639jvib5Mye6J5Wf899PdW0cuyIiJaXMBG7izbR-fXNPfHT8uUlshu1XPtTZTiRzTq07JIEKoi2sCAaiM2pvdx0HXe-6qwLDCtJmOEuCvhWoXK_j9kfth6H5YWg"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm font-semibold">
+            Devotional
+          </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">10 min • Morning Routine</span>
+</div>
+<h4 class="font-title-md text-title-md text-on-surface font-semibold truncate mt-1">
+          The Serenity Prayer in Action: Daily Surrender
+        </h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">
+          Morning Anchor Readings
+        </p>
+</div>
+<button aria-label="Play Serenity Prayer Devotional" class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-secondary active:scale-90 transition-transform shrink-0" type="button">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+</div>
+</div>
+<!-- Bottom Floating Mini Player Helper Bar -->
+<div class="px-margin mt-6">
+<div class="bg-surface-container p-3 rounded-2xl flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-secondary text-[20px]">volume_up</span>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface font-semibold">Sleep Timer Available</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant text-[12px]">Auto-stop audio during evening rest</p>
+</div>
+</div>
+<button class="px-3 py-1.5 rounded-full bg-surface-container-lowest text-on-surface font-label-sm text-label-sm shadow-sm active:scale-95 transition-transform" type="button">
+        Set Timer
+      </button>
+</div>
+</div>
+</div></main>
+<!-- END: MobileDeviceFrame -->
+</body></html>

@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Dry Ground Recovery - Resident Dashboard</title>
+<!-- Tailwind CSS CDN with Plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Plus Jakarta Sans & Inter for clean wellness aesthetic -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Playfair+Display:ital,wght@0,600;1,500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#F4F7F5',
+              100: '#E6ECE8',
+              200: '#CAD8CF',
+              300: '#A6BFB0',
+              500: '#527D66',
+              600: '#3D624F',
+              700: '#2A4A3B',
+              800: '#1D352A',
+              900: '#14251D',
+            },
+            terracotta: {
+              50: '#FFF7F4',
+              100: '#FFECE4',
+              500: '#E07A5F',
+              600: '#C76348'
+            },
+            sand: {
+              50: '#FAF8F5',
+              100: '#F5EFEB',
+              200: '#ECE2DA',
+              300: '#DECFC2'
+            },
+            calmSage: '#EBF1ED'
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif']
+          },
+          boxShadow: {
+            'soft': '0 4px 20px -2px rgba(42, 74, 59, 0.06), 0 2px 6px -1px rgba(0, 0, 0, 0.02)',
+            'card': '0 8px 30px rgba(26, 46, 36, 0.05)',
+            'elevated': '0 14px 34px -4px rgba(29, 53, 42, 0.12)'
+          }
+        }
+      }
+    }
+  </script>
+<!-- BEGIN: Custom Style Definitions -->
+<style data-purpose="base-theme">
+    body {
+      background-color: #ECEFE8;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* Smooth custom scrollbar for mobile container */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<style data-purpose="layout-decorations">
+    .sunburst-gradient {
+      background: radial-gradient(circle at 50% 120%, rgba(245, 178, 127, 0.28) 0%, rgba(230, 236, 232, 0.1) 70%, transparent 100%);
+    }
+    .badge-ring {
+      background: conic-gradient(#3D624F 0% 72%, #E2ECE5 72% 100%);
+    }
+  </style>
+<!-- END: Custom Style Definitions -->
+<meta content="mobile_tab" name="shell-type"/></head>
+<body class="flex justify-center items-center min-h-screen p-0 sm:py-6 text-slate-800 antialiased selection:bg-brand-500 selection:text-white" data-__gcrweb-annotatedpagecontent-processed="2D3B44FB8E31BC62CC238B94DA14A59B">
+<!-- BEGIN: MobileDeviceFrame -->
+<main class="w-full max-w-[430px] bg-[#FAF8F5] min-h-screen sm:min-h-[920px] sm:max-h-[932px] sm:rounded-[48px] sm:shadow-2xl overflow-hidden flex flex-col relative border-0 sm:border-[8px] border-slate-900/90 shadow-2xl"><div class="flex flex-col w-full pb-28">
+<!-- Top Navigation & Community Header -->
+<header class="px-5 pt-4 pb-3 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<button aria-label="Go back" class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-primary active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-lg">arrow_back</span>
+</button>
+<div class="flex items-center gap-2.5">
+<img alt="Dry Ground Recovery Logo" class="w-8 h-8 rounded-full object-contain bg-surface-container-high p-1" src="https://lh3.googleusercontent.com/aida/ALJJyrCX8jq44od9gtGafkmuqmVaIJKSgrAIEXXGgnNZr95dTIDzqZ_eIimOzNPxCet4FLmWM88wD3Vu3CUNAauFshPXIri-QOHNnOhAN3xP3KL1dQlyLG4iGXAeR-od8yjJIsFyL14DFxnS_vLvJMe9qMv_8Fq9TtlP3mwrl6uJy4hMUQYSHs6Yxx777clQhJoudlxK7LhXCfU-J7IYAMmIhTRTm8M7GndF4lyQrq6Z6iNl"/>
+<div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface font-semibold tracking-tight">Messages &amp; Support</h1>
+<p class="font-label-sm text-label-sm text-secondary flex items-center gap-1 font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary inline-block"></span>
+            Dry Ground • Creekside House
+          </p>
+</div>
+</div>
+</div>
+<button aria-label="Compose new message" class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-md active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-xl">edit_square</span>
+</button>
+</header>
+<!-- Emergency Craving & Crisis Shield -->
+<section class="mx-5 my-2">
+<div class="relative overflow-hidden rounded-2xl bg-tertiary-container text-on-tertiary shadow-lg p-4">
+<div class="flex items-start justify-between gap-3 mb-2.5">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-full bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-base">crisis_alert</span>
+</div>
+<span class="font-title-md text-title-md font-bold tracking-tight text-on-tertiary">Immediate Craving &amp; Safety</span>
+</div>
+<span class="bg-tertiary-fixed-dim/25 text-tertiary-fixed text-label-sm font-label-sm px-2 py-0.5 rounded-full uppercase tracking-wider font-semibold">24/7 Shield</span>
+</div>
+<p class="font-body-sm text-body-sm text-tertiary-fixed/90 mb-3 leading-relaxed">
+        Safe, confidential &amp; immediate assistance. You never have to carry this moment alone.
+      </p>
+<div class="grid grid-cols-2 gap-2">
+<a class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-tertiary-fixed text-on-tertiary-fixed font-title-md text-body-sm font-semibold active:opacity-90 shadow-sm transition-opacity text-center" href="tel:988">
+<span class="material-symbols-outlined text-base">phone_in_talk</span>
+<span>988 / House Desk</span>
+</a>
+<button class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-on-tertiary-container/30 text-on-tertiary font-title-md text-body-sm font-semibold border-none active:opacity-85 transition-opacity text-center" id="sosBtn" onclick="triggerSosModal()">
+<span class="material-symbols-outlined text-base">emergency</span>
+<span id="sosBtnText">Sponsor SOS</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Horizontal Trusted Circle Tray -->
+<section class="mt-4 mb-2">
+<div class="px-5 flex items-center justify-between mb-2.5">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-secondary text-base">shield_person</span>
+<h2 class="font-title-md text-title-md text-on-surface font-semibold">Trusted Circle</h2>
+</div>
+<button class="font-label-sm text-label-sm text-secondary font-bold tracking-wide uppercase">House Directory</button>
+</div>
+<!-- Scrollable Avatar Track -->
+<div class="flex gap-3 overflow-x-auto px-5 no-scrollbar py-1">
+<!-- Dave K. -->
+<div class="flex flex-col items-center min-w-[70px] text-center cursor-pointer group" onclick="selectRecipient('Dave K.', '12-Step Sponsor')">
+<div class="relative mb-1.5">
+<img class="w-14 h-14 rounded-full object-cover shadow-sm ring-2 ring-secondary/40" data-alt="Warm portrait photo of Dave, a calm 52 year old mature mentor in a casual collared flannel shirt outdoors in natural soft sunlight, earthy tones" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAw_HtruKkTPizfXyRDQLGwF18hTZeusu-fuRZm5dvgUNj6JgWneYqd9AiLctHbUJegq2EbL6_XqJjp76FUMLRuZmGEn7_i2UuUIfHuNbXeIPQJTsDVOex2q9kI7GPOwkKThdxTXQDovLn4pr01i6Aa9yndPElGNrHJxXLeWGhbd1J-tsuyI9a4O3RlbQr1A7UHiM5qpmGrdf4FggKDb5VJ6tQ7b2Wg4jOw_eMrpqc"/>
+<span class="absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-secondary ring-2 ring-surface"></span>
+</div>
+<span class="font-title-md text-label-sm font-semibold text-on-surface truncate w-16">Dave K.</span>
+<span class="font-label-sm text-[10px] text-secondary font-medium truncate w-16">8 Yrs Cln</span>
+</div>
+<!-- Marcus D. (House Mgr) -->
+<div class="flex flex-col items-center min-w-[70px] text-center cursor-pointer group" onclick="selectRecipient('Marcus D.', 'House Manager')">
+<div class="relative mb-1.5">
+<img class="w-14 h-14 rounded-full object-cover shadow-sm ring-2 ring-primary/40" data-alt="Portrait photo of Marcus, a warm African American house manager in his early 40s wearing a sage green fleece jacket with an encouraging genuine smile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKplEWpPxpkG_jYDp6EppHFcShbQVlfdy4xxYUwGOLBvSZax57dLMLJIVUjcJI_J4d0BCGx0K6bX7e8H79EAU57peYugSByJ5bgbJc7O4AUEw5SfTL3Znb5w7nxOgMg4wRrGCTHG1vtOqlLmTXYr2eUG6KFQeFpvbtFvd6g4znqs-TXPxllhtagvrBkdNPmsti3byYGfhlPp_x8iCS93sy_Uf0bWvIrfBmVkcemHU"/>
+<span class="absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-secondary ring-2 ring-surface"></span>
+</div>
+<span class="font-title-md text-label-sm font-semibold text-on-surface truncate w-16">Marcus D.</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant font-medium truncate w-16">Staff Mgr</span>
+</div>
+<!-- Brandon T. -->
+<div class="flex flex-col items-center min-w-[70px] text-center cursor-pointer group" onclick="selectRecipient('Brandon T.', 'Senior Peer Buddy')">
+<div class="relative mb-1.5">
+<img class="w-14 h-14 rounded-full object-cover shadow-sm ring-2 ring-secondary/30" data-alt="Portrait of Brandon, a young man with a warm smile, wearing a knitted beanie and denim jacket in a cozy recovery community center" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA44ANAZnMWRbU2c8RB-ECANfr4O2SKWH4-HA4JtD_yQ_6ZB7QX71aWlhWibIm719_nNJb9VpmIlZu4mxoPWICtUP7vALC5pEpFbDjRZ7SPglozsdWKQcNj0apS7Vgu7SWx66a0F90DMogNZYcoVir8PKd83mXKgGA18NZFJNnMKNX1GiWZfaH754EXxldgBOqMG4x6yf0inKl8UEAuxXVwTXIOLGxvlhiIkJAwshA"/>
+<span class="absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-secondary ring-2 ring-surface"></span>
+</div>
+<span class="font-title-md text-label-sm font-semibold text-on-surface truncate w-16">Brandon T.</span>
+<span class="font-label-sm text-[10px] text-secondary font-medium truncate w-16">1.5 Yrs</span>
+</div>
+<!-- Jon Boucher -->
+<div class="flex flex-col items-center min-w-[70px] text-center cursor-pointer group" onclick="selectRecipient('Jon Boucher', 'Director &amp; Founder')">
+<div class="relative mb-1.5">
+<img class="w-14 h-14 rounded-full object-cover shadow-sm ring-2 ring-outline-variant" data-alt="Portrait of Jon Boucher, founder with graying beard, friendly eyes, wearing a dark green canvas jacket, serene natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkTD7UYk6NzBO1-9pbAymlbCrigGQHvmYo2j6qEsyJaDnnTPUxBtYqjM0KQebChYW2_I9eR6aRio_ZVnXaMzeTewZDM3DS9CHjZAVpiojCWzNjwENOooOzUL5yPtjjB4WSRSH_4q2Ixb4yFOBmas6qWt8aYpu8pl4qUCzZBHsZXFqOziMvzxpiHISB0s9eqofIlgEGi_9Au4QsSz7G3wj2HcgHyopCDJkW3Ovf8yM"/>
+<span class="absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-outline ring-2 ring-surface"></span>
+</div>
+<span class="font-title-md text-label-sm font-semibold text-on-surface truncate w-16">Jon B.</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant font-medium truncate w-16">Director</span>
+</div>
+<!-- Chris L. -->
+<div class="flex flex-col items-center min-w-[70px] text-center cursor-pointer group" onclick="selectRecipient('Chris L.', 'Housemate Rm 2B')">
+<div class="relative mb-1.5">
+<img class="w-14 h-14 rounded-full object-cover shadow-sm ring-2 ring-outline-variant" data-alt="Portrait photo of a young man smiling softly indoors at a community wooden table, warm gentle ambient room lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpkZW-dHjB8yj0HVOamcjjOy2zL3J81GG3o_R427y5m_ZKnjLNLeBpTlmuIrfe7BsEe1SJ0vms4xJyivjP5xBGH693O5vX8eZzcnVDxzI-xwGDKHTxWgD5CfmnxArdvunu0ZlpS66DrhH5X2PRW9Gb3T2fxH2idsqEq6Y2CdPhP5hEgbem6eGWeii69wajL6ZiFdkucbp5wJ1MiA-Ovy5aB9M5sziOiOmv-byRd-c"/>
+<span class="absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-outline-variant ring-2 ring-surface"></span>
+</div>
+<span class="font-title-md text-label-sm font-semibold text-on-surface truncate w-16">Chris L.</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant font-medium truncate w-16">Room 2B</span>
+</div>
+</div>
+</section>
+<!-- Segmented Tab Bar -->
+<section class="px-5 mt-4 mb-3">
+<div class="p-1 rounded-2xl bg-surface-container flex items-center gap-1 shadow-sm">
+<button class="flex-1 py-2 rounded-xl text-center font-title-md text-body-sm font-semibold transition-all bg-primary-container text-on-primary" id="tabSponsors" onclick="switchFilter('sponsors')">
+        Sponsors &amp; Staff
+      </button>
+<button class="flex-1 py-2 rounded-xl text-center font-title-md text-body-sm font-medium transition-all text-on-surface-variant hover:text-on-surface" id="tabHouse" onclick="switchFilter('house')">
+        House Peers
+      </button>
+<button class="flex-1 py-2 rounded-xl text-center font-title-md text-body-sm font-medium transition-all text-on-surface-variant hover:text-on-surface flex items-center justify-center gap-1.5" id="tabAll" onclick="switchFilter('all')">
+<span>All</span>
+<span class="px-1.5 py-0.2 rounded-full bg-secondary-container text-on-secondary-container text-[11px] font-bold">3</span>
+</button>
+</div>
+</section>
+<!-- Active Conversations Thread List -->
+<section class="px-5 flex flex-col gap-2.5" id="chatListContainer">
+<!-- Thread 1: Dave K. (Sponsor) -->
+<article class="chat-thread-card p-3.5 rounded-2xl bg-surface-container-lowest shadow-sm hover:shadow-md transition-shadow cursor-pointer active:scale-[0.99]" data-category="sponsors" onclick="openChat('Dave K.', 'Sponsor')">
+<div class="flex items-start gap-3">
+<div class="relative flex-shrink-0">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="Portrait photo of Dave, recovery sponsor, in natural outdoor sunlight with friendly supportive expression" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBx9qz42P9LICksu5Wymn_Uq_wv8-bGZiK3k1R0Fi0imqpaHxlr6Vq9rFfetu2T78G60G0g-wjcstCOKgffs_i3wv9Dw6aRfAl5-rnJ18JmbuhV7GFClW0lHlbZa0nXl-VWIc63huoVoCO69_7oa7f9FHQhBFYTDEtZnVHgBjgfnTaMx037GxuoTO1rCreSDG_NEVSrKuttUNqP7Eeg9Ik_2c0wyI5C7IObRnarNtY"/>
+<span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-secondary ring-2 ring-surface-container-lowest"></span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-1 mb-0.5">
+<div class="flex items-center gap-1.5 truncate">
+<span class="font-title-md text-title-md font-semibold text-on-surface truncate">Dave K.</span>
+<span class="px-1.5 py-0.5 rounded-md bg-secondary-container text-on-secondary-container font-label-sm text-[10px] font-bold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[11px]">verified</span>
+                Sponsor
+              </span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-semibold flex-shrink-0">8m ago</span>
+</div>
+<p class="font-body-md text-body-sm text-on-surface font-medium truncate mb-1">
+            "Checking in on you after the 7 PM meeting. How was your step work discussion?"
+          </p>
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-[11px] text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-secondary">check_circle</span>
+              Sobriety Anchor
+            </span>
+<span class="w-5 h-5 rounded-full bg-primary text-on-primary text-[11px] font-bold flex items-center justify-center">2</span>
+</div>
+</div>
+</div>
+</article>
+<!-- Thread 2: Marcus D. (House Manager) -->
+<article class="chat-thread-card p-3.5 rounded-2xl bg-surface-container-lowest shadow-sm hover:shadow-md transition-shadow cursor-pointer active:scale-[0.99]" data-category="sponsors" onclick="openChat('Marcus D.', 'House Manager')">
+<div class="flex items-start gap-3">
+<div class="relative flex-shrink-0">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="Portrait photo of Marcus, Creekside house manager smiling warmly, indoors at the community house office" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBj1cM-o90LNJ4RPWPGLXxLoGAchwPbHjFt3X62CYpk4uFesWKwE10qowew1lg678fDAfiJYaMJQXfRebxGHV7pwjOhKT5gZ0FgCzAW8d7EmCauEyhifpSI5s0enKucXYiPowRUlYbxbTo9iGaSCz020K8_5LjdDc-FEzrlcKDhIH506T-j2cGBXCstcWyhQJxNFVqK6cq6YXw7Vte0Z-OJg561PdpOmshxnlEqsb4"/>
+<span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-secondary ring-2 ring-surface-container-lowest"></span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-1 mb-0.5">
+<div class="flex items-center gap-1.5 truncate">
+<span class="font-title-md text-title-md font-semibold text-on-surface truncate">Marcus D.</span>
+<span class="px-1.5 py-0.5 rounded-md bg-surface-container-high text-on-surface-variant font-label-sm text-[10px] font-bold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[11px]">badge</span>
+                Staff
+              </span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant flex-shrink-0">34m ago</span>
+</div>
+<p class="font-body-md text-body-sm text-on-surface font-medium truncate mb-1">
+            "Reminder: sign-off for tomorrow morning ride pass is confirmed."
+          </p>
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-[11px] text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-secondary">verified_user</span>
+              Creekside Operations
+            </span>
+<span class="w-5 h-5 rounded-full bg-secondary text-on-secondary text-[11px] font-bold flex items-center justify-center">1</span>
+</div>
+</div>
+</div>
+</article>
+<!-- Thread 3: Creekside House Group Chat -->
+<article class="chat-thread-card p-3.5 rounded-2xl bg-surface-container-lowest shadow-sm hover:shadow-md transition-shadow cursor-pointer active:scale-[0.99]" data-category="house" onclick="openChat('Creekside House', 'Group Room')">
+<div class="flex items-start gap-3">
+<div class="relative flex-shrink-0 w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-2xl">cottage</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-1 mb-0.5">
+<div class="flex items-center gap-1.5 truncate">
+<span class="font-title-md text-title-md font-semibold text-on-surface truncate">Creekside House</span>
+<span class="px-1.5 py-0.5 rounded-md bg-secondary-fixed text-on-secondary-fixed font-label-sm text-[10px] font-bold">House 01</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant flex-shrink-0">2h ago</span>
+</div>
+<p class="font-body-md text-body-sm text-on-surface-variant truncate mb-1">
+<span class="font-medium text-on-surface">Alex R:</span> Chore rotation posted on kitchen board. Meeting tonight at 7:30.
+          </p>
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-[11px] text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">groups</span>
+              8 Active Residents
+            </span>
+<span class="font-label-sm text-[11px] text-secondary font-medium">Read</span>
+</div>
+</div>
+</div>
+</article>
+<!-- Thread 4: Brandon T. -->
+<article class="chat-thread-card p-3.5 rounded-2xl bg-surface-container-lowest shadow-sm hover:shadow-md transition-shadow cursor-pointer active:scale-[0.99]" data-category="house" onclick="openChat('Brandon T.', 'Senior Peer')">
+<div class="flex items-start gap-3">
+<div class="relative flex-shrink-0">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="Portrait photo of Brandon with friendly expression wearing comfortable clothing in a warm peer support setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5AUmHo2kGWxy2TYOXdI9a5nSCP2CUV1wEqm3CiwC8MWWc1UT9WoYCS0bWSdbw43k4EX6q5U3xSnh_kMBLeqcgrKcvJJ7vRzpReAbF9brwYtAH3Cf7xt-Akgj1TvBRF9buRUEHtgAGz8jv2yoQQ77ha5vfWrv0lY6cjfMq63cerVUXWYF0plxKrHiiRx7PAKCo2IK9pfnpk5Veg98gg4pkRnzxGn-Mmpz53T5nLCQ"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-1 mb-0.5">
+<div class="flex items-center gap-1.5 truncate">
+<span class="font-title-md text-title-md font-semibold text-on-surface truncate">Brandon T.</span>
+<span class="px-1.5 py-0.5 rounded-md bg-surface-container text-on-surface-variant font-label-sm text-[10px] font-medium">Peer Buddy</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant flex-shrink-0">Yesterday</span>
+</div>
+<p class="font-body-md text-body-sm text-on-surface-variant truncate mb-1">
+            "Good job speaking up in the group today Jordan. Proud of you brother."
+          </p>
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-[11px] text-secondary flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">favorite</span>
+              Shared Step 4
+            </span>
+<span class="font-label-sm text-[11px] text-on-surface-variant">Delivered</span>
+</div>
+</div>
+</div>
+</article>
+<!-- Thread 5: Kevin M. -->
+<article class="chat-thread-card p-3.5 rounded-2xl bg-surface-container-lowest shadow-sm hover:shadow-md transition-shadow cursor-pointer active:scale-[0.99]" data-category="sponsors" onclick="openChat('Kevin M.', 'Alumni Mentor')">
+<div class="flex items-start gap-3">
+<div class="relative flex-shrink-0">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="Portrait photo of Kevin, an alumni mentor sitting comfortably outdoors at a park bench with coffee, soft morning light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9Tqy_TMtdV6ix-lTy4WLeBdciCHOmLVjQGewPKuCLScAs-44n5IU-6bCaYzmqJF3zrkitvJpwmRa-61ER9ROqnRoFserUoIM6LlXIfKb-htG6YUGt4TX6MlkCfv-9OhUGRgkPbR_VkwX93ZA078pQHgPCEGU10p39JhTcpzVXBaj_kxuENafhox59O_HeJjjB-ntQthvkShxml3dX5Zs9gBgEdoloHyaIodGUf38"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-1 mb-0.5">
+<div class="flex items-center gap-1.5 truncate">
+<span class="font-title-md text-title-md font-semibold text-on-surface truncate">Kevin M.</span>
+<span class="px-1.5 py-0.5 rounded-md bg-secondary-fixed-dim/30 text-on-secondary-fixed-variant font-label-sm text-[10px] font-semibold">Alumni</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant flex-shrink-0">2d ago</span>
+</div>
+<p class="font-body-md text-body-sm text-on-surface-variant truncate mb-1">
+            "Let's grab coffee this Saturday before the noon open discussion."
+          </p>
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-[11px] text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">local_cafe</span>
+              Alumni Fellowship
+            </span>
+<span class="font-label-sm text-[11px] text-on-surface-variant">Delivered</span>
+</div>
+</div>
+</div>
+</article>
+</section>
+<!-- Mentor Discovery Banner -->
+<section class="mx-5 mt-4 mb-2">
+<div class="p-4 rounded-2xl bg-secondary-container text-on-secondary-container shadow-sm flex flex-col gap-3 relative overflow-hidden">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-secondary text-on-secondary flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-lg">person_search</span>
+</div>
+<div>
+<h3 class="font-title-md text-title-md font-bold text-on-secondary-fixed leading-tight">Looking for a Community Mentor?</h3>
+<span class="font-label-sm text-[11px] text-on-secondary-fixed-variant">Nashville &amp; Middle Tennessee Network</span>
+</div>
+</div>
+</div>
+<p class="font-body-md text-body-sm text-on-secondary-fixed-variant leading-relaxed">
+        Connect with verified Dry Ground alumni who have walked the same path. Filter by career transition, faith-based healing, or traditional 12-Step programs.
+      </p>
+<div class="flex items-center gap-2 pt-1">
+<button class="w-full py-2.5 px-4 rounded-xl bg-primary text-on-primary font-title-md text-body-sm font-semibold flex items-center justify-center gap-2 active:scale-98 transition-transform shadow-sm" onclick="toggleDiscoverySheet()">
+<span>Search Available Mentors</span>
+<span class="material-symbols-outlined text-base">arrow_forward</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Interactive Mock Chat Quick Drawer Modal -->
+<aside class="fixed inset-x-0 bottom-0 z-50 max-w-[430px] mx-auto bg-surface-container-lowest rounded-t-3xl shadow-2xl p-5 transform translate-y-full transition-transform duration-300 ease-out hidden" id="chatDrawer">
+<div class="w-12 h-1.5 bg-outline-variant rounded-full mx-auto mb-4"></div>
+<div class="flex items-center justify-between pb-3">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-bold" id="drawerAvatarText">DK</div>
+<div>
+<h3 class="font-title-md text-title-md font-semibold text-on-surface" id="drawerName">Dave K.</h3>
+<p class="font-label-sm text-label-sm text-secondary font-medium" id="drawerRole">Sponsor • Online</p>
+</div>
+</div>
+<button class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant" onclick="closeChatDrawer()">
+<span class="material-symbols-outlined text-base">close</span>
+</button>
+</div>
+<div class="bg-surface-container-low rounded-xl p-3 my-3 text-body-sm font-body-sm text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-base">lock</span>
+<span>Messages inside Dry Ground are private &amp; peer-protected.</span>
+</div>
+<div class="flex gap-2 mb-2 overflow-x-auto no-scrollbar py-1">
+<button class="whitespace-nowrap px-3 py-1.5 rounded-full bg-surface-container text-on-surface font-label-sm text-label-sm font-medium" onclick="sendQuickReply('Heading into my morning shift!')">
+        ☕ Morning shift check-in
+      </button>
+<button class="whitespace-nowrap px-3 py-1.5 rounded-full bg-surface-container text-on-surface font-label-sm text-label-sm font-medium" onclick="sendQuickReply('Can we jump on a 5-min call?')">
+        📞 Quick 5-min call?
+      </button>
+<button class="whitespace-nowrap px-3 py-1.5 rounded-full bg-surface-container text-on-surface font-label-sm text-label-sm font-medium" onclick="sendQuickReply('Made it through today clean. Thank you.')">
+        🌱 Grateful today
+      </button>
+</div>
+<div class="flex items-center gap-2 pt-2">
+<input class="flex-1 bg-surface-container rounded-xl px-4 py-3 text-body-sm font-body-sm text-on-surface border-none focus:outline-none focus:ring-1 focus:ring-secondary" id="chatInput" placeholder="Type a message or reflection..." type="text"/>
+<button class="w-11 h-11 rounded-xl bg-primary text-on-primary flex items-center justify-center shadow-md active:scale-95 transition-transform" onclick="submitMessage()">
+<span class="material-symbols-outlined text-lg">send</span>
+</button>
+</div>
+</aside>
+<!-- SOS Confirmation Modal Toast -->
+<div class="fixed top-16 left-1/2 transform -translate-x-1/2 z-50 w-[90%] max-w-[390px] bg-tertiary-container text-on-tertiary p-4 rounded-2xl shadow-xl flex items-center gap-3 hidden transition-opacity duration-300" id="sosAlertModal">
+<div class="w-9 h-9 rounded-full bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-xl">satellite_alt</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-title-md text-body-sm font-bold text-on-tertiary">Sponsor SOS Signal Transmitted</p>
+<p class="font-body-sm text-[12px] text-tertiary-fixed">Dave K. &amp; Marcus D. have received your priority ping.</p>
+</div>
+<button class="text-tertiary-fixed font-bold text-xs p-1" onclick="dismissSosModal()">
+<span class="material-symbols-outlined text-base">close</span>
+</button>
+</div>
+<!-- Client-side Micro-interactions -->
+<script>
+    function switchFilter(type) {
+      const btnSponsors = document.getElementById('tabSponsors');
+      const btnHouse = document.getElementById('tabHouse');
+      const btnAll = document.getElementById('tabAll');
+      const threads = document.querySelectorAll('.chat-thread-card');
+
+      // Reset button styles
+      [btnSponsors, btnHouse, btnAll].forEach(btn => {
+        btn.className = 'flex-1 py-2 rounded-xl text-center font-title-md text-body-sm font-medium transition-all text-on-surface-variant hover:text-on-surface';
+      });
+
+      if (type === 'sponsors') {
+        btnSponsors.className = 'flex-1 py-2 rounded-xl text-center font-title-md text-body-sm font-semibold transition-all bg-primary-container text-on-primary';
+        threads.forEach(t => {
+          t.style.display = t.getAttribute('data-category') === 'sponsors' ? 'block' : 'none';
+        });
+      } else if (type === 'house') {
+        btnHouse.className = 'flex-1 py-2 rounded-xl text-center font-title-md text-body-sm font-semibold transition-all bg-primary-container text-on-primary';
+        threads.forEach(t => {
+          t.style.display = t.getAttribute('data-category') === 'house' ? 'block' : 'none';
+        });
+      } else {
+        btnAll.className = 'flex-1 py-2 rounded-xl text-center font-title-md text-body-sm font-semibold transition-all bg-primary-container text-on-primary flex items-center justify-center gap-1.5';
+        threads.forEach(t => {
+          t.style.display = 'block';
+        });
+      }
+    }
+
+    function openChat(name, role) {
+      const drawer = document.getElementById('chatDrawer');
+      const drawerName = document.getElementById('drawerName');
+      const drawerRole = document.getElementById('drawerRole');
+      const drawerAvatarText = document.getElementById('drawerAvatarText');
+
+      drawerName.textContent = name;
+      drawerRole.textContent = role + ' • Available';
+      
+      const initials = name.split(' ').map(n => n[0]).join('').substring(0, 2);
+      drawerAvatarText.textContent = initials;
+
+      drawer.classList.remove('hidden');
+      setTimeout(() => {
+        drawer.classList.remove('translate-y-full');
+      }, 10);
+    }
+
+    function closeChatDrawer() {
+      const drawer = document.getElementById('chatDrawer');
+      drawer.classList.add('translate-y-full');
+      setTimeout(() => {
+        drawer.classList.add('hidden');
+      }, 300);
+    }
+
+    function selectRecipient(name, role) {
+      openChat(name, role);
+    }
+
+    function sendQuickReply(text) {
+      const input = document.getElementById('chatInput');
+      input.value = text;
+      input.focus();
+    }
+
+    function submitMessage() {
+      const input = document.getElementById('chatInput');
+      if (input.value.trim() !== '') {
+        const tempVal = input.value;
+        input.value = '';
+        closeChatDrawer();
+        alert('Message delivered securely: "' + tempVal + '"');
+      }
+    }
+
+    function triggerSosModal() {
+      const modal = document.getElementById('sosAlertModal');
+      const sosText = document.getElementById('sosBtnText');
+      modal.classList.remove('hidden');
+      sosText.textContent = 'Pinging...';
+
+      setTimeout(() => {
+        sosText.textContent = 'Alert Sent ✓';
+      }, 1200);
+
+      setTimeout(() => {
+        dismissSosModal();
+        sosText.textContent = 'Sponsor SOS';
+      }, 6000);
+    }
+
+    function dismissSosModal() {
+      const modal = document.getElementById('sosAlertModal');
+      modal.classList.add('hidden');
+    }
+
+    function toggleDiscoverySheet() {
+      openChat('Nashville Mentor Desk', 'Alumni Match Coordinator');
+      const input = document.getElementById('chatInput');
+      input.value = "Hi, I'd like to be paired with a local alumni mentor in early recovery.";
+    }
+  </script>
+</div></main>
+<!-- END: MobileDeviceFrame -->
+</body></html>

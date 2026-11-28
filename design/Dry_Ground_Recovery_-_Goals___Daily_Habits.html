@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Dry Ground Recovery - Resident Dashboard</title>
+<!-- Tailwind CSS CDN with Plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Plus Jakarta Sans & Inter for clean wellness aesthetic -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Playfair+Display:ital,wght@0,600;1,500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#F4F7F5',
+              100: '#E6ECE8',
+              200: '#CAD8CF',
+              300: '#A6BFB0',
+              500: '#527D66',
+              600: '#3D624F',
+              700: '#2A4A3B',
+              800: '#1D352A',
+              900: '#14251D',
+            },
+            terracotta: {
+              50: '#FFF7F4',
+              100: '#FFECE4',
+              500: '#E07A5F',
+              600: '#C76348'
+            },
+            sand: {
+              50: '#FAF8F5',
+              100: '#F5EFEB',
+              200: '#ECE2DA',
+              300: '#DECFC2'
+            },
+            calmSage: '#EBF1ED'
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif']
+          },
+          boxShadow: {
+            'soft': '0 4px 20px -2px rgba(42, 74, 59, 0.06), 0 2px 6px -1px rgba(0, 0, 0, 0.02)',
+            'card': '0 8px 30px rgba(26, 46, 36, 0.05)',
+            'elevated': '0 14px 34px -4px rgba(29, 53, 42, 0.12)'
+          }
+        }
+      }
+    }
+  </script>
+<!-- BEGIN: Custom Style Definitions -->
+<style data-purpose="base-theme">
+    body {
+      background-color: #ECEFE8;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* Smooth custom scrollbar for mobile container */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<style data-purpose="layout-decorations">
+    .sunburst-gradient {
+      background: radial-gradient(circle at 50% 120%, rgba(245, 178, 127, 0.28) 0%, rgba(230, 236, 232, 0.1) 70%, transparent 100%);
+    }
+    .badge-ring {
+      background: conic-gradient(#3D624F 0% 72%, #E2ECE5 72% 100%);
+    }
+  </style>
+<!-- END: Custom Style Definitions -->
+<meta content="mobile_tab" name="shell-type"/><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="flex justify-center items-center min-h-screen p-0 sm:py-6 text-slate-800 antialiased selection:bg-brand-500 selection:text-white" data-__gcrweb-annotatedpagecontent-processed="2D3B44FB8E31BC62CC238B94DA14A59B">
+<!-- BEGIN: MobileDeviceFrame -->
+<main class="w-full max-w-[430px] bg-[#FAF8F5] min-h-screen sm:min-h-[920px] sm:max-h-[932px] sm:rounded-[48px] sm:shadow-2xl overflow-hidden flex flex-col relative border-0 sm:border-[8px] border-slate-900/90 shadow-2xl"><div class="flex flex-col w-full pb-24">
+<!-- Top Ambient Banner & House Context -->
+<section class="px-margin pt-2 pb-space-sm flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-secondary inline-block animate-pulse"></span>
+        Dry Ground Recovery • Creekside House
+      </span>
+<span class="font-label-sm text-label-sm bg-secondary-container/60 text-on-secondary-container px-2.5 py-0.5 rounded-full font-semibold">
+        Resident Portal
+      </span>
+</div>
+<h1 class="font-headline-xl-mobile text-headline-xl-mobile text-primary tracking-tight font-serif mt-1">
+      Goals &amp; Daily Action
+    </h1>
+<p class="font-body-sm text-body-sm text-outline">
+      One day at a time. Steady steps build firm foundation.
+    </p>
+</section>
+<!-- Overview Summary & Streak Card -->
+<section class="px-margin mb-space-md">
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-card relative overflow-hidden">
+<div class="absolute -right-6 -bottom-6 w-28 h-28 bg-secondary-fixed/30 rounded-full blur-2xl pointer-events-none"></div>
+<div class="flex items-start justify-between gap-2 mb-3">
+<div>
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider block">Today's Focus</span>
+<h2 class="font-headline-md text-headline-md text-primary font-serif mt-0.5">
+            5 of 8 completed <span class="font-sans text-body-md text-secondary font-medium">(63%)</span>
+</h2>
+</div>
+<div class="flex items-center gap-1.5 bg-tertiary-fixed/60 text-on-tertiary-fixed-variant px-2.5 py-1 rounded-full shadow-sm">
+<span class="material-symbols-outlined text-[16px] text-on-tertiary-container" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+<span class="font-label-md text-label-md font-bold">14 Day Streak</span>
+</div>
+</div>
+<!-- Main Progress Track -->
+<div class="w-full bg-surface-container h-2.5 rounded-full overflow-hidden p-[1px]">
+<div class="bg-secondary h-full rounded-full transition-all duration-700 ease-out" style="width: 63%;"></div>
+</div>
+<!-- Quick Affirmation Pill -->
+<div class="mt-3 flex items-center justify-between text-body-sm font-body-sm text-on-surface-variant pt-2">
+<span class="flex items-center gap-1.5 text-secondary">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+          Morning routine completed smoothly
+        </span>
+<span class="font-label-sm text-label-sm text-outline">3 to go</span>
+</div>
+</div>
+</section>
+<!-- Filter Pills / Segment Tabs -->
+<section class="px-margin mb-space-lg overflow-x-auto no-scrollbar">
+<div class="flex items-center gap-2 min-w-max py-1" id="filter-pill-group">
+<button class="filter-btn active px-3.5 py-1.5 rounded-full font-label-md text-label-md font-semibold bg-primary-container text-on-primary shadow-sm transition-all" data-target="all" type="button">
+        All Goals
+      </button>
+<button class="filter-btn px-3.5 py-1.5 rounded-full font-label-md text-label-md font-semibold bg-surface-container-high text-on-surface-variant transition-all hover:bg-surface-variant" data-target="habits" type="button">
+        Daily Habits
+      </button>
+<button class="filter-btn px-3.5 py-1.5 rounded-full font-label-md text-label-md font-semibold bg-surface-container-high text-on-surface-variant transition-all hover:bg-surface-variant" data-target="coping" type="button">
+        Coping Strategies
+      </button>
+<button class="filter-btn px-3.5 py-1.5 rounded-full font-label-md text-label-md font-semibold bg-surface-container-high text-on-surface-variant transition-all hover:bg-surface-variant" data-target="milestones" type="button">
+        Long-Term Milestones
+      </button>
+</div>
+</section>
+<!-- CATEGORY 1: Daily Habits -->
+<section class="category-block px-margin mb-space-xl flex flex-col gap-space-sm" data-category="habits">
+<div class="flex items-center justify-between mb-1">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+<h3 class="font-headline-md text-headline-md text-primary font-serif">Daily Habits</h3>
+</div>
+<span class="font-label-sm text-label-sm bg-secondary-fixed/50 text-on-secondary-fixed-variant px-2.5 py-0.5 rounded-full font-semibold">
+        3 of 4 Completed Today
+      </span>
+</div>
+<!-- Habit 1: Meditation -->
+<div class="task-card bg-surface-container-lowest rounded-xl p-space-md shadow-card transition-all flex flex-col gap-2 relative group">
+<div class="flex items-start gap-3">
+<button aria-label="Toggle Morning Meditation" class="checkbox-btn mt-0.5 w-6 h-6 rounded-full bg-secondary text-on-secondary flex items-center justify-center shadow-sm shrink-0 transition-transform active:scale-90" type="button">
+<span class="material-symbols-outlined text-[16px] font-bold">check</span>
+</button>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-2">
+<h4 class="font-title-md text-title-md text-outline line-through truncate font-sans">
+              Morning Meditation &amp; 12-Step Reflection
+            </h4>
+<span class="font-label-sm text-label-sm font-semibold bg-surface-container text-outline px-2 py-0.5 rounded-full shrink-0">
+              7:30 AM • Step 4
+            </span>
+</div>
+<!-- Progress bar 100% -->
+<div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden mt-2.5">
+<div class="bg-secondary h-full rounded-full" style="width: 100%;"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Habit 2: Big Book -->
+<div class="task-card bg-surface-container-lowest rounded-xl p-space-md shadow-card transition-all flex flex-col gap-2 relative">
+<div class="flex items-start gap-3">
+<button aria-label="Toggle Big Book reading" class="checkbox-btn mt-0.5 w-6 h-6 rounded-full bg-secondary text-on-secondary flex items-center justify-center shadow-sm shrink-0 transition-transform active:scale-90" type="button">
+<span class="material-symbols-outlined text-[16px] font-bold">check</span>
+</button>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-2">
+<h4 class="font-title-md text-title-md text-outline line-through truncate font-sans">
+              Read 1 Chapter Big Book / Recovery Lit
+            </h4>
+<span class="font-label-sm text-label-sm font-semibold bg-surface-container text-outline px-2 py-0.5 rounded-full shrink-0">
+              15 mins • Knowledge
+            </span>
+</div>
+<!-- Progress bar 100% -->
+<div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden mt-2.5">
+<div class="bg-secondary h-full rounded-full" style="width: 100%;"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Habit 3: House Chore -->
+<div class="task-card bg-surface-container-lowest rounded-xl p-space-md shadow-card transition-all flex flex-col gap-2 relative">
+<div class="flex items-start gap-3">
+<button aria-label="Toggle House Chore" class="checkbox-btn mt-0.5 w-6 h-6 rounded-full bg-secondary text-on-secondary flex items-center justify-center shadow-sm shrink-0 transition-transform active:scale-90" type="button">
+<span class="material-symbols-outlined text-[16px] font-bold">check</span>
+</button>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-2">
+<h4 class="font-title-md text-title-md text-outline line-through truncate font-sans">
+              House Chore: Kitchen Wipe-down &amp; Trash
+            </h4>
+<span class="font-label-sm text-label-sm font-semibold bg-surface-container text-outline px-2 py-0.5 rounded-full shrink-0">
+              Creekside House Duty
+            </span>
+</div>
+<!-- Progress bar 100% -->
+<div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden mt-2.5">
+<div class="bg-secondary h-full rounded-full" style="width: 100%;"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Habit 4: Evening Check-in (Incomplete) -->
+<div class="task-card bg-surface-container-lowest rounded-xl p-space-md shadow-card transition-all flex flex-col gap-2 relative">
+<div class="flex items-start gap-3">
+<button aria-label="Toggle Evening Check-in" class="checkbox-btn mt-0.5 w-6 h-6 rounded-full bg-surface-container-high text-transparent flex items-center justify-center shrink-0 transition-transform active:scale-90" type="button">
+<span class="material-symbols-outlined text-[16px] font-bold">check</span>
+</button>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-2">
+<h4 class="font-title-md text-title-md text-primary font-semibold truncate font-sans">
+              Evening Group Check-in &amp; Gratefulness Journal
+            </h4>
+<span class="font-label-sm text-label-sm font-semibold bg-secondary-container/40 text-on-secondary-container px-2 py-0.5 rounded-full shrink-0">
+              9:00 PM • Bedtime
+            </span>
+</div>
+<!-- Progress bar 35% -->
+<div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden mt-2.5">
+<div class="bg-secondary/70 h-full rounded-full" style="width: 35%;"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CATEGORY 2: Coping Strategies & Triggers -->
+<section class="category-block px-margin mb-space-xl flex flex-col gap-space-sm" data-category="coping">
+<div class="flex items-center justify-between mb-1">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-on-tertiary-container"></span>
+<h3 class="font-headline-md text-headline-md text-primary font-serif">Coping Strategies &amp; Triggers</h3>
+</div>
+<span class="font-label-sm text-label-sm bg-tertiary-fixed/70 text-on-tertiary-fixed-variant px-2.5 py-0.5 rounded-full font-semibold">
+        Active Plan
+      </span>
+</div>
+<!-- Coping Item 1: 5-4-3-2-1 Grounding -->
+<div class="task-card bg-surface-container-lowest rounded-xl p-space-md shadow-card transition-all flex flex-col gap-2 relative">
+<div class="flex items-start gap-3">
+<button aria-label="Toggle Grounding Exercise" class="checkbox-btn mt-0.5 w-6 h-6 rounded-full bg-secondary text-on-secondary flex items-center justify-center shadow-sm shrink-0 transition-transform active:scale-90" type="button">
+<span class="material-symbols-outlined text-[16px] font-bold">check</span>
+</button>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-2">
+<h4 class="font-title-md text-title-md text-outline line-through truncate font-sans">
+              5-4-3-2-1 Grounding Exercise if Craving Arises
+            </h4>
+<span class="font-label-sm text-label-sm font-semibold bg-surface-container text-outline px-2 py-0.5 rounded-full shrink-0">
+              Calm Technique
+            </span>
+</div>
+<div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden mt-2.5">
+<div class="bg-secondary h-full rounded-full" style="width: 100%;"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Coping Item 2: Call Sponsor / Marcus -->
+<div class="task-card bg-surface-container-lowest rounded-xl p-space-md shadow-card transition-all flex flex-col gap-2 relative">
+<div class="flex items-start gap-3">
+<button aria-label="Toggle Sponsor Call" class="checkbox-btn mt-0.5 w-6 h-6 rounded-full bg-surface-container-high text-transparent flex items-center justify-center shrink-0 transition-transform active:scale-90" type="button">
+<span class="material-symbols-outlined text-[16px] font-bold">check</span>
+</button>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-2">
+<h4 class="font-title-md text-title-md text-primary font-semibold truncate font-sans">
+              Call Sponsor or Marcus (House Mgr) before 6 PM
+            </h4>
+<span class="font-label-sm text-label-sm font-semibold bg-tertiary-fixed/60 text-on-tertiary-fixed-variant px-2 py-0.5 rounded-full shrink-0">
+              Accountability Call
+            </span>
+</div>
+<!-- Progress bar 50% -->
+<div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden mt-2.5">
+<div class="bg-on-tertiary-container h-full rounded-full" style="width: 50%;"></div>
+</div>
+<!-- Quick Action Call Bar -->
+<div class="mt-3 pt-2.5 flex items-center justify-between bg-surface-container-low px-3 py-2 rounded-lg">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-body-sm text-body-sm text-on-surface-variant font-medium">Marcus is available</span>
+</div>
+<a class="inline-flex items-center gap-1 font-label-md text-label-md font-semibold text-on-primary bg-primary-container px-3 py-1.5 rounded-full shadow-sm hover:opacity-95 transition-opacity" href="tel:5550192834">
+<span class="material-symbols-outlined text-[14px]">call</span>
+              Tap to Call
+            </a>
+</div>
+</div>
+</div>
+</div>
+<!-- Coping Item 3: HALT Self Check -->
+<div class="task-card bg-surface-container-lowest rounded-xl p-space-md shadow-card transition-all flex flex-col gap-2 relative">
+<div class="flex items-start gap-3">
+<button aria-label="Toggle HALT check" class="checkbox-btn mt-0.5 w-6 h-6 rounded-full bg-surface-container-high text-transparent flex items-center justify-center shrink-0 transition-transform active:scale-90" type="button">
+<span class="material-symbols-outlined text-[16px] font-bold">check</span>
+</button>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-2">
+<h4 class="font-title-md text-title-md text-primary font-semibold truncate font-sans">
+              HALT Self-Check (Hungry, Angry, Lonely, Tired)
+            </h4>
+<span class="font-label-sm text-label-sm font-semibold bg-secondary-fixed/50 text-on-secondary-fixed-variant px-2 py-0.5 rounded-full shrink-0">
+              Self-Awareness
+            </span>
+</div>
+<!-- Progress bar 20% -->
+<div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden mt-2.5">
+<div class="bg-secondary/60 h-full rounded-full" style="width: 20%;"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CATEGORY 3: Long-Term Recovery Milestones -->
+<section class="category-block px-margin mb-space-xl flex flex-col gap-space-sm" data-category="milestones">
+<div class="flex items-center justify-between mb-1">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+<h3 class="font-headline-md text-headline-md text-primary font-serif">Long-Term Recovery Milestones</h3>
+</div>
+<span class="font-label-sm text-label-sm bg-surface-container-high text-on-surface-variant px-2.5 py-0.5 rounded-full font-semibold">
+        Future Growth
+      </span>
+</div>
+<!-- Milestone 1: 30-Day Medallion -->
+<div class="task-card bg-surface-container-lowest rounded-xl p-space-md shadow-card transition-all flex flex-col gap-2 relative overflow-hidden">
+<!-- Ambient Milestone Aura -->
+<div class="absolute -top-10 -right-10 w-28 h-28 bg-on-tertiary-container/10 rounded-full blur-xl pointer-events-none"></div>
+<div class="flex items-start gap-3">
+<button aria-label="Toggle 30-Day Milestone" class="checkbox-btn mt-0.5 w-6 h-6 rounded-full bg-surface-container-high text-transparent flex items-center justify-center shrink-0 transition-transform active:scale-90" type="button">
+<span class="material-symbols-outlined text-[16px] font-bold">check</span>
+</button>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-2">
+<h4 class="font-title-md text-title-md text-primary font-semibold truncate font-sans">
+              Achieve 30-Day Oak Medallion Milestone
+            </h4>
+<span class="font-label-sm text-label-sm font-semibold bg-tertiary-fixed/60 text-on-tertiary-fixed-variant px-2 py-0.5 rounded-full shrink-0 flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">military_tech</span>
+              Milestone Coin
+            </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant font-medium mt-1">
+            6 days remaining <span class="text-secondary font-semibold">(24/30 Days Clean)</span>
+</p>
+<!-- Milestone Progress Bar (80%) -->
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden mt-2.5">
+<div class="bg-gradient-to-r from-secondary to-on-tertiary-container h-full rounded-full transition-all" style="width: 80%;"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Milestone 2: Move-In Documents (Completed) -->
+<div class="task-card bg-surface-container-lowest rounded-xl p-space-md shadow-card transition-all flex flex-col gap-2 relative">
+<div class="flex items-start gap-3">
+<button aria-label="Toggle Move-In Documents" class="checkbox-btn mt-0.5 w-6 h-6 rounded-full bg-secondary text-on-secondary flex items-center justify-center shadow-sm shrink-0 transition-transform active:scale-90" type="button">
+<span class="material-symbols-outlined text-[16px] font-bold">check</span>
+</button>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-2">
+<h4 class="font-title-md text-title-md text-outline line-through truncate font-sans">
+              Complete Move-In Documents &amp; Sign Rules
+            </h4>
+<span class="font-label-sm text-label-sm font-semibold bg-surface-container text-outline px-2 py-0.5 rounded-full shrink-0">
+              Compliance
+            </span>
+</div>
+<p class="font-body-sm text-body-sm text-outline mt-0.5">
+            Verified with house manager
+          </p>
+<div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden mt-2">
+<div class="bg-secondary h-full rounded-full" style="width: 100%;"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Milestone 3: Part-Time Employment -->
+<div class="task-card bg-surface-container-lowest rounded-xl p-space-md shadow-card transition-all flex flex-col gap-2 relative">
+<div class="flex items-start gap-3">
+<button aria-label="Toggle Employment Goal" class="checkbox-btn mt-0.5 w-6 h-6 rounded-full bg-surface-container-high text-transparent flex items-center justify-center shrink-0 transition-transform active:scale-90" type="button">
+<span class="material-symbols-outlined text-[16px] font-bold">check</span>
+</button>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-2">
+<h4 class="font-title-md text-title-md text-primary font-semibold truncate font-sans">
+              Secure Steady Part-Time Employment / Reentry
+            </h4>
+<span class="font-label-sm text-label-sm font-semibold bg-secondary-fixed/50 text-on-secondary-fixed-variant px-2 py-0.5 rounded-full shrink-0">
+              Independence
+            </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+            Resume submitted to 3 local partners
+          </p>
+<!-- Progress bar 45% -->
+<div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden mt-2.5">
+<div class="bg-secondary h-full rounded-full" style="width: 45%;"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Affirmation Footer Card -->
+<section class="px-margin mb-6">
+<div class="bg-surface-container-low rounded-xl p-space-md flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary text-[24px] shrink-0">spa</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant italic">
+        "Honesty, open-mindedness, and willingness are the indispensable keys to progress."
+      </p>
+</div>
+</section>
+<!-- Floating Action Button (FAB) for Adding Goals -->
+<div class="fixed bottom-6 right-6 z-30 sm:absolute">
+<button aria-label="Add recovery goal or habit" class="w-14 h-14 rounded-full bg-primary-container text-on-primary shadow-elevated flex items-center justify-center hover:scale-105 active:scale-95 transition-all focus:outline-none" id="fab-add-goal" type="button">
+<span class="material-symbols-outlined text-[28px]">add</span>
+</button>
+</div>
+<!-- Interactive Script for Filtering & Checkbox Toggle Micro-Delights -->
+<script>
+    // Tab Filtering
+    const filterButtons = document.querySelectorAll('#filter-pill-group .filter-btn');
+    const categorySections = document.querySelectorAll('.category-block');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => {
+          b.classList.remove('bg-primary-container', 'text-on-primary', 'shadow-sm');
+          b.classList.add('bg-surface-container-high', 'text-on-surface-variant');
+        });
+        btn.classList.add('bg-primary-container', 'text-on-primary', 'shadow-sm');
+        btn.classList.remove('bg-surface-container-high', 'text-on-surface-variant');
+
+        const target = btn.getAttribute('data-target');
+        categorySections.forEach(sec => {
+          if (target === 'all' || sec.getAttribute('data-category') === target) {
+            sec.style.display = 'flex';
+          } else {
+            sec.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // Checkbox Toggling Micro-interaction
+    const taskCards = document.querySelectorAll('.task-card');
+    taskCards.forEach(card => {
+      const btn = card.querySelector('.checkbox-btn');
+      const title = card.querySelector('h4');
+      const progressBar = card.querySelector('.h-1\\.5 > div, .h-2 > div');
+
+      if (btn && title) {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const isChecked = btn.classList.contains('bg-secondary');
+          if (isChecked) {
+            // Uncheck
+            btn.classList.remove('bg-secondary', 'text-on-secondary', 'shadow-sm');
+            btn.classList.add('bg-surface-container-high', 'text-transparent');
+            title.classList.remove('line-through', 'text-outline');
+            title.classList.add('text-primary');
+            if (progressBar) progressBar.style.width = '25%';
+          } else {
+            // Check
+            btn.classList.add('bg-secondary', 'text-on-secondary', 'shadow-sm');
+            btn.classList.remove('bg-surface-container-high', 'text-transparent');
+            title.classList.add('line-through', 'text-outline');
+            title.classList.remove('text-primary');
+            if (progressBar) progressBar.style.width = '100%';
+          }
+        });
+      }
+    });
+
+    // FAB Micro-Interaction (pulse delight)
+    const fab = document.getElementById('fab-add-goal');
+    if (fab) {
+      fab.addEventListener('click', () => {
+        fab.classList.add('rotate-45');
+        setTimeout(() => {
+          fab.classList.remove('rotate-45');
+        }, 300);
+      });
+    }
+  </script>
+</div></main>
+<!-- END: MobileDeviceFrame -->
+</body></html>

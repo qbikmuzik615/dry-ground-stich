@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Dry Ground Recovery - Resident Dashboard</title>
+<!-- Tailwind CSS CDN with Plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Plus Jakarta Sans & Inter for clean wellness aesthetic -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Playfair+Display:ital,wght@0,600;1,500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#F4F7F5',
+              100: '#E6ECE8',
+              200: '#CAD8CF',
+              300: '#A6BFB0',
+              500: '#527D66',
+              600: '#3D624F',
+              700: '#2A4A3B',
+              800: '#1D352A',
+              900: '#14251D',
+            },
+            terracotta: {
+              50: '#FFF7F4',
+              100: '#FFECE4',
+              500: '#E07A5F',
+              600: '#C76348'
+            },
+            sand: {
+              50: '#FAF8F5',
+              100: '#F5EFEB',
+              200: '#ECE2DA',
+              300: '#DECFC2'
+            },
+            calmSage: '#EBF1ED'
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif']
+          },
+          boxShadow: {
+            'soft': '0 4px 20px -2px rgba(42, 74, 59, 0.06), 0 2px 6px -1px rgba(0, 0, 0, 0.02)',
+            'card': '0 8px 30px rgba(26, 46, 36, 0.05)',
+            'elevated': '0 14px 34px -4px rgba(29, 53, 42, 0.12)'
+          }
+        }
+      }
+    }
+  </script>
+<!-- BEGIN: Custom Style Definitions -->
+<style data-purpose="base-theme">
+    body {
+      background-color: #ECEFE8;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* Smooth custom scrollbar for mobile container */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<style data-purpose="layout-decorations">
+    .sunburst-gradient {
+      background: radial-gradient(circle at 50% 120%, rgba(245, 178, 127, 0.28) 0%, rgba(230, 236, 232, 0.1) 70%, transparent 100%);
+    }
+    .badge-ring {
+      background: conic-gradient(#3D624F 0% 72%, #E2ECE5 72% 100%);
+    }
+  </style>
+<!-- END: Custom Style Definitions -->
+<meta content="mobile_tab" name="shell-type"/></head>
+<body class="flex justify-center items-center min-h-screen p-0 sm:py-6 text-slate-800 antialiased selection:bg-brand-500 selection:text-white" data-__gcrweb-annotatedpagecontent-processed="2D3B44FB8E31BC62CC238B94DA14A59B">
+<!-- BEGIN: MobileDeviceFrame -->
+<main class="w-full max-w-[430px] bg-[#FAF8F5] min-h-screen sm:min-h-[920px] sm:max-h-[932px] sm:rounded-[48px] sm:shadow-2xl overflow-hidden flex flex-col relative border-0 sm:border-[8px] border-slate-900/90 shadow-2xl"><div class="flex flex-col w-full pb-24">
+<!-- Top Branding & Context Bar -->
+<div class="px-margin pt-2 pb-4 flex items-center justify-between">
+<div class="flex items-center space-x-3">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-container shadow-sm flex items-center justify-center">
+<img alt="Dry Ground Recovery Logo" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrCX8jq44od9gtGafkmuqmVaIJKSgrAIEXXGgnNZr95dTIDzqZ_eIimOzNPxCet4FLmWM88wD3Vu3CUNAauFshPXIri-QOHNnOhAN3xP3KL1dQlyLG4iGXAeR-od8yjJIsFyL14DFxnS_vLvJMe9qMv_8Fq9TtlP3mwrl6uJy4hMUQYSHs6Yxx777clQhJoudlxK7LhXCfU-J7IYAMmIhTRTm8M7GndF4lyQrq6Z6iNl"/>
+</div>
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary">Dry Ground Recovery</span>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface leading-tight">My Recovery &amp; Goals</h1>
+</div>
+</div>
+<div class="flex items-center space-x-1.5 bg-surface-container-high px-2.5 py-1 rounded-full shadow-sm">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-semibold">Creekside</span>
+</div>
+</div>
+<div class="px-margin pb-2">
+<p class="font-body-sm text-body-sm text-on-surface-variant">Small daily steps lead to lasting change • Phase 1 Journey</p>
+</div>
+<!-- Weekly Overview & Momentum Banner -->
+<div class="px-margin mb-5">
+<div class="bg-primary-container text-on-primary rounded-xl p-4 shadow-md relative overflow-hidden">
+<!-- Decorative Organic Arc SVG -->
+<svg class="absolute -right-6 -bottom-6 w-36 h-36 opacity-10 pointer-events-none text-on-primary fill-current" viewbox="0 0 100 100">
+<circle cx="50" cy="50" fill="none" r="46" stroke="currentColor" stroke-width="8"></circle>
+<path d="M50 4 A46 46 0 0 1 96 50" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="12"></path>
+</svg>
+<div class="flex items-start justify-between relative z-10">
+<div class="flex-1 pr-3">
+<div class="flex items-center space-x-2 mb-1">
+<span class="material-symbols-outlined text-secondary-fixed text-lg" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+<span class="font-label-md text-label-md text-secondary-fixed uppercase tracking-wider font-semibold">18 Day Consistency Streak</span>
+</div>
+<p class="font-headline-md text-headline-md text-on-primary">11 of 16 tasks complete</p>
+<p class="font-body-sm text-body-sm text-primary-fixed-dim mt-0.5">“Ground yourself in today; the future stands on it.”</p>
+</div>
+<!-- Radial Progress Display -->
+<div class="relative w-16 h-16 flex items-center justify-center flex-shrink-0">
+<svg class="w-16 h-16 transform -rotate-90" viewbox="0 0 44 44">
+<circle class="text-on-primary-fixed-variant opacity-40" cx="22" cy="22" fill="none" r="18" stroke="currentColor" stroke-width="3.5"></circle>
+<circle class="text-secondary-fixed transition-all duration-700" cx="22" cy="22" fill="none" id="summary-ring" r="18" stroke="currentColor" stroke-dasharray="113.097" stroke-dashoffset="36.19" stroke-linecap="round" stroke-width="3.5"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="font-title-md text-title-md font-bold text-on-primary leading-none">68%</span>
+<span class="font-label-sm text-label-sm text-primary-fixed text-[9px] uppercase leading-tight mt-0.5">Week 3</span>
+</div>
+</div>
+</div>
+<!-- Quick Metrics Strip -->
+<div class="grid grid-cols-3 gap-2 mt-4 pt-3 border-t border-on-primary-fixed-variant/40 relative z-10 text-center">
+<div>
+<span class="block font-headline-md text-headline-md text-secondary-fixed">4 / 5</span>
+<span class="font-label-sm text-label-sm text-primary-fixed-dim text-[10px]">Meetings</span>
+</div>
+<div>
+<span class="block font-headline-md text-headline-md text-secondary-fixed">5 / 7</span>
+<span class="font-label-sm text-label-sm text-primary-fixed-dim text-[10px]">Morning Routine</span>
+</div>
+<div>
+<span class="block font-headline-md text-headline-md text-secondary-fixed">100%</span>
+<span class="font-label-sm text-label-sm text-primary-fixed-dim text-[10px]">House Duty</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Resident Quote & Sponsor Affirmation Micro-card -->
+<div class="px-margin mb-5">
+<div class="bg-surface-container-low rounded-xl p-3 flex items-center space-x-3 shadow-sm">
+<div class="w-10 h-10 rounded-full overflow-hidden flex-shrink-0 bg-surface-container">
+<img alt="House Resident Community" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4hBwTBXWKnPMU2AFbZN0dOoYB5sbRplsuAfBjq4iP5Nf_rfdEGKLQdJeqcmL2-Z3skT_8zR4Mh6HpmIP-IhtHYGea5SemvrPMTq9MQZKfG0t2_1pqU8ng9PO-8r1A2slK7l5KjR8x3I8mVWRYzGvYJ_QqNHTBhYSX-cymjKj9W9USehQu7UHJBbDZzbwfbm-iauFySQyKL3uJnXqJhNRiAWWBOqUCc88rT1IjgiSHnd0JGSeTo6D8"/>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-body-sm text-body-sm text-on-surface truncate font-semibold">Sponsor Mark T. confirmed Step 4 sync</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant truncate">Sunday 3:00 PM • Creekside Library Room</p>
+</div>
+<span class="material-symbols-outlined text-secondary text-xl">event_available</span>
+</div>
+</div>
+<!-- Category Filter Pills (Scrollable) -->
+<div class="mb-4">
+<div class="flex space-x-2 overflow-x-auto px-margin no-scrollbar py-1">
+<button class="category-pill active-pill whitespace-nowrap px-3.5 py-1.5 rounded-full font-label-md text-label-md font-semibold transition-all shadow-sm bg-primary text-on-primary flex items-center space-x-1.5" onclick="filterCategory('all', this)">
+<span>All Goals</span>
+<span class="bg-on-primary text-primary px-1.5 py-0.2 rounded-full text-[10px]">6</span>
+</button>
+<button class="category-pill whitespace-nowrap px-3.5 py-1.5 rounded-full font-label-md text-label-md font-semibold transition-all shadow-sm bg-surface-container text-on-surface-variant hover:bg-surface-container-high flex items-center space-x-1.5" onclick="filterCategory('health', this)">
+<span>Health &amp; Sobriety</span>
+<span class="bg-surface-container-highest text-on-surface px-1.5 py-0.2 rounded-full text-[10px]">2</span>
+</button>
+<button class="category-pill whitespace-nowrap px-3.5 py-1.5 rounded-full font-label-md text-label-md font-semibold transition-all shadow-sm bg-surface-container text-on-surface-variant hover:bg-surface-container-high flex items-center space-x-1.5" onclick="filterCategory('career', this)">
+<span>Career &amp; Purpose</span>
+<span class="bg-surface-container-highest text-on-surface px-1.5 py-0.2 rounded-full text-[10px]">2</span>
+</button>
+<button class="category-pill whitespace-nowrap px-3.5 py-1.5 rounded-full font-label-md text-label-md font-semibold transition-all shadow-sm bg-surface-container text-on-surface-variant hover:bg-surface-container-high flex items-center space-x-1.5" onclick="filterCategory('spirit', this)">
+<span>Mindfulness &amp; Spirit</span>
+<span class="bg-surface-container-highest text-on-surface px-1.5 py-0.2 rounded-full text-[10px]">2</span>
+</button>
+</div>
+</div>
+<!-- Goals List Container -->
+<div class="px-margin space-y-4" id="goals-container">
+<!-- Category Group 1: Health & Sobriety -->
+<div class="goal-item-card transition-all" data-category="health">
+<div class="bg-surface-container-lowest rounded-xl p-4 shadow-sm flex flex-col space-y-3">
+<!-- Card Header -->
+<div class="flex items-start justify-between">
+<div class="flex items-center space-x-2.5">
+<div class="w-8 h-8 rounded-lg bg-secondary-container text-on-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">groups</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-secondary uppercase font-bold tracking-wide">Health &amp; Sobriety</span>
+<h2 class="font-title-md text-title-md text-on-surface">Attend 5 12-Step Meetings</h2>
+</div>
+</div>
+<span class="font-label-sm text-label-sm px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant">Due Sun</span>
+</div>
+<!-- Progress bar & state -->
+<div>
+<div class="flex justify-between items-center mb-1">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Weekly Progress</span>
+<span class="font-label-md text-label-md font-bold text-secondary">4 of 5 (80%)</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-2 overflow-hidden">
+<div class="bg-secondary h-2 rounded-full transition-all duration-500" style="width: 80%"></div>
+</div>
+</div>
+<!-- Subtasks Check List -->
+<div class="space-y-2 pt-1">
+<!-- Item 1 (Done) -->
+<div class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low transition-colors cursor-pointer group" onclick="toggleTask(this)">
+<div class="flex items-center space-x-2.5 min-w-0">
+<div class="task-checkbox w-5 h-5 rounded-md bg-secondary text-on-secondary flex items-center justify-center flex-shrink-0 transition-transform active:scale-90">
+<span class="material-symbols-outlined text-sm font-bold">check</span>
+</div>
+<span class="task-label font-body-sm text-body-sm line-through text-on-surface-variant truncate">Tue 7:00 PM Midtown AA (Signed off)</span>
+</div>
+<span class="task-badge font-label-sm text-label-sm text-secondary text-[10px] uppercase font-semibold">Done</span>
+</div>
+<!-- Item 2 (Done) -->
+<div class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low transition-colors cursor-pointer group" onclick="toggleTask(this)">
+<div class="flex items-center space-x-2.5 min-w-0">
+<div class="task-checkbox w-5 h-5 rounded-md bg-secondary text-on-secondary flex items-center justify-center flex-shrink-0 transition-transform active:scale-90">
+<span class="material-symbols-outlined text-sm font-bold">check</span>
+</div>
+<span class="task-label font-body-sm text-body-sm line-through text-on-surface-variant truncate">Thu 12:00 PM Noon Group</span>
+</div>
+<span class="task-badge font-label-sm text-label-sm text-secondary text-[10px] uppercase font-semibold">Done</span>
+</div>
+<!-- Item 3 (Done) -->
+<div class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low transition-colors cursor-pointer group" onclick="toggleTask(this)">
+<div class="flex items-center space-x-2.5 min-w-0">
+<div class="task-checkbox w-5 h-5 rounded-md bg-secondary text-on-secondary flex items-center justify-center flex-shrink-0 transition-transform active:scale-90">
+<span class="material-symbols-outlined text-sm font-bold">check</span>
+</div>
+<span class="task-label font-body-sm text-body-sm line-through text-on-surface-variant truncate">Sat 10:00 AM Men's Step Study</span>
+</div>
+<span class="task-badge font-label-sm text-label-sm text-secondary text-[10px] uppercase font-semibold">Done</span>
+</div>
+<!-- Item 4 (Pending) -->
+<div class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low transition-colors cursor-pointer group hover:bg-surface-container" onclick="toggleTask(this)">
+<div class="flex items-center space-x-2.5 min-w-0">
+<div class="task-checkbox w-5 h-5 rounded-md bg-surface-container-high text-transparent flex items-center justify-center flex-shrink-0 transition-transform active:scale-90">
+<span class="material-symbols-outlined text-sm font-bold">check</span>
+</div>
+<span class="task-label font-body-sm text-body-sm font-medium text-on-surface truncate">Tonight 7:30 PM Creekside House Group</span>
+</div>
+<span class="task-badge font-label-sm text-label-sm text-on-tertiary-container bg-tertiary-fixed text-[10px] px-1.5 py-0.5 rounded font-semibold">Tonight</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Category Group 1, Goal 2: Morning Exercise -->
+<div class="goal-item-card transition-all" data-category="health">
+<div class="bg-surface-container-lowest rounded-xl p-4 shadow-sm flex flex-col space-y-3">
+<div class="flex items-start justify-between">
+<div class="flex items-center space-x-2.5">
+<div class="w-8 h-8 rounded-lg bg-secondary-container text-on-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-lg">directions_walk</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-secondary uppercase font-bold tracking-wide">Health &amp; Sobriety</span>
+<h2 class="font-title-md text-title-md text-on-surface">Morning 30-Min Walk / Gym</h2>
+</div>
+</div>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-semibold">5 / 7 Days</span>
+</div>
+<div>
+<div class="flex justify-between items-center mb-1">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Daily Discipline</span>
+<span class="font-label-md text-label-md font-bold text-secondary">71% Completed</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-2 overflow-hidden">
+<div class="bg-secondary h-2 rounded-full" style="width: 71%"></div>
+</div>
+</div>
+<!-- Interactive Quick-Check Button -->
+<button class="w-full py-2.5 px-4 rounded-xl bg-surface-container-low hover:bg-secondary-container text-on-surface font-label-md text-label-md font-semibold transition-all flex items-center justify-center space-x-2 shadow-sm" id="walk-today-btn" onclick="logDailyWalk(this)">
+<span class="material-symbols-outlined text-secondary text-lg">add_task</span>
+<span id="walk-btn-text">Complete for Today (+1)</span>
+</button>
+</div>
+</div>
+<!-- Category Group 2: Career & Purpose -->
+<div class="goal-item-card transition-all" data-category="career">
+<div class="bg-surface-container-lowest rounded-xl p-4 shadow-sm flex flex-col space-y-3">
+<div class="flex items-start justify-between">
+<div class="flex items-center space-x-2.5">
+<div class="w-8 h-8 rounded-lg bg-tertiary-fixed text-on-tertiary-fixed-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">work</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-on-tertiary-fixed-variant uppercase font-bold tracking-wide">Career &amp; Purpose</span>
+<h2 class="font-title-md text-title-md text-on-surface">Employment Search &amp; Resume</h2>
+</div>
+</div>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-semibold">Phase 1 Reqt</span>
+</div>
+<div>
+<div class="flex justify-between items-center mb-1">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Milestone 2 of 3</span>
+<span class="font-label-md text-label-md font-bold text-on-tertiary-fixed-variant">66%</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-2 overflow-hidden">
+<div class="bg-on-tertiary-fixed-variant h-2 rounded-full" style="width: 66%"></div>
+</div>
+</div>
+<div class="space-y-2 pt-1">
+<!-- Item 1 (Done) -->
+<div class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low transition-colors cursor-pointer group" onclick="toggleTask(this)">
+<div class="flex items-center space-x-2.5 min-w-0">
+<div class="task-checkbox w-5 h-5 rounded-md bg-secondary text-on-secondary flex items-center justify-center flex-shrink-0 transition-transform active:scale-90">
+<span class="material-symbols-outlined text-sm font-bold">check</span>
+</div>
+<span class="task-label font-body-sm text-body-sm line-through text-on-surface-variant truncate">Update resume with vocational counselor</span>
+</div>
+<span class="task-badge font-label-sm text-label-sm text-secondary text-[10px] uppercase font-semibold">Done</span>
+</div>
+<!-- Item 2 (Done) -->
+<div class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low transition-colors cursor-pointer group" onclick="toggleTask(this)">
+<div class="flex items-center space-x-2.5 min-w-0">
+<div class="task-checkbox w-5 h-5 rounded-md bg-secondary text-on-secondary flex items-center justify-center flex-shrink-0 transition-transform active:scale-90">
+<span class="material-symbols-outlined text-sm font-bold">check</span>
+</div>
+<span class="task-label font-body-sm text-body-sm line-through text-on-surface-variant truncate">Submit 2 applications (Logistics / Warehouse)</span>
+</div>
+<span class="task-badge font-label-sm text-label-sm text-secondary text-[10px] uppercase font-semibold">Done</span>
+</div>
+<!-- Item 3 (Pending) -->
+<div class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low transition-colors cursor-pointer group hover:bg-surface-container" onclick="toggleTask(this)">
+<div class="flex items-center space-x-2.5 min-w-0">
+<div class="task-checkbox w-5 h-5 rounded-md bg-surface-container-high text-transparent flex items-center justify-center flex-shrink-0 transition-transform active:scale-90">
+<span class="material-symbols-outlined text-sm font-bold">check</span>
+</div>
+<span class="task-label font-body-sm text-body-sm font-medium text-on-surface truncate">Follow-up call with hiring manager by Friday</span>
+</div>
+<span class="task-badge font-label-sm text-label-sm text-on-surface-variant bg-surface-container text-[10px] px-1.5 py-0.5 rounded font-semibold">Pending</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Category Group 2, Goal 2: Driver's License Reinstatement -->
+<div class="goal-item-card transition-all" data-category="career">
+<div class="bg-surface-container-lowest rounded-xl p-4 shadow-sm flex flex-col space-y-3">
+<div class="flex items-start justify-between">
+<div class="flex items-center space-x-2.5">
+<div class="w-8 h-8 rounded-lg bg-tertiary-fixed text-on-tertiary-fixed-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-lg">badge</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-on-tertiary-fixed-variant uppercase font-bold tracking-wide">Legal &amp; Purpose</span>
+<h2 class="font-title-md text-title-md text-on-surface">Driver's License Reinstatement</h2>
+</div>
+</div>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-semibold">1 of 2</span>
+</div>
+<div>
+<div class="flex justify-between items-center mb-1">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Documentation Step</span>
+<span class="font-label-md text-label-md font-bold text-on-tertiary-fixed-variant">50%</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-2 overflow-hidden">
+<div class="bg-on-tertiary-fixed-variant h-2 rounded-full" style="width: 50%"></div>
+</div>
+</div>
+<div class="space-y-2 pt-1">
+<div class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low transition-colors cursor-pointer group" onclick="toggleTask(this)">
+<div class="flex items-center space-x-2.5 min-w-0">
+<div class="task-checkbox w-5 h-5 rounded-md bg-secondary text-on-secondary flex items-center justify-center flex-shrink-0 transition-transform active:scale-90">
+<span class="material-symbols-outlined text-sm font-bold">check</span>
+</div>
+<span class="task-label font-body-sm text-body-sm line-through text-on-surface-variant truncate">Gather birth certificate &amp; court clearance</span>
+</div>
+<span class="task-badge font-label-sm text-label-sm text-secondary text-[10px] uppercase font-semibold">Done</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low transition-colors cursor-pointer group hover:bg-surface-container" onclick="toggleTask(this)">
+<div class="flex items-center space-x-2.5 min-w-0">
+<div class="task-checkbox w-5 h-5 rounded-md bg-surface-container-high text-transparent flex items-center justify-center flex-shrink-0 transition-transform active:scale-90">
+<span class="material-symbols-outlined text-sm font-bold">check</span>
+</div>
+<span class="task-label font-body-sm text-body-sm font-medium text-on-surface truncate">Schedule DMV visit with House Manager pass</span>
+</div>
+<span class="task-badge font-label-sm text-label-sm text-on-surface-variant bg-surface-container text-[10px] px-1.5 py-0.5 rounded font-semibold">Next Step</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Category Group 3: Mindfulness & Spirit -->
+<div class="goal-item-card transition-all" data-category="spirit">
+<div class="bg-surface-container-lowest rounded-xl p-4 shadow-sm flex flex-col space-y-3">
+<div class="flex items-start justify-between">
+<div class="flex items-center space-x-2.5">
+<div class="w-8 h-8 rounded-lg bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">spa</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-secondary uppercase font-bold tracking-wide">Mindfulness &amp; Spirit</span>
+<h2 class="font-title-md text-title-md text-on-surface">Daily Devotional &amp; Prayer</h2>
+</div>
+</div>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-semibold">6 / 7 Days</span>
+</div>
+<div>
+<div class="flex justify-between items-center mb-1">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Reflection Practice</span>
+<span class="font-label-md text-label-md font-bold text-secondary">85% Complete</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-2 overflow-hidden">
+<div class="bg-secondary h-2 rounded-full" style="width: 85%"></div>
+</div>
+</div>
+<!-- Completed Confirmation Pill State -->
+<div class="p-2.5 rounded-lg bg-secondary-container text-on-secondary-container flex items-center justify-between">
+<div class="flex items-center space-x-2">
+<span class="material-symbols-outlined text-base">check_circle</span>
+<span class="font-body-sm text-body-sm font-semibold">Completed this morning • 7:15 AM</span>
+</div>
+<span class="font-label-sm text-label-sm bg-surface-container-lowest text-secondary px-2 py-0.5 rounded-full font-bold">+10 Serenity</span>
+</div>
+</div>
+</div>
+<!-- Category Group 3, Goal 2: Step 4 Inventory -->
+<div class="goal-item-card transition-all" data-category="spirit">
+<div class="bg-surface-container-lowest rounded-xl p-4 shadow-sm flex flex-col space-y-3">
+<div class="flex items-start justify-between">
+<div class="flex items-center space-x-2.5">
+<div class="w-8 h-8 rounded-lg bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-lg">menu_book</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-secondary uppercase font-bold tracking-wide">Mindfulness &amp; Spirit</span>
+<h2 class="font-title-md text-title-md text-on-surface">Step 4 Inventory Reflection</h2>
+</div>
+</div>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-semibold">Chapter 3 of 4</span>
+</div>
+<div>
+<div class="flex justify-between items-center mb-1">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Step Work Progression</span>
+<span class="font-label-md text-label-md font-bold text-secondary">75%</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-2 overflow-hidden">
+<div class="bg-secondary h-2 rounded-full" style="width: 75%"></div>
+</div>
+</div>
+<div class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container-low">
+<div class="flex items-center space-x-2">
+<span class="material-symbols-outlined text-secondary text-base">partner_exchange</span>
+<span class="font-body-sm text-body-sm text-on-surface">Next session: Sunday with Sponsor Mark T.</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-base">chevron_right</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Encouraging Footer Micro-banner -->
+<div class="px-margin mt-6 text-center">
+<p class="font-body-sm text-body-sm text-on-surface-variant italic">“One day at a time, one milestone at a time.”</p>
+<div class="w-12 h-1 bg-secondary-fixed mx-auto mt-2 rounded-full"></div>
+</div>
+<!-- Floating Action Button (FAB) -->
+<div class="fixed bottom-6 right-6 z-50">
+<button class="flex items-center space-x-2 bg-primary text-on-primary px-4 py-3 rounded-full shadow-xl hover:bg-on-primary-fixed-variant active:scale-95 transition-all" onclick="addNewGoalPrompt()">
+<span class="material-symbols-outlined text-xl">add</span>
+<span class="font-label-md text-label-md font-bold tracking-wide">Add Goal</span>
+</button>
+</div>
+</div>
+<script>
+  function toggleTask(elem) {
+    const checkbox = elem.querySelector('.task-checkbox');
+    const label = elem.querySelector('.task-label');
+    const badge = elem.querySelector('.task-badge');
+    const isChecked = checkbox.classList.contains('bg-secondary');
+
+    if (isChecked) {
+      // Uncheck
+      checkbox.classList.remove('bg-secondary', 'text-on-secondary');
+      checkbox.classList.add('bg-surface-container-high', 'text-transparent');
+      label.classList.remove('line-through', 'text-on-surface-variant');
+      label.classList.add('font-medium', 'text-on-surface');
+      if (badge) {
+        badge.textContent = 'Pending';
+        badge.className = 'task-badge font-label-sm text-label-sm text-on-surface-variant bg-surface-container text-[10px] px-1.5 py-0.5 rounded font-semibold';
+      }
+    } else {
+      // Check
+      checkbox.classList.remove('bg-surface-container-high', 'text-transparent');
+      checkbox.classList.add('bg-secondary', 'text-on-secondary');
+      label.classList.remove('font-medium', 'text-on-surface');
+      label.classList.add('line-through', 'text-on-surface-variant');
+      if (badge) {
+        badge.textContent = 'Done';
+        badge.className = 'task-badge font-label-sm text-label-sm text-secondary text-[10px] uppercase font-semibold';
+      }
+    }
+  }
+
+  function logDailyWalk(btn) {
+    const textSpan = document.getElementById('walk-btn-text');
+    btn.classList.remove('bg-surface-container-low', 'hover:bg-secondary-container');
+    btn.classList.add('bg-secondary', 'text-on-secondary');
+    textSpan.textContent = 'Completed for Today! (+1)';
+    const icon = btn.querySelector('.material-symbols-outlined');
+    if (icon) {
+      icon.textContent = 'check_circle';
+      icon.classList.remove('text-secondary');
+      icon.classList.add('text-on-secondary');
+    }
+    btn.disabled = true;
+  }
+
+  function filterCategory(category, button) {
+    const pills = document.querySelectorAll('.category-pill');
+    pills.forEach(p => {
+      p.classList.remove('bg-primary', 'text-on-primary');
+      p.classList.add('bg-surface-container', 'text-on-surface-variant');
+    });
+
+    button.classList.remove('bg-surface-container', 'text-on-surface-variant');
+    button.classList.add('bg-primary', 'text-on-primary');
+
+    const cards = document.querySelectorAll('.goal-item-card');
+    cards.forEach(card => {
+      if (category === 'all' || card.getAttribute('data-category') === category) {
+        card.style.display = 'block';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+
+  function addNewGoalPrompt() {
+    alert("New Goal Creation: Consult with your House Manager or Sponsor to register new weekly milestones.");
+  }
+</script></main>
+<!-- END: MobileDeviceFrame -->
+</body></html>

@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+<title>Dry Ground Recovery — Resident Portal</title>
+<!-- Tailwind CSS CDN with Forms and Container Queries -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f5f3ff',
+              100: '#ede9fe',
+              200: '#ddd6fe',
+              400: '#a78bfa',
+              500: '#8b5cf6',
+              600: '#7c3aed',
+              700: '#6d28d9',
+              primary: '#6366f1',
+              dark: '#1e1b4b',
+            }
+          },
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"SF Pro Text"', 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
+          },
+          boxShadow: {
+            'card': '0 4px 20px -2px rgba(99, 102, 241, 0.08), 0 2px 6px -1px rgba(0, 0, 0, 0.04)',
+            'nav': '0 -4px 16px rgba(15, 23, 42, 0.05)',
+            'btn-floating': '0 8px 20px -2px rgba(124, 58, 237, 0.45)',
+          }
+        }
+      }
+    }
+  </script>
+<!-- BEGIN: Custom Global Styles -->
+<style data-purpose="base-layout">
+    /* iOS Momentum Scrolling & Native Touch Feel */
+    body {
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      background-color: #f1f5f9;
+    }
+    /* Hide scrollbars while allowing smooth scrolling */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<!-- END: Custom Global Styles -->
+</head>
+<body class="min-h-screen flex justify-center items-center py-0 md:py-6 text-slate-800">
+<!-- BEGIN: MobileDeviceFrame -->
+<!-- iPhone 15 Pro Form Factor Shell -->
+<div class="w-full max-w-[420px] h-[100dvh] md:h-[890px] bg-slate-50 relative flex flex-col md:rounded-[48px] overflow-hidden shadow-2xl border-0 md:border-[7px] md:border-slate-800">
+<!-- BEGIN: iOSStatusBar -->
+<header class="w-full pt-3 px-7 pb-1 flex justify-between items-center bg-white/90 backdrop-blur-md z-30 shrink-0 select-none">
+<!-- Time Display -->
+<span class="text-[14px] font-semibold tracking-tight text-slate-900">9:41</span>
+<!-- Dynamic Island Indicator -->
+<div class="w-24 h-4 bg-black rounded-full hidden md:block"></div>
+<!-- Native Status Icons (Cellular, Wifi, Battery) -->
+<div class="flex items-center space-x-1.5 text-slate-900">
+<!-- Cellular Signal -->
+<svg class="w-4 h-3.5 fill-current" viewbox="0 0 17 12">
+<rect height="3" rx="0.5" width="2.5" x="0" y="9"></rect>
+<rect height="6" rx="0.5" width="2.5" x="4.5" y="6"></rect>
+<rect height="9" rx="0.5" width="2.5" x="9" y="3"></rect>
+<rect height="12" rx="0.5" width="2.5" x="13.5" y="0"></rect>
+</svg>
+<!-- Wifi Signal -->
+<svg class="w-3.5 h-3.5 fill-current" viewbox="0 0 16 12">
+<path d="M8 2.5C10.8 2.5 13.3 3.6 15.1 5.4L16 4.5C13.9 2.4 11.1 1 8 1C4.9 1 2.1 2.4 0 4.5L0.9 5.4C2.7 3.6 5.2 2.5 8 2.5ZM8 6C9.9 6 11.6 6.8 12.8 8.1L13.7 7.2C12.2 5.7 10.2 4.7 8 4.7C5.8 4.7 3.8 5.7 2.3 7.2L3.2 8.1C4.4 6.8 6.1 6 8 6ZM8 9.5C9 9.5 9.8 9.9 10.5 10.6L8 13.1L5.5 10.6C6.2 9.9 7 9.5 8 9.5Z"></path>
+</svg>
+<!-- Battery Icon -->
+<div class="w-5 h-2.5 border border-slate-900 rounded-[3px] p-[1px] flex items-center">
+<div class="h-full w-full bg-slate-900 rounded-[1.5px]"></div>
+</div>
+</div>
+</header>
+<!-- END: iOSStatusBar -->
+<!-- BEGIN: BrandHeader -->
+<nav class="px-5 py-3 bg-white border-b border-slate-100 flex items-center justify-between shrink-0 shadow-sm z-20">
+<!-- Logo + App Identity -->
+<div class="flex items-center space-x-2.5">
+<!-- Mountain Glyph Geometric Logo -->
+<div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 via-brand-600 to-purple-500 flex items-center justify-center shadow-md shadow-brand-500/20">
+<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24">
+<path d="m8 3 4 8 5-5 5 15H2L8 3z"></path>
+</svg>
+</div>
+<div class="flex flex-col">
+<span class="text-sm font-bold tracking-tight text-slate-900 leading-tight">Dry Ground</span>
+<span class="text-[11px] font-semibold tracking-wide text-brand-600 uppercase">Recovery</span>
+</div>
+</div>
+<!-- Action Buttons: Notification & Resident Profile -->
+<div class="flex items-center space-x-2">
+<!-- Notifications with badge indicator -->
+<button aria-label="Notifications" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 transition-colors flex items-center justify-center relative text-slate-600">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="absolute top-2 right-2 w-2 h-2 bg-brand-500 rounded-full ring-2 ring-white"></span>
+</button>
+<!-- User Avatar Circle -->
+<button aria-label="Resident Profile" class="w-9 h-9 rounded-full bg-brand-100 border border-brand-200 flex items-center justify-center text-brand-700 font-bold text-xs shadow-inner">
+<svg class="w-4 h-4 text-brand-700" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</button>
+</div>
+</nav>
+<!-- END: BrandHeader -->
+<!-- BEGIN: MainScrollableContent -->
+<main class="flex-1 overflow-y-auto no-scrollbar px-4 pt-4 pb-24 space-y-4">
+<!-- Greeting and Subtitle Section -->
+<section class="px-1 pt-1" data-purpose="greeting">
+<h1 class="text-2xl font-extrabold text-slate-900 tracking-tight leading-snug">
+          Welcome to<br/>Dry Ground Recovery
+        </h1>
+<p class="text-[12px] font-medium text-slate-500 mt-1">
+          Recovery Housing Support, Resources &amp; Services
+        </p>
+</section>
+<!-- BEGIN: HeroIntakeBanner -->
+<!-- High priority intake call to action card with purple/indigo gradient -->
+<section class="w-full" data-purpose="hero-intake-banner">
+<div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-brand-600 via-purple-600 to-indigo-600 p-4 text-white shadow-lg shadow-brand-500/25">
+<!-- Background Abstract Decorative Shape -->
+<div class="absolute -right-6 -bottom-6 w-32 h-32 bg-white/10 rounded-full blur-xl pointer-events-none"></div>
+<div class="relative flex items-center justify-between gap-3">
+<!-- Icon Badge -->
+<div class="w-12 h-12 rounded-xl bg-white/20 backdrop-blur-md flex items-center justify-center shrink-0 border border-white/25">
+<svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<!-- Descriptive Text -->
+<div class="flex-1 min-w-0 pr-1">
+<h2 class="text-base font-bold leading-tight">Start Your Intake</h2>
+<p class="text-[11.5px] text-purple-100 font-normal mt-0.5 leading-snug">
+                Apply for housing, upload your IDs, review and sign rules.
+              </p>
+</div>
+<!-- Action Button Icon -->
+<button aria-label="Go to Intake" class="w-9 h-9 rounded-full bg-white text-brand-700 flex items-center justify-center shrink-0 shadow hover:bg-purple-50 transition active:scale-95">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+</div>
+</section>
+<!-- END: HeroIntakeBanner -->
+<!-- BEGIN: ModularQuickAccessGrid -->
+<!-- 6-Tile Structured Grid for System-Centric utility -->
+<section aria-label="Quick Access Services" data-purpose="quick-access-grid">
+<div class="grid grid-cols-3 gap-2.5">
+<!-- Tile 1: How To Guide -->
+<button class="bg-white rounded-2xl p-3 border border-slate-200/80 shadow-sm flex flex-col items-center text-center transition hover:border-brand-300 hover:shadow-card active:scale-[0.98]">
+<div class="w-10 h-10 rounded-xl bg-purple-50 text-brand-600 flex items-center justify-center mb-2">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path>
+</svg>
+</div>
+<span class="text-[12px] font-bold text-slate-800 leading-tight">How To Guide</span>
+<span class="text-[10px] text-slate-400 mt-1 leading-tight">Step-by-step support</span>
+</button>
+<!-- Tile 2: Services -->
+<button class="bg-white rounded-2xl p-3 border border-slate-200/80 shadow-sm flex flex-col items-center text-center transition hover:border-brand-300 hover:shadow-card active:scale-[0.98]">
+<div class="w-10 h-10 rounded-xl bg-pink-50 text-pink-600 flex items-center justify-center mb-2">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path>
+</svg>
+</div>
+<span class="text-[12px] font-bold text-slate-800 leading-tight">Services</span>
+<span class="text-[10px] text-slate-400 mt-1 leading-tight">Food, bus pass, UBER</span>
+</button>
+<!-- Tile 3: Locations -->
+<button class="bg-white rounded-2xl p-3 border border-slate-200/80 shadow-sm flex flex-col items-center text-center transition hover:border-brand-300 hover:shadow-card active:scale-[0.98]">
+<div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-2">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path>
+<path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path>
+</svg>
+</div>
+<span class="text-[12px] font-bold text-slate-800 leading-tight">Locations</span>
+<span class="text-[10px] text-slate-400 mt-1 leading-tight">Libraries, clinics, food</span>
+</button>
+<!-- Tile 4: Meetings -->
+<button class="bg-white rounded-2xl p-3 border border-slate-200/80 shadow-sm flex flex-col items-center text-center transition hover:border-brand-300 hover:shadow-card active:scale-[0.98]">
+<div class="w-10 h-10 rounded-xl bg-violet-50 text-violet-600 flex items-center justify-center mb-2">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path>
+</svg>
+</div>
+<span class="text-[12px] font-bold text-slate-800 leading-tight">Meetings</span>
+<span class="text-[10px] text-slate-400 mt-1 leading-tight">AA / NA / CA by ZIP</span>
+</button>
+<!-- Tile 5: Rules -->
+<button class="bg-white rounded-2xl p-3 border border-slate-200/80 shadow-sm flex flex-col items-center text-center transition hover:border-brand-300 hover:shadow-card active:scale-[0.98]">
+<div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mb-2">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path>
+</svg>
+</div>
+<span class="text-[12px] font-bold text-slate-800 leading-tight">Rules</span>
+<span class="text-[10px] text-slate-400 mt-1 leading-tight">Agreements &amp; policy</span>
+</button>
+<!-- Tile 6: Feedback -->
+<button class="bg-white rounded-2xl p-3 border border-slate-200/80 shadow-sm flex flex-col items-center text-center transition hover:border-brand-300 hover:shadow-card active:scale-[0.98]">
+<div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-2">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path>
+</svg>
+</div>
+<span class="text-[12px] font-bold text-slate-800 leading-tight">Feedback</span>
+<span class="text-[10px] text-slate-400 mt-1 leading-tight">Grievance &amp; ideas</span>
+</button>
+</div>
+</section>
+<!-- END: ModularQuickAccessGrid -->
+<!-- BEGIN: ChecklistSection -->
+<!-- Structured Onboarding Checklist: Getting Started -->
+<section class="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-sm" data-purpose="onboarding-checklist">
+<!-- Checklist Header with Progress Stats -->
+<div class="flex items-center justify-between mb-2.5">
+<div class="flex items-center space-x-2">
+<!-- Icon Badge -->
+<div class="w-7 h-7 rounded-lg bg-brand-50 text-brand-600 flex items-center justify-center">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<h3 class="text-sm font-bold text-slate-900 tracking-tight">Getting Started</h3>
+</div>
+<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">
+            2 of 5 complete
+          </span>
+</div>
+<!-- Progress Indicator Bar (40%) -->
+<div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden mb-3">
+<div class="bg-gradient-to-r from-brand-600 to-purple-500 h-full w-[40%] rounded-full transition-all duration-500"></div>
+</div>
+<!-- Checklist Item List -->
+<div class="divide-y divide-slate-100 text-[13px]">
+<!-- Item 1: Complete (Create account) -->
+<div class="py-2.5 flex items-center justify-between group cursor-pointer">
+<div class="flex items-center space-x-3">
+<div class="w-5 h-5 rounded-full bg-emerald-500 text-white flex items-center justify-center shrink-0">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<span class="text-slate-500 line-through font-medium">Create your account</span>
+</div>
+<svg class="w-3.5 h-3.5 text-slate-300 group-hover:text-slate-500 transition-colors" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<!-- Item 2: Complete (Complete intake application) -->
+<div class="py-2.5 flex items-center justify-between group cursor-pointer">
+<div class="flex items-center space-x-3">
+<div class="w-5 h-5 rounded-full bg-emerald-500 text-white flex items-center justify-center shrink-0">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<span class="text-slate-500 line-through font-medium">Complete intake application</span>
+</div>
+<svg class="w-3.5 h-3.5 text-slate-300 group-hover:text-slate-500 transition-colors" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<!-- Item 3: Incomplete (Upload required ID) -->
+<div class="py-2.5 flex items-center justify-between group cursor-pointer">
+<div class="flex items-center space-x-3">
+<div class="w-5 h-5 rounded-full border-2 border-brand-500 bg-white flex items-center justify-center shrink-0">
+<div class="w-1.5 h-1.5 rounded-full bg-brand-500"></div>
+</div>
+<span class="text-slate-800 font-semibold">Upload required ID(s)</span>
+</div>
+<span class="text-[11px] font-semibold text-brand-600 bg-brand-50 px-2 py-0.5 rounded-md flex items-center space-x-1">
+<span>Next</span>
+<svg class="w-3 h-3" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+</svg>
+</span>
+</div>
+<!-- Item 4: Pending (Review & sign house rules) -->
+<div class="py-2.5 flex items-center justify-between group cursor-pointer">
+<div class="flex items-center space-x-3">
+<div class="w-5 h-5 rounded-full border border-slate-300 bg-white shrink-0"></div>
+<span class="text-slate-600 font-medium">Review &amp; sign house rules</span>
+</div>
+<svg class="w-3.5 h-3.5 text-slate-300 group-hover:text-slate-500 transition-colors" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<!-- Item 5: Pending (Meet with house manager) -->
+<div class="py-2.5 flex items-center justify-between group cursor-pointer">
+<div class="flex items-center space-x-3">
+<div class="w-5 h-5 rounded-full border border-slate-300 bg-white shrink-0"></div>
+<span class="text-slate-600 font-medium">Meet with house manager</span>
+</div>
+<svg class="w-3.5 h-3.5 text-slate-300 group-hover:text-slate-500 transition-colors" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+</div>
+</section>
+<!-- END: ChecklistSection -->
+</main>
+<!-- END: MainScrollableContent -->
+<!-- BEGIN: BottomNavigationBar -->
+<!-- Native iOS 5-Tab Bar with central elevated action button -->
+<nav class="absolute bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t border-slate-200/80 px-2 py-2 shadow-nav z-40">
+<div class="flex items-center justify-around relative">
+<!-- Tab 1: Home (Active) -->
+<a class="flex flex-col items-center justify-center w-14 py-1 text-brand-600 group" href="#home">
+<svg class="w-5 h-5 stroke-[2.2]" fill="currentColor" viewbox="0 0 24 24">
+<path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"></path>
+</svg>
+<span class="text-[10px] font-bold mt-1 tracking-tight">Home</span>
+</a>
+<!-- Tab 2: Intake -->
+<a class="flex flex-col items-center justify-center w-14 py-1 text-slate-400 hover:text-slate-600 transition-colors" href="#intake">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="text-[10px] font-medium mt-1 tracking-tight">Intake</span>
+</a>
+<!-- Tab 3: Center Elevated Floating Quick-Add Action Button -->
+<div class="relative -top-4 flex justify-center items-center">
+<button aria-label="Add or Quick Actions" class="w-12 h-12 rounded-full bg-gradient-to-tr from-brand-600 to-purple-600 text-white shadow-btn-floating flex items-center justify-center hover:scale-105 active:scale-95 transition-transform border-3 border-white">
+<svg class="w-6 h-6 stroke-[2.5]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M12 4v16m8-8H4" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+<!-- Tab 4: Meetings -->
+<a class="flex flex-col items-center justify-center w-14 py-1 text-slate-400 hover:text-slate-600 transition-colors" href="#meetings">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="text-[10px] font-medium mt-1 tracking-tight">Meetings</span>
+</a>
+<!-- Tab 5: More / Menu -->
+<a class="flex flex-col items-center justify-center w-14 py-1 text-slate-400 hover:text-slate-600 transition-colors" href="#more">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="text-[10px] font-medium mt-1 tracking-tight">More</span>
+</a>
+</div>
+<!-- iOS Home Bar Indicator -->
+<div class="w-32 h-1 bg-slate-300 rounded-full mx-auto mt-2"></div>
+</nav>
+<!-- END: BottomNavigationBar -->
+</div>
+<!-- END: MobileDeviceFrame -->
+</body></html>

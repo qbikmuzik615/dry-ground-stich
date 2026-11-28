@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Dry Ground Recovery - Modern &amp; Immersive Resident App</title>
+<!-- Tailwind CSS v3 -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            midnight: '#0b0f17',
+            surface: {
+              DEFAULT: '#131b26',
+              light: '#1b2535',
+              border: 'rgba(255, 255, 255, 0.08)'
+            },
+            accent: {
+              cyan: '#38bdf8',
+              violet: '#a855f7',
+              emerald: '#10b981',
+              amber: '#f59e0b'
+            }
+          },
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"Segoe UI"', 'Roboto', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+<!-- BEGIN: Custom Styles -->
+<style data-purpose="glass-and-glow">
+    /* Subtle background radial glows */
+    .bg-ambient-mesh {
+      background-color: #080c13;
+      background-image: 
+        radial-gradient(circle at 10% 15%, rgba(56, 189, 248, 0.07) 0%, transparent 45%),
+        radial-gradient(circle at 90% 40%, rgba(168, 85, 247, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.05) 0%, transparent 50%);
+    }
+
+    /* Glassmorphism styling */
+    .glass-card {
+      background: linear-gradient(135deg, rgba(23, 32, 48, 0.65) 0%, rgba(14, 21, 33, 0.75) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5), inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .glass-card-interactive {
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .glass-card-interactive:active {
+      transform: scale(0.975);
+      border-color: rgba(56, 189, 248, 0.3);
+    }
+
+    /* Circular Progress Ring Glow */
+    .hero-glow-ring {
+      box-shadow: 0 0 35px -5px rgba(56, 189, 248, 0.25), inset 0 0 20px rgba(56, 189, 248, 0.15);
+    }
+  </style>
+<style data-purpose="typography-and-effects">
+    /* Subtle custom text glow */
+    .text-glow-cyan {
+      text-shadow: 0 0 15px rgba(56, 189, 248, 0.5);
+    }
+    
+    /* Hide scrollbars for slick native mobile feeling */
+    ::-webkit-scrollbar {
+      display: none;
+    }
+    body {
+      -webkit-tap-highlight-color: transparent;
+    }
+  </style>
+<!-- END: Custom Styles -->
+</head>
+<body class="bg-ambient-mesh text-slate-100 min-h-screen font-sans antialiased flex flex-col justify-center items-center p-0 sm:py-6 selection:bg-cyan-500/30">
+<!-- Mobile Frame Container -->
+<main class="w-full max-w-[430px] min-h-screen sm:min-h-[880px] sm:max-h-[920px] bg-midnight sm:rounded-[44px] sm:border-[7px] sm:border-slate-800/80 shadow-[0_25px_70px_rgba(0,0,0,0.85)] flex flex-col relative overflow-hidden">
+<!-- BEGIN: iOS Status Bar -->
+<header class="pt-3 px-7 flex justify-between items-center text-xs tracking-tight text-slate-300 font-semibold select-none z-30">
+<span>9:41</span>
+<div class="flex items-center space-x-2">
+<!-- Cellular Icon -->
+<svg class="w-4 h-3 fill-current" viewbox="0 0 17 12">
+<rect height="4" rx="0.5" width="2.5" x="0" y="8"></rect>
+<rect height="7" rx="0.5" width="2.5" x="4" y="5"></rect>
+<rect height="9.5" rx="0.5" width="2.5" x="8" y="2.5"></rect>
+<rect height="12" rx="0.5" width="2.5" x="12" y="0"></rect>
+</svg>
+<!-- Wifi Icon -->
+<svg class="w-3.5 h-3 fill-current" viewbox="0 0 16 12">
+<path d="M8 2.5c2.7 0 5.2 1.1 7 2.8L8 12 .9 5.3c1.9-1.7 4.4-2.8 7.1-2.8z"></path>
+</svg>
+<!-- Battery Icon -->
+<div class="w-6 h-3 border border-slate-400 rounded-sm p-0.5 flex items-center">
+<div class="h-full w-4 bg-slate-200 rounded-[1px]"></div>
+</div>
+</div>
+</header>
+<!-- END: iOS Status Bar -->
+<!-- BEGIN: App Navigation Header -->
+<section class="px-6 pt-3 pb-2 flex items-center justify-between z-20" data-purpose="app-header">
+<!-- Mountain Brand Logo & Title -->
+<div class="flex items-center space-x-2.5">
+<div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-cyan-500/20 to-blue-600/30 border border-cyan-500/30 flex items-center justify-center p-1.5 shadow-sm">
+<svg class="w-full h-full text-cyan-400" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 32 32">
+<!-- Stylized Twin Peaks Logo -->
+<path d="M3 26L13 7l7 14 3-5 6 10H3z"></path>
+</svg>
+</div>
+<div class="leading-tight">
+<h1 class="text-sm font-bold tracking-tight text-white flex items-center">
+            Dry Ground
+          </h1>
+<p class="text-[11px] font-medium tracking-wide text-cyan-400/90 uppercase">Recovery</p>
+</div>
+</div>
+<!-- Action Buttons: Notifications & Profile -->
+<div class="flex items-center space-x-2.5">
+<!-- Notification Button -->
+<button aria-label="Notifications" class="relative w-9 h-9 rounded-full bg-surface-light/60 border border-white/10 flex items-center justify-center text-slate-300 hover:text-white active:scale-95 transition">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<!-- Notification Dot -->
+<span class="absolute top-2 right-2 w-2 h-2 bg-cyan-400 rounded-full ring-2 ring-midnight"></span>
+</button>
+<!-- User Profile Avatar Button -->
+<button aria-label="Resident Profile" class="w-9 h-9 rounded-full bg-gradient-to-br from-slate-700 to-slate-800 border border-white/15 flex items-center justify-center text-slate-300 hover:text-white active:scale-95 transition overflow-hidden">
+<svg class="w-5 h-5 text-slate-300 translate-y-0.5" fill="currentColor" viewbox="0 0 20 20">
+<path clip-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" fill-rule="evenodd"></path>
+</svg>
+</button>
+</div>
+</section>
+<!-- END: App Navigation Header -->
+<!-- Scrollable Content Body -->
+<div class="flex-1 overflow-y-auto px-5 pb-24 pt-2 space-y-4" data-purpose="scroll-container">
+<!-- BEGIN: Resident Greeting -->
+<section class="space-y-0.5 pt-1" data-purpose="user-greeting">
+<h2 class="text-2xl font-bold tracking-tight text-white flex items-center gap-1.5">
+          Welcome back, Jordan <span class="text-xl animate-pulse">👋</span>
+</h2>
+<p class="text-sm text-slate-400 font-normal">One day at a time.</p>
+</section>
+<!-- END: Resident Greeting -->
+<!-- BEGIN: Hero Clean Time Counter -->
+<section class="glass-card rounded-2xl p-4 glass-card-interactive cursor-pointer" data-purpose="hero-sober-counter">
+<div class="flex items-center justify-between">
+<div class="flex items-center space-x-4">
+<!-- Circular Radial Progress Indicator -->
+<div class="relative w-16 h-16 rounded-full bg-slate-900 flex items-center justify-center hero-glow-ring border border-cyan-500/40">
+<!-- SVG Ring Progress -->
+<svg class="w-16 h-16 transform -rotate-90" viewbox="0 0 64 64">
+<circle cx="32" cy="32" fill="none" r="28" stroke="rgba(255, 255, 255, 0.08)" stroke-width="3"></circle>
+<circle cx="32" cy="32" fill="none" r="28" stroke="url(#cyan-gradient)" stroke-dasharray="175.9" stroke-dashoffset="40" stroke-linecap="round" stroke-width="3.5"></circle>
+<defs>
+<lineargradient id="cyan-gradient" x1="0%" x2="100%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#38bdf8"></stop>
+<stop offset="100%" stop-color="#818cf8"></stop>
+</lineargradient>
+</defs>
+</svg>
+<!-- Central Flame Badge -->
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="w-8 h-8 rounded-full bg-cyan-500/20 flex items-center justify-center text-cyan-400">
+<svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20">
+<path clip-rule="evenodd" d="M12.395 2.553a1 1 0 00-1.45-.385c-.345.23-.614.558-.822.88-.527.82-1.109 2.063-1.558 3.528-1.025 3.34-1.348 6.44-1.348 7.424 0 .34.02.665.059.972A4.982 4.982 0 017 14c-1.332 0-2.528-.521-3.414-1.369a1 1 0 00-1.637.75C2.08 15.342 3.86 18 7.5 18c4.694 0 7.5-3.358 7.5-8 0-2.316-.945-4.52-1.92-6.19a9.55 9.55 0 00-1.685-2.257z" fill-rule="evenodd"></path>
+</svg>
+</div>
+</div>
+</div>
+<!-- Counter Details -->
+<div>
+<p class="text-[11px] font-medium tracking-wide uppercase text-slate-400">Your Clean Time</p>
+<div class="flex items-baseline space-x-1.5">
+<span class="text-2xl font-black tracking-tight text-white text-glow-cyan">34 Days</span>
+<span class="text-xs font-semibold text-cyan-400">Clean</span>
+</div>
+<p class="text-[11px] text-emerald-400 flex items-center gap-1 font-medium mt-0.5">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+                Milestone: 1 Month Token Earned!
+              </p>
+</div>
+</div>
+<!-- Chevron Navigation Link -->
+<div class="text-slate-500 pr-1">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+</div>
+</section>
+<!-- END: Hero Clean Time Counter -->
+<!-- BEGIN: Action Navigation Grid (2x2) -->
+<section class="grid grid-cols-2 gap-3" data-purpose="quick-actions-grid">
+<!-- Card 1: Intake & Housing -->
+<article class="glass-card glass-card-interactive rounded-2xl p-4 flex flex-col justify-between h-[126px] relative overflow-hidden group cursor-pointer">
+<div class="absolute -right-4 -bottom-4 w-16 h-16 bg-blue-500/10 rounded-full blur-xl group-hover:bg-blue-500/20 transition-all"></div>
+<div class="w-9 h-9 rounded-xl bg-blue-500/20 border border-blue-400/30 flex items-center justify-center text-blue-400">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<div>
+<h3 class="text-sm font-semibold text-white tracking-tight leading-tight">Intake &amp; Housing</h3>
+<p class="text-[11px] text-slate-400 mt-0.5 line-clamp-1">Apply, upload IDs, sign rules</p>
+</div>
+</article>
+<!-- Card 2: Meetings -->
+<article class="glass-card glass-card-interactive rounded-2xl p-4 flex flex-col justify-between h-[126px] relative overflow-hidden group cursor-pointer">
+<div class="absolute -right-4 -bottom-4 w-16 h-16 bg-purple-500/10 rounded-full blur-xl group-hover:bg-purple-500/20 transition-all"></div>
+<div class="w-9 h-9 rounded-xl bg-purple-500/20 border border-purple-400/30 flex items-center justify-center text-purple-400">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<div>
+<h3 class="text-sm font-semibold text-white tracking-tight leading-tight">Meetings</h3>
+<p class="text-[11px] text-slate-400 mt-0.5 line-clamp-1">AA / NA / CA near you</p>
+</div>
+</article>
+<!-- Card 3: Resources -->
+<article class="glass-card glass-card-interactive rounded-2xl p-4 flex flex-col justify-between h-[126px] relative overflow-hidden group cursor-pointer">
+<div class="absolute -right-4 -bottom-4 w-16 h-16 bg-emerald-500/10 rounded-full blur-xl group-hover:bg-emerald-500/20 transition-all"></div>
+<div class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-emerald-400">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<div>
+<h3 class="text-sm font-semibold text-white tracking-tight leading-tight">Resources</h3>
+<p class="text-[11px] text-slate-400 mt-0.5 line-clamp-1">12 Steps, readings, tools &amp; more</p>
+</div>
+</article>
+<!-- Card 4: My Recovery -->
+<article class="glass-card glass-card-interactive rounded-2xl p-4 flex flex-col justify-between h-[126px] relative overflow-hidden group cursor-pointer">
+<div class="absolute -right-4 -bottom-4 w-16 h-16 bg-cyan-500/10 rounded-full blur-xl group-hover:bg-cyan-500/20 transition-all"></div>
+<div class="w-9 h-9 rounded-xl bg-cyan-500/20 border border-cyan-400/30 flex items-center justify-center text-cyan-400">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<div>
+<h3 class="text-sm font-semibold text-white tracking-tight leading-tight">My Recovery</h3>
+<p class="text-[11px] text-slate-400 mt-0.5 line-clamp-1">Goals, check-ins, AI coach</p>
+</div>
+</article>
+</section>
+<!-- END: Action Navigation Grid -->
+<!-- BEGIN: Daily Inspiration Card -->
+<section class="relative rounded-2xl overflow-hidden p-4 border border-amber-500/20 glass-card-interactive cursor-pointer group" data-purpose="daily-thought-card">
+<!-- Ambient Sunset Gradient & Glow Background -->
+<div class="absolute inset-0 bg-gradient-to-r from-amber-500/15 via-rose-500/10 to-transparent pointer-events-none"></div>
+<div class="absolute -top-12 -right-8 w-32 h-32 bg-amber-500/20 rounded-full blur-2xl"></div>
+<div class="relative z-10 flex items-start space-x-3.5">
+<!-- Quote Icon Badge -->
+<div class="w-8 h-8 rounded-xl bg-amber-500/20 border border-amber-400/30 flex items-center justify-center text-amber-300 shrink-0 mt-0.5">
+<svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24">
+<path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"></path>
+</svg>
+</div>
+<!-- Thought Content -->
+<div class="space-y-1">
+<div class="flex items-center space-x-2">
+<span class="text-[11px] font-bold tracking-wider uppercase text-amber-300">Today's Thought</span>
+<span class="text-[10px] text-slate-400">• Day 34</span>
+</div>
+<p class="text-sm font-medium text-slate-100 italic leading-snug">
+              “Progress, not perfection. Keep showing up.”
+            </p>
+</div>
+</div>
+</section>
+<!-- END: Daily Inspiration Card -->
+</div>
+<!-- END: Scrollable Content Body -->
+<!-- BEGIN: Bottom Tab Navigation Bar -->
+<nav class="absolute bottom-0 inset-x-0 bg-slate-900/90 backdrop-blur-xl border-t border-white/10 px-4 pt-2.5 pb-6 z-30 flex justify-around items-center" data-purpose="bottom-tab-bar">
+<!-- Tab 1: Home (Active) -->
+<button aria-label="Home screen" class="flex flex-col items-center group py-1">
+<div class="w-9 h-7 rounded-full bg-cyan-500/20 flex items-center justify-center text-cyan-400 group-hover:scale-105 transition">
+<svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20">
+<path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"></path>
+</svg>
+</div>
+<span class="text-[10px] font-semibold text-cyan-400 mt-1 tracking-tight">Home</span>
+</button>
+<!-- Tab 2: Recovery -->
+<button aria-label="Recovery Hub" class="flex flex-col items-center group py-1 text-slate-400 hover:text-slate-200 transition">
+<svg class="w-5 h-5 my-0.5" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+<path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="text-[10px] font-medium mt-1 tracking-tight">Recovery</span>
+</button>
+<!-- Tab 3: Meetings -->
+<button aria-label="Meetings Finder" class="flex flex-col items-center group py-1 text-slate-400 hover:text-slate-200 transition">
+<svg class="w-5 h-5 my-0.5" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+<path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="text-[10px] font-medium mt-1 tracking-tight">Meetings</span>
+</button>
+<!-- Tab 4: Resources -->
+<button aria-label="Resources library" class="flex flex-col items-center group py-1 text-slate-400 hover:text-slate-200 transition">
+<svg class="w-5 h-5 my-0.5" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+<path d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="text-[10px] font-medium mt-1 tracking-tight">Resources</span>
+</button>
+<!-- Tab 5: More -->
+<button aria-label="More Options" class="flex flex-col items-center group py-1 text-slate-400 hover:text-slate-200 transition">
+<svg class="w-5 h-5 my-0.5" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+<path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="text-[10px] font-medium mt-1 tracking-tight">More</span>
+</button>
+</nav>
+<!-- END: Bottom Tab Navigation Bar -->
+<!-- iOS Home Indicator Pill -->
+<div class="absolute bottom-1.5 inset-x-0 flex justify-center z-40 pointer-events-none">
+<div class="w-32 h-1 bg-slate-500/60 rounded-full"></div>
+</div>
+</main>
+<!-- BEGIN: Interactive Feedback Script -->
+<script data-purpose="card-interactions">
+    // Add lightweight feedback on card clicks
+    document.querySelectorAll('.glass-card-interactive').forEach((card) => {
+      card.addEventListener('click', () => {
+        // Soft click simulation for prototype presentation
+        card.classList.add('brightness-125');
+        setTimeout(() => {
+          card.classList.remove('brightness-125');
+        }, 150);
+      });
+    });
+  </script>
+<!-- END: Interactive Feedback Script -->
+</body></html>

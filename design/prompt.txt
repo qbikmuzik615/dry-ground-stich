@@ -1,0 +1,109 @@
+Build this multi-screen app with the following navigation flow.
+
+## Prototype Navigation Spec
+
+### Screens
+1. Approach 1: Modern & Immersive - Resident Home — Initial Screen
+2. Dry Ground Recovery - Life Goals
+3. Dry Ground Recovery - Intake & Sign Rules
+4. Dry Ground Recovery - Notifications
+5. Dry Ground Recovery - Daily Check-In & Journal
+6. Dry Ground Recovery - Resident Home
+7. Approach 3: Wellness & Growth - Resident Home
+8. Dry Ground Recovery - Goals & Daily Habits
+9. Sponsors & Mentors Directory
+10. Approach 2: Clean & Focused - Resident Home
+11. Dry Ground Recovery - Meetings Finder
+12. Dry Ground Recovery - Media Library
+13. Dry Ground Recovery - Sponsor & Peer Messaging
+14. Dry Ground Recovery - Community Chores & Tasks
+
+### Navigation Flow
+- Dry Ground Recovery - Resident Home:
+  - Element (xpath: `//button[@aria-label='Notifications']`) → Dry Ground Recovery - Notifications (push transition)
+  - Element (xpath: `//button[@aria-label='View Sobriety Details']`) → Dry Ground Recovery - Goals & Daily Habits (push transition)
+  - Element (xpath: `//section[@data-purpose='ai-recovery-companion']//button`) → Approach 3: Wellness & Growth - Resident Home (push transition)
+  - Element (xpath: `//button[@aria-label='Open Meeting Finder']`) → Dry Ground Recovery - Meetings Finder (push transition)
+  - Element (xpath: `//button[@aria-label='Open House Handbook']`) → Dry Ground Recovery - Intake & Sign Rules (push transition)
+  - Element (xpath: `//button[@aria-label='Start Check-in']`) → Dry Ground Recovery - Daily Check-In & Journal (push transition)
+  - Element (xpath: `//button[@aria-label='Quick Check-In or Log Entry']`) → Dry Ground Recovery - Daily Check-In & Journal (slide_up transition)
+  - Element (xpath: `//a[@href='#home']`) → Approach 1: Modern & Immersive - Resident Home (none transition)
+  - Element (xpath: `//a[@href='#meetings']`) → Dry Ground Recovery - Meetings Finder (none transition)
+  - Element (xpath: `//a[@href='#resources']`) → Dry Ground Recovery - Media Library (none transition)
+  - Element (xpath: `//a[@href='#more']`) → Approach 2: Clean & Focused - Resident Home (none transition)
+- Approach 2: Clean & Focused - Resident Home:
+  - Element (xpath: `//button[@aria-label='Notifications']`) → Dry Ground Recovery - Notifications (push transition)
+  - Element (xpath: `//section[@data-purpose='hero-intake-banner']//button[@aria-label='Go to Intake']`) → Dry Ground Recovery - Intake & Sign Rules (push transition)
+  - Element (xpath: `//button[.//span[text()='Meetings']]`) → Dry Ground Recovery - Meetings Finder (push transition)
+  - Element (xpath: `//button[.//span[text()='Rules']]`) → Dry Ground Recovery - Intake & Sign Rules (push transition)
+  - Element (xpath: `//button[@aria-label='Add or Quick Actions']`) → Dry Ground Recovery - Daily Check-In & Journal (slide_up transition)
+  - Element (xpath: `//a[@href='#home']`) → Approach 1: Modern & Immersive - Resident Home (none transition)
+  - Element (xpath: `//a[@href='#intake']`) → Dry Ground Recovery - Intake & Sign Rules (none transition)
+  - Element (xpath: `//a[@href='#meetings']`) → Dry Ground Recovery - Meetings Finder (none transition)
+- Approach 1: Modern & Immersive - Resident Home:
+  - Element (xpath: `//button[@aria-label='Notifications']`) → Dry Ground Recovery - Notifications (push transition)
+  - Element (xpath: `//article[.//h3[contains(text(), 'Intake & Housing')]]`) → Dry Ground Recovery - Intake & Sign Rules (push transition)
+  - Element (xpath: `//article[.//h3[text()='Meetings']]`) → Dry Ground Recovery - Meetings Finder (push transition)
+  - Element (xpath: `//article[.//h3[text()='Resources']]`) → Dry Ground Recovery - Media Library (push transition)
+  - Element (xpath: `//article[.//h3[contains(text(), 'My Recovery')]]`) → Dry Ground Recovery - Life Goals (push transition)
+  - Element (xpath: `//section[@data-purpose='hero-sober-counter']`) → Dry Ground Recovery - Goals & Daily Habits (push transition)
+  - Element (xpath: `//button[@aria-label='Recovery Hub']`) → Dry Ground Recovery - Resident Home (none transition)
+  - Element (xpath: `//button[@aria-label='Meetings Finder']`) → Dry Ground Recovery - Meetings Finder (none transition)
+  - Element (xpath: `//button[@aria-label='Resources library']`) → Dry Ground Recovery - Media Library (none transition)
+  - Element (xpath: `//button[@aria-label='More Options']`) → Approach 2: Clean & Focused - Resident Home (none transition)
+- Dry Ground Recovery - Community Chores & Tasks:
+  - Element (xpath: `//h1[contains(text(),'House Chores & Order')]/ancestor::div//div[contains(@class,'w-8')]`) → Approach 1: Modern & Immersive - Resident Home (push_back transition)
+- Dry Ground Recovery - Meetings Finder:
+  - Element (xpath: `//button[@aria-label='Go Back']`) → Approach 1: Modern & Immersive - Resident Home (push_back transition)
+  - Element (xpath: `//nav[@data-purpose='app-tab-bar']//a[.//span[text()='Home']]`) → Approach 1: Modern & Immersive - Resident Home (none transition)
+  - Element (xpath: `//nav[@data-purpose='app-tab-bar']//a[.//span[text()='Check-in']]`) → Dry Ground Recovery - Daily Check-In & Journal (slide_up transition)
+  - Element (xpath: `//nav[@data-purpose='app-tab-bar']//a[.//span[text()='Resources']]`) → Dry Ground Recovery - Media Library (none transition)
+  - Element (xpath: `//nav[@data-purpose='app-tab-bar']//a[.//span[text()='More']]`) → Approach 2: Clean & Focused - Resident Home (none transition)
+- Dry Ground Recovery - Notifications:
+  - Element (xpath: `//button[@aria-label='Go back']`) → Approach 1: Modern & Immersive - Resident Home (push_back transition)
+  - Element (xpath: `//button[@aria-label='Recovery Companion AI']`) → Approach 3: Wellness & Growth - Resident Home (slide_up transition)
+  - Element (xpath: `//button[contains(., 'Reply to Marcus')]`) → Dry Ground Recovery - Sponsor & Peer Messaging (push transition)
+  - Element (xpath: `//nav[@aria-label='Bottom Navigation']//a[@href='#home']`) → Approach 1: Modern & Immersive - Resident Home (none transition)
+  - Element (xpath: `//nav[@aria-label='Bottom Navigation']//a[@href='#growth']`) → Dry Ground Recovery - Life Goals (none transition)
+  - Element (xpath: `//nav[@aria-label='Bottom Navigation']//a[@href='#community']`) → Sponsors & Mentors Directory (none transition)
+- Dry Ground Recovery - Goals & Daily Habits:
+  - Element (xpath: `//div[contains(@class,'task-card')]//h4[contains(text(),'House Chore')]/ancestor::div[contains(@class,'task-card')]`) → Dry Ground Recovery - Community Chores & Tasks (push transition)
+  - Element (xpath: `//div[contains(@class,'task-card')]//h4[contains(text(),'Evening Group Check-in')]/ancestor::div[contains(@class,'task-card')]`) → Dry Ground Recovery - Daily Check-In & Journal (push transition)
+- Dry Ground Recovery - Life Goals:
+  - Element (xpath: `//span[contains(text(),'Creekside House Group')]/ancestor::div[contains(@class,'cursor-pointer')]`) → Dry Ground Recovery - Meetings Finder (push transition)
+- Dry Ground Recovery - Intake & Sign Rules:
+  - Element (xpath: `//button[@aria-label='Go Back']`) → Approach 1: Modern & Immersive - Resident Home (push_back transition)
+  - Element (xpath: `//button[@aria-label='Quick Action']`) → Dry Ground Recovery - Daily Check-In & Journal (slide_up transition)
+  - Element (xpath: `//div[@data-purpose='sticky-bottom-action']//button`) → Dry Ground Recovery - Resident Home (push transition)
+  - Element (xpath: `//nav[@data-purpose='mobile-tab-navigation']//a[.//span[text()='Home']]`) → Approach 1: Modern & Immersive - Resident Home (none transition)
+  - Element (xpath: `//nav[@data-purpose='mobile-tab-navigation']//a[.//span[text()='Meetings']]`) → Dry Ground Recovery - Meetings Finder (none transition)
+  - Element (xpath: `//nav[@data-purpose='mobile-tab-navigation']//a[.//span[text()='More']]`) → Approach 2: Clean & Focused - Resident Home (none transition)
+- Sponsors & Mentors Directory:
+  - Element (xpath: `//button[@aria-label='Go back']`) → Approach 1: Modern & Immersive - Resident Home (push_back transition)
+  - Element (xpath: `//nav//a[@data-path='home']`) → Approach 1: Modern & Immersive - Resident Home (none transition)
+  - Element (xpath: `//nav//a[@data-path='meetings']`) → Dry Ground Recovery - Meetings Finder (none transition)
+  - Element (xpath: `//nav//a[@data-path='resources']`) → Dry Ground Recovery - Media Library (none transition)
+  - Element (xpath: `//nav//a[@data-path='more']`) → Approach 2: Clean & Focused - Resident Home (none transition)
+- Approach 3: Wellness & Growth - Resident Home:
+  - Element (xpath: `//button[@aria-label='Notifications']`) → Dry Ground Recovery - Notifications (push transition)
+  - Element (xpath: `//article[.//h3[text()='12 Steps']]`) → Dry Ground Recovery - Media Library (push transition)
+  - Element (xpath: `//article[.//h3[text()='Meetings Near You']]`) → Dry Ground Recovery - Meetings Finder (push transition)
+  - Element (xpath: `//button[@aria-label='Daily Check-in or Log']`) → Dry Ground Recovery - Daily Check-In & Journal (slide_up transition)
+  - Element (xpath: `//nav[@data-purpose='bottom-tab-bar']//a[@aria-label='Home']`) → Approach 1: Modern & Immersive - Resident Home (none transition)
+  - Element (xpath: `//nav[@data-purpose='bottom-tab-bar']//a[@aria-label='Growth']`) → Dry Ground Recovery - Life Goals (none transition)
+  - Element (xpath: `//nav[@data-purpose='bottom-tab-bar']//a[@aria-label='Community']`) → Sponsors & Mentors Directory (none transition)
+  - Element (xpath: `//nav[@data-purpose='bottom-tab-bar']//a[@aria-label='More']`) → Approach 2: Clean & Focused - Resident Home (none transition)
+- Dry Ground Recovery - Daily Check-In & Journal:
+  - Element (xpath: `//button[@aria-label='Go back']`) → Approach 1: Modern & Immersive - Resident Home (push_back transition)
+  - Element (xpath: `//section[@data-purpose='submit-section']//button`) → Approach 1: Modern & Immersive - Resident Home (push_back transition)
+  - Element (xpath: `//nav//a[@href='#home']`) → Approach 1: Modern & Immersive - Resident Home (none transition)
+  - Element (xpath: `//nav//a[@href='#meetings']`) → Dry Ground Recovery - Meetings Finder (none transition)
+  - Element (xpath: `//nav//a[@href='#resources']`) → Dry Ground Recovery - Media Library (none transition)
+  - Element (xpath: `//nav//a[@href='#profile']`) → Approach 2: Clean & Focused - Resident Home (none transition)
+- Dry Ground Recovery - Sponsor & Peer Messaging:
+  - Element (xpath: `//button[@aria-label='Go back']`) → Dry Ground Recovery - Notifications (push_back transition)
+  - Element (xpath: `//button[contains(., 'Search Available Mentors')]`) → Sponsors & Mentors Directory (push transition)
+- Dry Ground Recovery - Media Library:
+  - Element (xpath: `//button[@aria-label='Go back']`) → Approach 1: Modern & Immersive - Resident Home (push_back transition)
+
+Make sure the screen are connected as defined in the navigation flow.
