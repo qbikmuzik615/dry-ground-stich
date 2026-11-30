@@ -1,7 +1,18 @@
 import React from 'react';
-import { ArrowLeft, Compass, Home, ShieldCheck } from 'lucide-react';
+import {
+  ArrowLeft,
+  Compass,
+  Home,
+  LogIn,
+  LogOut,
+  ShieldCheck,
+  Sparkles,
+} from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { useAuth } from '../context/AuthContext';
 import { SCREENS_META } from '../data/mockData';
+import { AdminDashboard } from '../screens/AdminDashboard';
+import { AiRecoveryCoach } from '../screens/AiRecoveryCoach';
 import { Approach1ModernHome } from '../screens/Approach1ModernHome';
 import { Approach2FocusedHome } from '../screens/Approach2FocusedHome';
 import { Approach3WellnessHome } from '../screens/Approach3WellnessHome';
@@ -13,7 +24,9 @@ import { LifeGoals } from '../screens/LifeGoals';
 import { MediaLibrary } from '../screens/MediaLibrary';
 import { MeetingsFinder } from '../screens/MeetingsFinder';
 import { NotificationsScreen } from '../screens/NotificationsScreen';
+import { RequestsFeedback } from '../screens/RequestsFeedback';
 import { ResidentHome } from '../screens/ResidentHome';
+import { ResourcesGuide } from '../screens/ResourcesGuide';
 import { SponsorPeerMessaging } from '../screens/SponsorPeerMessaging';
 import { SponsorsDirectory } from '../screens/SponsorsDirectory';
 import { ScreenId, ScreenMeta } from '../types';
@@ -21,9 +34,10 @@ import { DryGroundLogo } from './ScreenChrome';
 
 const CATEGORIES: ScreenMeta['category'][] = [
   'Home Dashboards',
-  'Daily Recovery',
+  'AI & Recovery',
   'House & Intake',
   'Community & Support',
+  'Staff Operations',
 ];
 
 function renderScreen(screen: ScreenId): React.ReactNode {
@@ -36,6 +50,14 @@ function renderScreen(screen: ScreenId): React.ReactNode {
       return <Approach2FocusedHome />;
     case 'approach-3-wellness':
       return <Approach3WellnessHome />;
+    case 'ai-coach':
+      return <AiRecoveryCoach />;
+    case 'resources-guide':
+      return <ResourcesGuide />;
+    case 'requests-feedback':
+      return <RequestsFeedback />;
+    case 'admin-dashboard':
+      return <AdminDashboard />;
     case 'daily-checkin':
       return <DailyCheckInJournal />;
     case 'goals-habits':
@@ -70,43 +92,88 @@ export const AppShell: React.FC = () => {
     goBack,
     resetNavigation,
     toastMessage,
+    showToast,
     rulesSigned,
     habits,
     notifications,
   } = useApp();
+  const { user, signInWithGoogle, signOutUser, authError } = useAuth();
 
   const currentMeta =
     SCREENS_META.find((item) => item.id === currentScreen) ?? SCREENS_META[0];
   const completedHabits = habits.filter((h) => h.completed).length;
   const unreadAlerts = notifications.filter((n) => n.unread).length;
+  const isWidePortal = currentScreen === 'admin-dashboard';
+
+  const handleAuthToggle = async () => {
+    try {
+      if (user) {
+        await signOutUser();
+        showToast('Signed out of Dry Ground account');
+      } else {
+        await signInWithGoogle();
+        showToast('Signed in — resident progress synced securely');
+      }
+    } catch {
+      if (authError) showToast(authError);
+    }
+  };
 
   return (
-    <div className="min-h-dvh w-full bg-[#EFECE6] text-slate-900 flex items-center justify-center lg:px-8 lg:py-5">
-      <div className="w-full max-w-[1160px] flex flex-col lg:flex-row items-center lg:items-stretch justify-center gap-7">
+    <div className="min-h-dvh w-full bg-[#EFECE6] text-slate-900 flex items-center justify-center lg:px-6 lg:py-4">
+      <div
+        className={`w-full ${
+          isWidePortal ? 'max-w-[1380px]' : 'max-w-[1160px]'
+        } flex flex-col lg:flex-row items-center lg:items-stretch justify-center gap-6`}
+      >
         {/* Desktop Screen Directory & Quick Switcher */}
-        <aside className="hidden lg:flex w-[340px] shrink-0 flex-col justify-between bg-white/90 backdrop-blur-md rounded-3xl border border-stone-200/80 shadow-sm p-5 max-h-[860px]">
+        <aside className="hidden lg:flex w-[320px] shrink-0 flex-col justify-between bg-white/95 backdrop-blur-md rounded-3xl border border-stone-200/80 shadow-sm p-5 max-h-[860px]">
           <div className="flex flex-col min-h-0">
-            <div className="flex items-center gap-3 pb-4 border-b border-stone-200/70">
+            <div className="flex items-center gap-3 pb-3.5 border-b border-stone-200/70">
               <div className="w-11 h-11 rounded-xl border border-stone-200 bg-white p-0.5 shadow-sm overflow-hidden shrink-0">
                 <DryGroundLogo className="w-full h-full rounded-lg" />
               </div>
-              <div className="min-w-0">
+              <div className="min-w-0 flex-1">
                 <h1 className="text-sm font-bold text-slate-900 tracking-tight truncate">
                   Dry Ground Recovery
                 </h1>
                 <p className="text-[11px] font-medium text-stone-500 truncate">
-                  Jordan Davis • Creekside House • Day 42
+                  {user?.displayName || 'Jordan Davis'} • Creekside House
                 </p>
               </div>
             </div>
 
+            {/* Google Sign-In Account Chip */}
+            <div className="py-2.5 border-b border-stone-200/70 flex items-center justify-between gap-2">
+              <div className="min-w-0">
+                <p className="text-[11px] font-bold text-slate-800 truncate">
+                  {user ? user.email : 'Resident Cloud Sync'}
+                </p>
+                <p className="text-[10px] text-stone-500 truncate">
+                  {user ? 'Signed in with Google' : 'Sign in to save across devices'}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={handleAuthToggle}
+                className={`px-2.5 py-1.5 rounded-xl text-[11px] font-bold inline-flex items-center gap-1 shrink-0 transition cursor-pointer ${
+                  user
+                    ? 'bg-stone-100 hover:bg-stone-200 text-slate-700'
+                    : 'bg-[#244238] hover:bg-[#1B332B] text-white'
+                }`}
+              >
+                {user ? <LogOut className="w-3 h-3" /> : <LogIn className="w-3 h-3" />}
+                <span>{user ? 'Sign Out' : 'Sign In'}</span>
+              </button>
+            </div>
+
             {/* Quick Navigation Actions */}
-            <div className="flex items-center gap-2 py-3 border-b border-stone-200/70">
+            <div className="flex items-center gap-2 py-2.5 border-b border-stone-200/70">
               <button
                 type="button"
                 onClick={() => goBack('approach-1-home')}
                 disabled={history.length <= 1}
-                className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border border-stone-200 bg-stone-50 text-slate-700 hover:bg-stone-100 disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer"
+                className="flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-semibold border border-stone-200 bg-stone-50 text-slate-700 hover:bg-stone-100 disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 Back
@@ -114,29 +181,37 @@ export const AppShell: React.FC = () => {
               <button
                 type="button"
                 onClick={resetNavigation}
-                className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-brand-900 text-white hover:bg-brand-800 transition-colors cursor-pointer"
+                className="flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-semibold bg-brand-900 text-white hover:bg-brand-800 transition-colors cursor-pointer"
               >
                 <Home className="w-3.5 h-3.5" />
-                Modern Home
+                Home
+              </button>
+              <button
+                type="button"
+                onClick={() => navigate('ai-coach', 'push')}
+                className="inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-xl text-xs font-semibold bg-cyan-600 text-white hover:bg-cyan-500 transition-colors cursor-pointer"
+              >
+                <Sparkles className="w-3.5 h-3.5" />
+                AI
               </button>
             </div>
 
             {/* Grouped Screens List */}
             <nav
               aria-label="Screen Directory"
-              className="mt-3 flex-1 overflow-y-auto no-scrollbar space-y-4 pr-1"
+              className="mt-3 flex-1 overflow-y-auto no-scrollbar space-y-3.5 pr-1"
             >
               {CATEGORIES.map((category) => {
                 const items = SCREENS_META.filter((s) => s.category === category);
                 return (
                   <div key={category}>
-                    <div className="flex items-center gap-1.5 px-2 mb-1.5">
+                    <div className="flex items-center gap-1.5 px-2 mb-1">
                       <Compass className="w-3 h-3 text-stone-400" />
                       <span className="text-[10px] font-bold uppercase tracking-wider text-stone-500">
                         {category}
                       </span>
                     </div>
-                    <div className="space-y-1">
+                    <div className="space-y-0.5">
                       {items.map((screen) => {
                         const isActive = screen.id === currentScreen;
                         return (
@@ -144,7 +219,7 @@ export const AppShell: React.FC = () => {
                             key={screen.id}
                             type="button"
                             onClick={() => navigate(screen.id, 'none')}
-                            className={`w-full text-left px-3 py-2 rounded-xl text-xs font-semibold flex items-center justify-between transition-all cursor-pointer ${
+                            className={`w-full text-left px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center justify-between transition-all cursor-pointer ${
                               isActive
                                 ? 'bg-brand-900 text-white shadow-sm'
                                 : 'text-slate-700 hover:bg-stone-100'
@@ -186,23 +261,26 @@ export const AppShell: React.FC = () => {
           </div>
 
           {/* Resident Progress Summary */}
-          <div className="pt-3 mt-3 border-t border-stone-200/70 flex items-center justify-between text-[11px] text-stone-600">
+          <div className="pt-3 mt-2 border-t border-stone-200/70 flex items-center justify-between text-[11px] text-stone-600">
             <span className="inline-flex items-center gap-1.5 font-medium">
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-              {completedHabits}/{habits.length} daily habits done
+              {completedHabits}/{habits.length} daily habits
             </span>
-            <span className="font-semibold text-stone-500 truncate max-w-[140px]">
+            <span className="font-semibold text-stone-500 truncate max-w-[130px]">
               {currentMeta.shortTitle}
             </span>
           </div>
         </aside>
 
-        {/* Mobile Device Frame (full-screen on mobile, phone bezel on desktop) */}
-        <div className="w-full max-w-[430px] lg:w-[412px] h-dvh lg:h-[860px] lg:max-h-[calc(100dvh-2.5rem)] relative overflow-hidden lg:rounded-[42px] lg:border-[8px] lg:border-slate-900 lg:shadow-[0_24px_64px_-12px_rgba(15,23,42,0.35)] bg-slate-950 shrink-0">
-          <div
-            key={currentScreen}
-            className={`w-full h-full screen-enter-${transition}`}
-          >
+        {/* Device Frame: Mobile Phone Bezel for Resident Screens, Wide Tablet Portal for Admin Dashboard */}
+        <div
+          className={
+            isWidePortal
+              ? 'w-full flex-1 h-dvh lg:h-[860px] lg:max-h-[calc(100dvh-2rem)] relative overflow-hidden lg:rounded-[30px] lg:border-[6px] lg:border-slate-900 lg:shadow-[0_24px_64px_-12px_rgba(15,23,42,0.3)] bg-[#F6F3EC]'
+              : 'w-full max-w-[430px] lg:w-[412px] h-dvh lg:h-[860px] lg:max-h-[calc(100dvh-2rem)] relative overflow-hidden lg:rounded-[42px] lg:border-[8px] lg:border-slate-900 lg:shadow-[0_24px_64px_-12px_rgba(15,23,42,0.35)] bg-slate-950 shrink-0'
+          }
+        >
+          <div key={currentScreen} className={`w-full h-full screen-enter-${transition}`}>
             {renderScreen(currentScreen)}
           </div>
 

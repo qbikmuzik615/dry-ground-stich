@@ -99,7 +99,7 @@ export const Approach2FocusedHome: React.FC = () => {
           <div className="grid grid-cols-3 gap-2.5">
             <button
               type="button"
-              onClick={() => navigate('media-library', 'push')}
+              onClick={() => navigate('resources-guide', 'push')}
               className="bg-white rounded-2xl p-3 border border-slate-200/80 shadow-sm flex flex-col items-center text-center transition hover:border-portal-300 active:scale-[0.98]"
             >
               <div className="w-10 h-10 rounded-xl bg-purple-50 text-portal-600 flex items-center justify-center mb-2">
@@ -108,12 +108,12 @@ export const Approach2FocusedHome: React.FC = () => {
                 </svg>
               </div>
               <span className="text-[12px] font-bold text-slate-800 leading-tight">How To Guide</span>
-              <span className="text-[10px] text-slate-400 mt-1 leading-tight">Step-by-step support</span>
+              <span className="text-[10px] text-slate-400 mt-1 leading-tight">10-step handbook</span>
             </button>
 
             <button
               type="button"
-              onClick={() => setActiveSheet('services')}
+              onClick={() => navigate('resources-guide', 'push')}
               className="bg-white rounded-2xl p-3 border border-slate-200/80 shadow-sm flex flex-col items-center text-center transition hover:border-portal-300 active:scale-[0.98]"
             >
               <div className="w-10 h-10 rounded-xl bg-pink-50 text-pink-600 flex items-center justify-center mb-2">
@@ -127,7 +127,7 @@ export const Approach2FocusedHome: React.FC = () => {
 
             <button
               type="button"
-              onClick={() => navigate('meetings-finder', 'push')}
+              onClick={() => navigate('admin-dashboard', 'push')}
               className="bg-white rounded-2xl p-3 border border-slate-200/80 shadow-sm flex flex-col items-center text-center transition hover:border-portal-300 active:scale-[0.98]"
             >
               <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-2">
@@ -136,8 +136,8 @@ export const Approach2FocusedHome: React.FC = () => {
                   <path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" />
                 </svg>
               </div>
-              <span className="text-[12px] font-bold text-slate-800 leading-tight">Locations</span>
-              <span className="text-[10px] text-slate-400 mt-1 leading-tight">Libraries, clinics, food</span>
+              <span className="text-[12px] font-bold text-slate-800 leading-tight">Admin Portal</span>
+              <span className="text-[10px] text-slate-400 mt-1 leading-tight">House overview</span>
             </button>
 
             <button
@@ -151,7 +151,7 @@ export const Approach2FocusedHome: React.FC = () => {
                 </svg>
               </div>
               <span className="text-[12px] font-bold text-slate-800 leading-tight">Meetings</span>
-              <span className="text-[10px] text-slate-400 mt-1 leading-tight">AA / NA / CA by ZIP</span>
+              <span className="text-[10px] text-slate-400 mt-1 leading-tight">AA / NA / CA map</span>
             </button>
 
             <button
@@ -170,7 +170,7 @@ export const Approach2FocusedHome: React.FC = () => {
 
             <button
               type="button"
-              onClick={() => setActiveSheet('feedback')}
+              onClick={() => navigate('requests-feedback', 'push')}
               className="bg-white rounded-2xl p-3 border border-slate-200/80 shadow-sm flex flex-col items-center text-center transition hover:border-portal-300 active:scale-[0.98]"
             >
               <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-2">
@@ -178,8 +178,8 @@ export const Approach2FocusedHome: React.FC = () => {
                   <path d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" />
                 </svg>
               </div>
-              <span className="text-[12px] font-bold text-slate-800 leading-tight">Feedback</span>
-              <span className="text-[10px] text-slate-400 mt-1 leading-tight">Grievance &amp; ideas</span>
+              <span className="text-[12px] font-bold text-slate-800 leading-tight">Grievance</span>
+              <span className="text-[10px] text-slate-400 mt-1 leading-tight">Passes &amp; feedback</span>
             </button>
           </div>
         </section>

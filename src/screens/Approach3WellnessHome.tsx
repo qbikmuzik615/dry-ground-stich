@@ -195,7 +195,7 @@ export const Approach3WellnessHome: React.FC = () => {
         {/* AiRecoveryCompanion */}
         <section data-purpose="ai-recovery-companion">
           <div
-            onClick={() => setShowCompanionChat(true)}
+            onClick={() => navigate('ai-coach', 'push')}
             className="group relative overflow-hidden rounded-2xl bg-gradient-to-r from-earth-700 to-earth-800 text-white p-4 shadow-md transition hover:shadow-lg cursor-pointer"
           >
             <div className="absolute -right-10 -bottom-10 w-32 h-32 bg-earth-500/30 rounded-full blur-2xl pointer-events-none" />
@@ -209,10 +209,10 @@ export const Approach3WellnessHome: React.FC = () => {
                 <div>
                   <div className="flex items-center gap-2">
                     <h2 className="text-sm font-semibold tracking-tight text-white">Your Recovery Companion</h2>
-                    <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-white/20 text-earth-100 tracking-wide uppercase">AI</span>
+                    <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-white/20 text-earth-100 tracking-wide uppercase">AI + Voice</span>
                   </div>
                   <p className="text-xs text-earth-200/90 mt-1 leading-snug">
-                    Personalized 24/7 support, check-ins, cravings tools &amp; reflection guidance.
+                    Personalized 24/7 AI support, live voice conversations, cravings tools &amp; step guidance.
                   </p>
                 </div>
               </div>
@@ -221,7 +221,7 @@ export const Approach3WellnessHome: React.FC = () => {
                 type="button"
                 onClick={(e) => {
                   e.stopPropagation();
-                  setShowCompanionChat(true);
+                  navigate('ai-coach', 'push');
                 }}
                 className="mt-1 w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-white border border-white/20 group-hover:bg-white group-hover:text-earth-800 transition shrink-0"
               >
@@ -232,7 +232,7 @@ export const Approach3WellnessHome: React.FC = () => {
             </div>
             <div className="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between text-[11px] text-earth-200">
               <span>“How can I manage evening anxiety today?”</span>
-              <span className="text-terracotta-200 font-medium hover:underline">Chat now →</span>
+              <span className="text-terracotta-200 font-medium hover:underline">Chat or Voice →</span>
             </div>
           </div>
         </section>

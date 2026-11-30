@@ -3,6 +3,10 @@ export type ScreenId =
   | 'resident-home'
   | 'approach-2-focused'
   | 'approach-3-wellness'
+  | 'ai-coach'
+  | 'resources-guide'
+  | 'requests-feedback'
+  | 'admin-dashboard'
   | 'life-goals'
   | 'intake-rules'
   | 'notifications'
@@ -20,8 +24,32 @@ export interface ScreenMeta {
   id: ScreenId;
   title: string;
   shortTitle: string;
-  category: 'Home Dashboards' | 'Daily Recovery' | 'House & Intake' | 'Community & Support';
+  category:
+    | 'Home Dashboards'
+    | 'AI & Recovery'
+    | 'House & Intake'
+    | 'Community & Support'
+    | 'Staff Operations';
   theme: 'dark' | 'light' | 'earth' | 'slate';
+}
+
+export interface ResidentRequestItem {
+  id: string;
+  house: string;
+  category: 'grievance' | 'maintenance' | 'pass' | 'ride' | 'feedback';
+  subject: string;
+  details: string;
+  confidential: boolean;
+  status: 'open' | 'in_review' | 'resolved';
+  createdAt: string;
+}
+
+export interface HouseAnnouncementItem {
+  id: string;
+  house: string;
+  title: string;
+  body: string;
+  createdAt: string;
 }
 
 export interface HabitItem {

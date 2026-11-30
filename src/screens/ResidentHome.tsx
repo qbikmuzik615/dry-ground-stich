@@ -154,7 +154,7 @@ export const ResidentHome: React.FC = () => {
               </div>
               <button
                 type="button"
-                onClick={() => navigate('approach-3-wellness', 'push')}
+                onClick={() => navigate('ai-coach', 'push')}
                 className="bg-white hover:bg-brand-50 text-brand-800 text-xs font-bold px-3 py-1.5 rounded-xl shadow transition-all active:scale-95 flex items-center space-x-1"
               >
                 <span>Talk</span>

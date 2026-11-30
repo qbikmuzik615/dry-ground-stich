@@ -151,7 +151,7 @@ export const Approach1ModernHome: React.FC = () => {
           </article>
 
           <article
-            onClick={() => navigate('media-library', 'push')}
+            onClick={() => navigate('resources-guide', 'push')}
             className="glass-card-dark rounded-2xl p-4 flex flex-col justify-between h-[126px] relative overflow-hidden group cursor-pointer active:scale-[0.975] transition-all hover:border-emerald-400/30"
           >
             <div className="absolute -right-4 -bottom-4 w-16 h-16 bg-emerald-500/10 rounded-full blur-xl group-hover:bg-emerald-500/20 transition-all" />
@@ -162,12 +162,12 @@ export const Approach1ModernHome: React.FC = () => {
             </div>
             <div>
               <h3 className="text-sm font-semibold text-white tracking-tight leading-tight">Resources</h3>
-              <p className="text-[11px] text-slate-400 mt-0.5 line-clamp-1">12 Steps, readings, tools &amp; more</p>
+              <p className="text-[11px] text-slate-400 mt-0.5 line-clamp-1">10-Step Guide &amp; Nashville directory</p>
             </div>
           </article>
 
           <article
-            onClick={() => navigate('life-goals', 'push')}
+            onClick={() => navigate('ai-coach', 'push')}
             className="glass-card-dark rounded-2xl p-4 flex flex-col justify-between h-[126px] relative overflow-hidden group cursor-pointer active:scale-[0.975] transition-all hover:border-cyan-400/30"
           >
             <div className="absolute -right-4 -bottom-4 w-16 h-16 bg-cyan-500/10 rounded-full blur-xl group-hover:bg-cyan-500/20 transition-all" />
@@ -177,8 +177,8 @@ export const Approach1ModernHome: React.FC = () => {
               </svg>
             </div>
             <div>
-              <h3 className="text-sm font-semibold text-white tracking-tight leading-tight">My Recovery</h3>
-              <p className="text-[11px] text-slate-400 mt-0.5 line-clamp-1">Goals, check-ins, AI coach</p>
+              <h3 className="text-sm font-semibold text-white tracking-tight leading-tight">AI Coach &amp; Voice</h3>
+              <p className="text-[11px] text-slate-400 mt-0.5 line-clamp-1">24/7 AI chat &amp; live voice</p>
             </div>
           </article>
         </section>
@@ -378,11 +378,21 @@ export const Approach1ModernHome: React.FC = () => {
                 type="button"
                 onClick={() => {
                   setShowProfileModal(false);
-                  showToast('House Manager Marcus D. is on duty until 10 PM');
+                  navigate('requests-feedback', 'push');
                 }}
                 className="p-3 rounded-xl bg-slate-800 text-amber-300 font-semibold hover:bg-slate-700 text-left"
               >
-                House Contact
+                Requests &amp; Grievance
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setShowProfileModal(false);
+                  navigate('admin-dashboard', 'push');
+                }}
+                className="col-span-2 p-3 rounded-xl bg-emerald-900/60 border border-emerald-500/30 text-emerald-200 font-semibold hover:bg-emerald-900 text-center"
+              >
+                Open House Overview (Admin Portal)
               </button>
             </div>
           </div>
