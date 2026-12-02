@@ -327,15 +327,62 @@ async function startServer() {
   // ── Vite Dev Middleware or Production Static Bundle ─────────────────────
 
   if (!isProd) {
-    const disableHmr = process.env.DISABLE_HMR === 'true';
+    // In Cloud Run dev preview (HMR disabled), intercept /@vite/client so Vite
+    // still mounts dev CSS & modules without opening a failing port-24678 WebSocket.
+    const noHmrViteClientModule = `
+const sheetsMap = new Map();
+export function updateStyle(id, content) {
+  let style = sheetsMap.get(id);
+  if (!style) {
+    style = document.createElement('style');
+    style.setAttribute('type', 'text/css');
+    style.setAttribute('data-vite-dev-id', id);
+    style.textContent = content;
+    document.head.appendChild(style);
+    sheetsMap.set(id, style);
+  } else {
+    style.textContent = content;
+  }
+}
+export function removeStyle(id) {
+  const style = sheetsMap.get(id);
+  if (style) {
+    document.head.removeChild(style);
+    sheetsMap.delete(id);
+  }
+}
+export function injectQuery(url) {
+  return url;
+}
+export function createHotContext() {
+  return {
+    data: {},
+    accept() {},
+    acceptExports() {},
+    dispose() {},
+    prune() {},
+    decline() {},
+    invalidate() {},
+    on() {},
+    off() {},
+    send() {},
+  };
+}
+export class ErrorOverlay extends HTMLElement {}
+`;
+    app.get('/@vite/client', (_req, res) => {
+      res.type('application/javascript').send(noHmrViteClientModule);
+    });
+
     let viteMiddleware: express.RequestHandler | null = null;
     const viteReady = import('vite')
       .then(({ createServer: createViteServer }) =>
         createViteServer({
           server: {
             middlewareMode: true,
-            hmr: disableHmr ? false : undefined,
-            watch: disableHmr ? null : undefined,
+            ws: false,
+            hmr: false,
+            watch: null,
           },
           appType: 'spa',
         })
