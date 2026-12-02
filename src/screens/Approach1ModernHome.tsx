@@ -3,10 +3,11 @@ import { IOSStatusBar } from '../components/ScreenChrome';
 import { useApp } from '../context/AppContext';
 
 export const Approach1ModernHome: React.FC = () => {
-  const { navigate, notifications, showToast } = useApp();
+  const { navigate, notifications, gameScores } = useApp();
   const [showProfileModal, setShowProfileModal] = useState(false);
   const [thoughtExpanded, setThoughtExpanded] = useState(false);
   const unreadCount = notifications.filter((n) => n.unread).length;
+  const bestRunScore = gameScores.reduce((max, s) => Math.max(max, s.score), 0);
 
   return (
     <div className="w-full h-full bg-midnight text-slate-100 flex flex-col relative overflow-hidden">
@@ -247,6 +248,35 @@ export const Approach1ModernHome: React.FC = () => {
               <span className="text-[10px] text-slate-400">Sponsors &amp; Peers</span>
             </div>
             <span className="text-xs text-emerald-400 font-bold">→</span>
+          </button>
+        </section>
+
+        {/* Steadfast Harbor Urge-Surfing Focus Game Card */}
+        <section>
+          <button
+            type="button"
+            onClick={() => navigate('steadfast-game', 'push')}
+            className="w-full rounded-2xl p-3.5 border border-amber-400/30 bg-[#0b1f2c] hover:border-amber-300/60 transition flex items-center justify-between text-left cursor-pointer"
+          >
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-400/35 flex items-center justify-center shrink-0">
+                <svg viewBox="0 0 24 24" className="w-5 h-5 text-amber-300" fill="none" stroke="currentColor" strokeWidth="2">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 6.5 14 10l3.5 2L14 14l-2 3.5L10 14l-3.5-2L10 10l2-3.5Z" fill="currentColor" />
+                </svg>
+              </div>
+              <div className="min-w-0">
+                <span className="text-xs font-bold text-amber-100 block truncate">
+                  Steadfast Harbor · Urge-Surfing Game
+                </span>
+                <span className="text-[11px] text-slate-300 block truncate">
+                  {bestRunScore > 0
+                    ? `Personal Best: ${bestRunScore.toLocaleString()} · Full-screen focus crossing`
+                    : 'Ride out a craving · Guide the lantern skiff to Dry Ground'}
+                </span>
+              </div>
+            </div>
+            <span className="text-xs font-bold text-amber-300 pl-2 shrink-0">Play →</span>
           </button>
         </section>
       </div>

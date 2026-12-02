@@ -4,12 +4,14 @@ import {
   Bell,
   CheckCircle2,
   ClipboardCheck,
+  FileSpreadsheet,
   FileText,
   Home,
   Lock,
   Megaphone,
   Plus,
   Search,
+  ShieldCheck,
   Users,
 } from 'lucide-react';
 import { DryGroundLogo } from '../components/ScreenChrome';
@@ -177,10 +179,26 @@ export const AdminDashboard: React.FC = () => {
             <button
               type="button"
               onClick={() => navigate('resources-guide', 'push')}
-              className="w-full text-left px-3 py-2.5 rounded-xl text-emerald-100/80 hover:bg-white/10 flex items-center gap-2.5 transition"
+              className="w-full text-left px-3 py-2.5 rounded-xl text-emerald-100/80 hover:bg-white/10 flex items-center gap-2.5 transition cursor-pointer"
             >
               <FileText className="w-4 h-4" />
               <span>Handbook &amp; Docs</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate('curfew-ua-ops', 'push')}
+              className="w-full text-left px-3 py-2.5 rounded-xl text-emerald-100/80 hover:bg-white/10 flex items-center gap-2.5 transition cursor-pointer"
+            >
+              <ShieldCheck className="w-4 h-4" />
+              <span>Curfew &amp; UA Ops</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate('workspace-sync', 'push')}
+              className="w-full text-left px-3 py-2.5 rounded-xl text-emerald-100/80 hover:bg-white/10 flex items-center gap-2.5 transition cursor-pointer"
+            >
+              <FileSpreadsheet className="w-4 h-4" />
+              <span>Drive &amp; Sheets Sync</span>
             </button>
           </nav>
         </div>

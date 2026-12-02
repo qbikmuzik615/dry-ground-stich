@@ -1,5 +1,6 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import {
+  GoogleAuthProvider,
   onAuthStateChanged,
   signInWithPopup,
   signOut,
@@ -12,7 +13,10 @@ interface AuthContextValue {
   authLoading: boolean;
   authError: string | null;
   googleMapsApiKey: string;
-  signInWithGoogle: () => Promise<void>;
+  googleAccessToken: string | null;
+  signInWithGoogle: () => Promise<string | null>;
+  connectGoogleWorkspace: () => Promise<string | null>;
+  clearGoogleAccessToken: () => void;
   signOutUser: () => Promise<void>;
   getIdToken: () => Promise<string | null>;
   apiFetch: <T = unknown>(path: string, init?: RequestInit) => Promise<T>;
@@ -24,6 +28,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [user, setUser] = useState<User | null>(null);
   const [authLoading, setAuthLoading] = useState(true);
   const [authError, setAuthError] = useState<string | null>(null);
+  // In-memory only OAuth access token (never persisted to localStorage/sessionStorage)
+  const [googleAccessToken, setGoogleAccessToken] = useState<string | null>(null);
   const [googleMapsApiKey, setGoogleMapsApiKey] = useState<string>(
     import.meta.env.VITE_GOOGLE_MAPS_API_KEY || ''
   );
@@ -31,6 +37,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (firebaseUser) => {
       setUser(firebaseUser);
+      if (!firebaseUser) {
+        setGoogleAccessToken(null);
+      }
       setAuthLoading(false);
     });
     return () => unsubscribe();
@@ -53,10 +62,14 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     };
   }, [googleMapsApiKey]);
 
-  const signInWithGoogle = useCallback(async () => {
+  const signInWithGoogle = useCallback(async (): Promise<string | null> => {
     setAuthError(null);
     try {
-      await signInWithPopup(auth, googleAuthProvider);
+      const result = await signInWithPopup(auth, googleAuthProvider);
+      const credential = GoogleAuthProvider.credentialFromResult(result);
+      const token = credential?.accessToken ?? null;
+      setGoogleAccessToken(token);
+      return token;
     } catch (error) {
       const msg =
         error instanceof Error
@@ -67,8 +80,17 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   }, []);
 
+  const connectGoogleWorkspace = useCallback(async (): Promise<string | null> => {
+    return signInWithGoogle();
+  }, [signInWithGoogle]);
+
+  const clearGoogleAccessToken = useCallback(() => {
+    setGoogleAccessToken(null);
+  }, []);
+
   const signOutUser = useCallback(async () => {
     setAuthError(null);
+    setGoogleAccessToken(null);
     await signOut(auth);
   }, []);
 
@@ -109,7 +131,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         authLoading,
         authError,
         googleMapsApiKey,
+        googleAccessToken,
         signInWithGoogle,
+        connectGoogleWorkspace,
+        clearGoogleAccessToken,
         signOutUser,
         getIdToken,
         apiFetch,

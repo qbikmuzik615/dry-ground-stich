@@ -14,7 +14,7 @@ const TRUSTED_CIRCLE = [
 ];
 
 export const SponsorPeerMessaging: React.FC = () => {
-  const { navigate, threads, sendMessageToThread, showToast } = useApp();
+  const { navigate, openWorkspaceTab, threads, sendMessageToThread, showToast } = useApp();
   const [filter, setFilter] = useState<ThreadFilter>('sponsors');
   const [activeThreadId, setActiveThreadId] = useState<string | null>(null);
   const [draft, setDraft] = useState('');
@@ -167,6 +167,36 @@ export const SponsorPeerMessaging: React.FC = () => {
               </div>
             ))}
           </div>
+        </section>
+
+        {/* Google Workspace Chat & Virtual Admin Meet Quick Bar */}
+        <section className="px-5 mt-2 grid grid-cols-2 gap-2">
+          <button
+            type="button"
+            onClick={() => openWorkspaceTab('chat-rides')}
+            className="p-2.5 rounded-2xl bg-surface-container-lowest border border-outline-variant/40 shadow-sm flex items-center gap-2 text-left hover:bg-surface-container transition cursor-pointer"
+          >
+            <span className="w-8 h-8 rounded-xl bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+              <span className="material-symbols-outlined text-[18px]">directions_car</span>
+            </span>
+            <div className="min-w-0">
+              <p className="text-[11px] font-bold text-on-surface truncate">Google Chat Rides</p>
+              <p className="text-[10px] text-on-surface-variant truncate">3-House Carpool</p>
+            </div>
+          </button>
+          <button
+            type="button"
+            onClick={() => openWorkspaceTab('meet-calendar')}
+            className="p-2.5 rounded-2xl bg-surface-container-lowest border border-outline-variant/40 shadow-sm flex items-center gap-2 text-left hover:bg-surface-container transition cursor-pointer"
+          >
+            <span className="w-8 h-8 rounded-xl bg-primary-container text-on-primary flex items-center justify-center shrink-0">
+              <span className="material-symbols-outlined text-[18px]">videocam</span>
+            </span>
+            <div className="min-w-0">
+              <p className="text-[11px] font-bold text-on-surface truncate">Admin Google Meet</p>
+              <p className="text-[10px] text-on-surface-variant truncate">Live &amp; Minutes</p>
+            </div>
+          </button>
         </section>
 
         {/* Segmented Tab Bar */}

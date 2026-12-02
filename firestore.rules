@@ -1,0 +1,305 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global Safety Net: Default-deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // =========================================================================
+    // Global Hardened Primitives
+    // =========================================================================
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerifiedUser() && request.auth.token.email.lower() == 'pj.ehsani@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin() || (
+        isVerifiedUser() && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidHouse(house) {
+      return house is string && house in ['Creekside', 'Whitaker', 'Benzing'];
+    }
+
+    // =========================================================================
+    // Entity Validation Blueprints (Anti-Update-Gap)
+    // =========================================================================
+    function isValidUserProfile(data, expectedUid) {
+      return data.keys().hasAll(['userId', 'displayName', 'house', 'rulesSigned', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['userId', 'displayName', 'email', 'house', 'rulesSigned', 'signatureName', 'createdAt', 'updatedAt']) &&
+        data.userId is string && isValidId(data.userId) && data.userId == expectedUid &&
+        data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120 &&
+        (!('email' in data) || (data.email is string && data.email.size() <= 200)) &&
+        data.house is string && data.house in ['Creekside', 'Whitaker', 'Benzing', 'All Houses'] &&
+        data.rulesSigned is bool &&
+        (!('signatureName' in data) || (data.signatureName is string && data.signatureName.size() <= 120)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidCheckIn(data) {
+      return data.keys().hasAll(['userId', 'moodIndex', 'moodIntensity', 'urgeLevel', 'journalText', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['userId', 'moodIndex', 'moodIntensity', 'urgeLevel', 'journalText', 'createdAt', 'updatedAt']) &&
+        data.userId is string && isValidId(data.userId) && data.userId == request.auth.uid &&
+        data.moodIndex is number && data.moodIndex >= 0 && data.moodIndex <= 4 &&
+        data.moodIntensity is number && data.moodIntensity >= 1 && data.moodIntensity <= 5 &&
+        data.urgeLevel is string && data.urgeLevel in ['None', 'Mild', 'Moderate', 'Strong'] &&
+        data.journalText is string && data.journalText.size() <= 4000 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidMeetingAttendance(data) {
+      return data.keys().hasAll(['userId', 'fellowship', 'meetingName', 'address', 'chairInitials', 'verified', 'attendedAtLabel', 'createdAt']) &&
+        data.keys().hasOnly(['userId', 'fellowship', 'meetingName', 'address', 'chairInitials', 'verified', 'attendedAtLabel', 'createdAt']) &&
+        data.userId is string && isValidId(data.userId) && data.userId == request.auth.uid &&
+        data.fellowship is string && data.fellowship in ['NA', 'AA', 'CA', 'SMART'] &&
+        data.meetingName is string && data.meetingName.size() >= 1 && data.meetingName.size() <= 160 &&
+        data.address is string && data.address.size() >= 1 && data.address.size() <= 240 &&
+        data.chairInitials is string && data.chairInitials.size() <= 16 &&
+        data.verified is bool &&
+        data.attendedAtLabel is string && data.attendedAtLabel.size() >= 1 && data.attendedAtLabel.size() <= 80 &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidResidentRequest(data, ownerUid) {
+      return data.keys().hasAll(['userId', 'house', 'category', 'subject', 'details', 'confidential', 'status', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['userId', 'house', 'category', 'subject', 'details', 'confidential', 'status', 'createdAt', 'updatedAt']) &&
+        data.userId is string && isValidId(data.userId) && data.userId == ownerUid &&
+        isValidHouse(data.house) &&
+        data.category is string && data.category in ['grievance', 'maintenance', 'pass', 'ride', 'feedback'] &&
+        data.subject is string && data.subject.size() >= 1 && data.subject.size() <= 160 &&
+        data.details is string && data.details.size() >= 1 && data.details.size() <= 2000 &&
+        data.confidential is bool &&
+        data.status is string && data.status in ['open', 'in_review', 'resolved'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidCurfewLog(data, creatorUid) {
+      return data.keys().hasAll(['createdBy', 'residentName', 'house', 'roomBed', 'cleanDays', 'checkInTime', 'method', 'status', 'notes', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['createdBy', 'residentName', 'house', 'roomBed', 'cleanDays', 'checkInTime', 'method', 'status', 'notes', 'createdAt', 'updatedAt']) &&
+        data.createdBy is string && isValidId(data.createdBy) && data.createdBy == creatorUid &&
+        data.residentName is string && data.residentName.size() >= 1 && data.residentName.size() <= 120 &&
+        isValidHouse(data.house) &&
+        data.roomBed is string && data.roomBed.size() >= 1 && data.roomBed.size() <= 80 &&
+        data.cleanDays is number && data.cleanDays >= 0 && data.cleanDays <= 36500 &&
+        data.checkInTime is string && data.checkInTime.size() >= 1 && data.checkInTime.size() <= 60 &&
+        data.method is string && data.method in ['Keycard QR Scan', 'Manager Visual', 'Geo-Fence ETA Ping', 'Approved Pass'] &&
+        data.status is string && data.status in ['pending', 'excused_pass', 'verified_present'] &&
+        data.notes is string && data.notes.size() <= 500 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidUaScreen(data, creatorUid) {
+      return data.keys().hasAll(['createdBy', 'residentName', 'house', 'panelType', 'specimenTempF', 'result', 'staffInitials', 'notes', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['createdBy', 'residentName', 'house', 'panelType', 'specimenTempF', 'result', 'staffInitials', 'notes', 'createdAt', 'updatedAt']) &&
+        data.createdBy is string && isValidId(data.createdBy) && data.createdBy == creatorUid &&
+        data.residentName is string && data.residentName.size() >= 1 && data.residentName.size() <= 120 &&
+        isValidHouse(data.house) &&
+        data.panelType is string && data.panelType.size() >= 1 && data.panelType.size() <= 80 &&
+        data.specimenTempF is number && data.specimenTempF >= 85 && data.specimenTempF <= 105 &&
+        data.result is string && data.result in ['pending_specimen', 'cleared_negative', 'presumptive_lab_sent', 'lab_confirmed'] &&
+        data.staffInitials is string && data.staffInitials.size() >= 1 && data.staffInitials.size() <= 16 &&
+        data.notes is string && data.notes.size() <= 500 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidWorkspaceExport(data) {
+      return data.keys().hasAll(['userId', 'provider', 'fileId', 'fileName', 'webViewLink', 'exportType', 'rowCount', 'createdAt']) &&
+        data.keys().hasOnly(['userId', 'provider', 'fileId', 'fileName', 'webViewLink', 'exportType', 'rowCount', 'createdAt']) &&
+        data.userId is string && isValidId(data.userId) && data.userId == request.auth.uid &&
+        data.provider is string && data.provider in ['google_sheets', 'google_drive', 'google_docs', 'google_forms', 'google_meet', 'gmail', 'google_calendar', 'google_tasks', 'google_chat', 'google_contacts'] &&
+        data.fileId is string && data.fileId.size() >= 1 && data.fileId.size() <= 200 &&
+        data.fileName is string && data.fileName.size() >= 1 && data.fileName.size() <= 200 &&
+        data.webViewLink is string && data.webViewLink.size() <= 500 &&
+        data.exportType is string && data.exportType.size() >= 1 && data.exportType.size() <= 80 &&
+        data.rowCount is number && data.rowCount >= 0 && data.rowCount <= 100000 &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidGameScore(data) {
+      return data.keys().hasAll(['userId', 'score', 'lanterns', 'hazardsCalmed', 'milestoneLabel', 'outcome', 'createdAt']) &&
+        data.keys().hasOnly(['userId', 'score', 'lanterns', 'hazardsCalmed', 'milestoneLabel', 'outcome', 'createdAt']) &&
+        data.userId is string && isValidId(data.userId) && data.userId == request.auth.uid &&
+        data.score is number && data.score >= 0 && data.score <= 1000000 &&
+        data.lanterns is number && data.lanterns >= 0 && data.lanterns <= 10000 &&
+        data.hazardsCalmed is number && data.hazardsCalmed >= 0 && data.hazardsCalmed <= 10000 &&
+        data.milestoneLabel is string && data.milestoneLabel.size() >= 1 && data.milestoneLabel.size() <= 80 &&
+        data.outcome is string && data.outcome in ['VICTORY', 'GAME_OVER'] &&
+        data.createdAt is timestamp;
+    }
+
+    // =========================================================================
+    // Collections
+    // =========================================================================
+
+    // Admins directory (strictly read-only to self or bootstrapped admin)
+    match /admins/{adminId} {
+      allow get: if isSignedIn() && isValidId(adminId) && (request.auth.uid == adminId || isBootstrappedAdmin());
+      allow list: if isBootstrappedAdmin();
+      allow create, update, delete: if false;
+    }
+
+    // Users collection (PII isolated to owner or verified Admin)
+    match /users/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && (request.auth.uid == userId || isAdmin());
+      allow list: if isBootstrappedAdmin();
+      allow create: if isVerifiedUser() && isValidId(userId) && request.auth.uid == userId &&
+        isValidUserProfile(incoming(), userId) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser() && isValidId(userId) &&
+        isValidUserProfile(incoming(), existing().userId) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          isAdmin() ||
+          (request.auth.uid == userId &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'house', 'rulesSigned', 'signatureName', 'updatedAt']))
+        );
+      allow delete: if isAdmin() && isValidId(userId);
+    }
+
+    // Daily Check-Ins (Strictly private to resident owner — excluded from staff)
+    match /checkIns/{checkInId} {
+      allow get: if isSignedIn() && isValidId(checkInId) && existing().userId == request.auth.uid;
+      allow list: if isSignedIn() && existing().userId == request.auth.uid;
+      allow create: if isVerifiedUser() && isValidId(checkInId) &&
+        isValidCheckIn(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser() && isValidId(checkInId) &&
+        isValidCheckIn(incoming()) &&
+        existing().userId == request.auth.uid &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['moodIndex', 'moodIntensity', 'urgeLevel', 'journalText', 'updatedAt']);
+      allow delete: if isVerifiedUser() && isValidId(checkInId) && existing().userId == request.auth.uid;
+    }
+
+    // Meeting Attendance Slips
+    match /meetingAttendance/{attendanceId} {
+      allow get: if isSignedIn() && isValidId(attendanceId) && (existing().userId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (existing().userId == request.auth.uid || isBootstrappedAdmin());
+      allow create: if isVerifiedUser() && isValidId(attendanceId) &&
+        isValidMeetingAttendance(incoming()) &&
+        incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isVerifiedUser() && isValidId(attendanceId) && (existing().userId == request.auth.uid || isAdmin());
+    }
+
+    // Resident Requests & Grievances (with Terminal State Locking on 'resolved')
+    match /residentRequests/{requestId} {
+      allow get: if isSignedIn() && isValidId(requestId) && (existing().userId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (existing().userId == request.auth.uid || isBootstrappedAdmin());
+      allow create: if isVerifiedUser() && isValidId(requestId) &&
+        isValidResidentRequest(incoming(), request.auth.uid) &&
+        incoming().status == 'open' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser() && isValidId(requestId) &&
+        isValidResidentRequest(incoming(), existing().userId) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          isAdmin() ||
+          (existing().userId == request.auth.uid &&
+            existing().status == 'open' &&
+            incoming().status == 'open' &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['details', 'updatedAt']))
+        );
+      allow delete: if isAdmin() && isValidId(requestId);
+    }
+
+    // Nightly Curfew Muster Logs (Terminal State Locking on 'verified_present')
+    match /curfewLogs/{logId} {
+      allow get: if isSignedIn() && isValidId(logId) && (existing().createdBy == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (existing().createdBy == request.auth.uid || isBootstrappedAdmin());
+      allow create: if isVerifiedUser() && isValidId(logId) &&
+        isValidCurfewLog(incoming(), request.auth.uid) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser() && isValidId(logId) &&
+        isValidCurfewLog(incoming(), existing().createdBy) &&
+        incoming().createdBy == existing().createdBy &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          isAdmin() ||
+          (existing().createdBy == request.auth.uid &&
+            existing().status != 'verified_present' &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['checkInTime', 'method', 'status', 'notes', 'updatedAt']))
+        );
+      allow delete: if isAdmin() && isValidId(logId);
+    }
+
+    // 12-Panel Rapid UA Screening Logs (Terminal State Locking on cleared_negative/lab_confirmed)
+    match /uaScreens/{screenId} {
+      allow get: if isSignedIn() && isValidId(screenId) && (existing().createdBy == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (existing().createdBy == request.auth.uid || isBootstrappedAdmin());
+      allow create: if isVerifiedUser() && isValidId(screenId) &&
+        isValidUaScreen(incoming(), request.auth.uid) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser() && isValidId(screenId) &&
+        isValidUaScreen(incoming(), existing().createdBy) &&
+        incoming().createdBy == existing().createdBy &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          isAdmin() ||
+          (existing().createdBy == request.auth.uid &&
+            !(existing().result in ['cleared_negative', 'lab_confirmed']) &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['specimenTempF', 'result', 'notes', 'updatedAt']))
+        );
+      allow delete: if isAdmin() && isValidId(screenId);
+    }
+
+    // Google Sheets & Drive Export Audit Records (Immutable after creation)
+    match /workspaceExports/{exportId} {
+      allow get: if isSignedIn() && isValidId(exportId) && (existing().userId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (existing().userId == request.auth.uid || isBootstrappedAdmin());
+      allow create: if isVerifiedUser() && isValidId(exportId) &&
+        isValidWorkspaceExport(incoming()) &&
+        incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isVerifiedUser() && isValidId(exportId) && (existing().userId == request.auth.uid || isAdmin());
+    }
+
+    // Steadfast Harbor Game Runs (Strictly private to resident owner, immutable after creation)
+    match /gameScores/{scoreId} {
+      allow get: if isSignedIn() && isValidId(scoreId) && existing().userId == request.auth.uid;
+      allow list: if isSignedIn() && existing().userId == request.auth.uid;
+      allow create: if isVerifiedUser() && isValidId(scoreId) &&
+        isValidGameScore(incoming()) &&
+        incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isVerifiedUser() && isValidId(scoreId) && existing().userId == request.auth.uid;
+    }
+  }
+}

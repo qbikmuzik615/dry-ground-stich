@@ -1,0 +1,170 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Private resident or staff profile metadata isolated by owner UID.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "house": { "type": "string", "enum": ["Creekside", "Whitaker", "Benzing", "All Houses"] },
+        "rulesSigned": { "type": "boolean" },
+        "signatureName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "house", "rulesSigned", "createdAt", "updatedAt"]
+    },
+    "DailyCheckIn": {
+      "title": "Daily Check-In",
+      "description": "Strictly private resident check-in, urge level, and evening reflection.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "moodIndex": { "type": "number" },
+        "moodIntensity": { "type": "number" },
+        "urgeLevel": { "type": "string", "enum": ["None", "Mild", "Moderate", "Strong"] },
+        "journalText": { "type": "string", "maxLength": 4000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "moodIndex", "moodIntensity", "urgeLevel", "journalText", "createdAt", "updatedAt"]
+    },
+    "MeetingAttendance": {
+      "title": "Meeting Attendance",
+      "description": "Resident AA/NA/CA meeting verification record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fellowship": { "type": "string", "enum": ["NA", "AA", "CA", "SMART"] },
+        "meetingName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "address": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "chairInitials": { "type": "string", "maxLength": 16 },
+        "verified": { "type": "boolean" },
+        "attendedAtLabel": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "fellowship", "meetingName", "address", "chairInitials", "verified", "attendedAtLabel", "createdAt"]
+    },
+    "ResidentRequest": {
+      "title": "Resident Request",
+      "description": "Pass request, maintenance ticket, grievance, or feedback submitted to house leadership.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "house": { "type": "string", "enum": ["Creekside", "Whitaker", "Benzing"] },
+        "category": { "type": "string", "enum": ["grievance", "maintenance", "pass", "ride", "feedback"] },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "details": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "confidential": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["open", "in_review", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "house", "category", "subject", "details", "confidential", "status", "createdAt", "updatedAt"]
+    },
+    "CurfewLog": {
+      "title": "Curfew Muster Log",
+      "description": "Nightly house curfew muster check-in and verification record.",
+      "type": "object",
+      "properties": {
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "residentName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "house": { "type": "string", "enum": ["Creekside", "Whitaker", "Benzing"] },
+        "roomBed": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "cleanDays": { "type": "number" },
+        "checkInTime": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "method": { "type": "string", "enum": ["Keycard QR Scan", "Manager Visual", "Geo-Fence ETA Ping", "Approved Pass"] },
+        "status": { "type": "string", "enum": ["pending", "excused_pass", "verified_present"] },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["createdBy", "residentName", "house", "roomBed", "cleanDays", "checkInTime", "method", "status", "notes", "createdAt", "updatedAt"]
+    },
+    "UaScreen": {
+      "title": "Rapid UA Screen",
+      "description": "12-Panel + FEN + EtG rapid drug screen custody record.",
+      "type": "object",
+      "properties": {
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "residentName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "house": { "type": "string", "enum": ["Creekside", "Whitaker", "Benzing"] },
+        "panelType": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "specimenTempF": { "type": "number" },
+        "result": { "type": "string", "enum": ["pending_specimen", "cleared_negative", "presumptive_lab_sent", "lab_confirmed"] },
+        "staffInitials": { "type": "string", "minLength": 1, "maxLength": 16 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["createdBy", "residentName", "house", "panelType", "specimenTempF", "result", "staffInitials", "notes", "createdAt", "updatedAt"]
+    },
+    "WorkspaceExport": {
+      "title": "Workspace Export Record",
+      "description": "Audit log of Google Sheets and Google Drive files created or archived by the user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "provider": { "type": "string", "enum": ["google_sheets", "google_drive", "google_docs", "google_forms", "google_meet", "gmail", "google_calendar", "google_tasks", "google_chat", "google_contacts"] },
+        "fileId": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "fileName": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "webViewLink": { "type": "string", "maxLength": 500 },
+        "exportType": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "rowCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "provider", "fileId", "fileName", "webViewLink", "exportType", "rowCount", "createdAt"]
+    },
+    "GameScore": {
+      "title": "Steadfast Harbor Game Run",
+      "description": "Private resident score and milestone record from the Steadfast Harbor urge-surfing focus game.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "score": { "type": "number" },
+        "lanterns": { "type": "number" },
+        "hazardsCalmed": { "type": "number" },
+        "milestoneLabel": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "outcome": { "type": "string", "enum": ["VICTORY", "GAME_OVER"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "score", "lanterns", "hazardsCalmed", "milestoneLabel", "outcome", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private resident or staff profile records isolated by UID."
+    },
+    "/checkIns/{checkInId}": {
+      "schema": { "$ref": "#/entities/DailyCheckIn" },
+      "description": "Strictly private daily check-ins and evening journals."
+    },
+    "/meetingAttendance/{attendanceId}": {
+      "schema": { "$ref": "#/entities/MeetingAttendance" },
+      "description": "Resident AA/NA/CA meeting verification slips."
+    },
+    "/residentRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/ResidentRequest" },
+      "description": "Resident pass requests, maintenance tickets, and confidential grievances."
+    },
+    "/curfewLogs/{logId}": {
+      "schema": { "$ref": "#/entities/CurfewLog" },
+      "description": "Nightly curfew muster attendance and verification ledger."
+    },
+    "/uaScreens/{screenId}": {
+      "schema": { "$ref": "#/entities/UaScreen" },
+      "description": "12-panel rapid urinalysis chain-of-custody records."
+    },
+    "/workspaceExports/{exportId}": {
+      "schema": { "$ref": "#/entities/WorkspaceExport" },
+      "description": "Audit records of Google Sheets and Google Drive exports."
+    },
+    "/gameScores/{scoreId}": {
+      "schema": { "$ref": "#/entities/GameScore" },
+      "description": "Private resident Steadfast Harbor scores and milestone runs."
+    }
+  }
+}

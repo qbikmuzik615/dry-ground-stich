@@ -5,7 +5,8 @@ import { useApp } from '../context/AppContext';
 type AreaFilter = 'all' | 'mine' | 'kitchen' | 'living' | 'bathrooms' | 'exterior';
 
 export const CommunityChores: React.FC = () => {
-  const { navigate, choreSteps, toggleChoreStep, toggleAllChores, showToast } = useApp();
+  const { navigate, openWorkspaceTab, choreSteps, toggleChoreStep, toggleAllChores, showToast } =
+    useApp();
   const [areaFilter, setAreaFilter] = useState<AreaFilter>('all');
   const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({
     kitchen: true,
@@ -188,14 +189,20 @@ export const CommunityChores: React.FC = () => {
                 </span>
               </button>
 
-              <div className="flex items-center justify-between text-label-sm text-on-surface-variant px-1 pt-1">
-                <span className="flex items-center gap-1.5">
+              <div className="flex items-center justify-between text-label-sm text-on-surface-variant px-1 pt-1 gap-2">
+                <span className="flex items-center gap-1.5 truncate">
                   <span className="material-symbols-outlined text-[15px] text-secondary">
                     verified_user
                   </span>
-                  Last verified: Yesterday by Dave (Mgr)
+                  Last verified: Yesterday by Dave
                 </span>
-                <span className="text-outline">Weekly Reset: Sunday 6 PM</span>
+                <button
+                  type="button"
+                  onClick={() => openWorkspaceTab('tasks-contacts')}
+                  className="text-[11px] font-bold text-primary underline underline-offset-2 shrink-0 cursor-pointer"
+                >
+                  Sync Google Tasks →
+                </button>
               </div>
             </div>
           </section>

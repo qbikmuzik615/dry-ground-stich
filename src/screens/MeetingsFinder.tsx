@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import {
+  Calendar,
   CheckCircle2,
   ExternalLink,
   MapPin,
@@ -8,9 +9,14 @@ import {
 } from 'lucide-react';
 import { NashvilleMeetingsMap } from '../components/NashvilleMeetingsMap';
 import { DryGroundLogo, IOSStatusBar } from '../components/ScreenChrome';
+import {
+  WorkspaceConfirmModal,
+  type WorkspaceConfirmRequest,
+} from '../components/WorkspaceConfirmModal';
 import { useApp } from '../context/AppContext';
 import { useAuth } from '../context/AuthContext';
 import { MEETINGS_DATA } from '../data/mockData';
+import { createGoogleCalendarEvent } from '../lib/workspaceSuiteApi';
 import {
   computeWeeklyMeetingCompliance,
   filterMeetingsList,
@@ -33,8 +39,18 @@ const RADII = [
 ];
 
 export const MeetingsFinder: React.FC = () => {
-  const { navigate, showToast, attendanceLogs, logAttendance, submitRequest } = useApp();
-  const { apiFetch } = useAuth();
+  const {
+    navigate,
+    openWorkspaceTab,
+    showToast,
+    attendanceLogs,
+    logAttendance,
+    submitRequest,
+    recordWorkspaceExport,
+  } = useApp();
+  const { apiFetch, googleAccessToken } = useAuth();
+  const [confirmCalendarReq, setConfirmCalendarReq] = useState<WorkspaceConfirmRequest | null>(null);
+  const [calendarBusy, setCalendarBusy] = useState(false);
 
   const [searchQuery, setSearchQuery] = useState('Creekside Dr, Nashville, TN 37211');
   const [radiusIndex, setRadiusIndex] = useState(0);
@@ -477,7 +493,7 @@ export const MeetingsFinder: React.FC = () => {
               </a>
               . Need a ride to tonight&apos;s meeting?
             </p>
-            <div className="mt-2 flex items-center space-x-3">
+            <div className="mt-2 flex items-center flex-wrap gap-3">
               <button
                 type="button"
                 onClick={() => setShowTransitModal(true)}
@@ -487,10 +503,17 @@ export const MeetingsFinder: React.FC = () => {
               </button>
               <button
                 type="button"
+                onClick={() => openWorkspaceTab('chat-rides')}
+                className="text-[11px] font-semibold text-cyan-300 hover:text-white"
+              >
+                House Ride Chat →
+              </button>
+              <button
+                type="button"
                 onClick={() => navigate('resources-guide', 'push')}
                 className="text-[11px] font-semibold text-slate-300 hover:text-white"
               >
-                3-Year Free Bus Pass Guide →
+                Bus Pass Guide →
               </button>
             </div>
           </div>
@@ -730,8 +753,52 @@ export const MeetingsFinder: React.FC = () => {
                 rel="noopener noreferrer"
                 className="flex-1 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold text-center"
               >
-                Directions in Google Maps
+                Directions
               </a>
+              <button
+                type="button"
+                onClick={() => {
+                  const target = selectedMeeting;
+                  if (!googleAccessToken) {
+                    setSelectedMeeting(null);
+                    showToast('Sign in with Google to add meetings directly to Google Calendar');
+                    openWorkspaceTab('meet-calendar');
+                    return;
+                  }
+                  const start = new Date();
+                  start.setHours(19, 0, 0, 0);
+                  if (start.getTime() < Date.now()) start.setDate(start.getDate() + 1);
+                  const end = new Date(start.getTime() + 60 * 60 * 1000);
+                  setConfirmCalendarReq({
+                    title: 'Add Meeting to Google Calendar?',
+                    description: `Adds "${target.name}" (${target.time}) at ${target.address} to your primary Google Calendar.`,
+                    targetName: target.name,
+                    confirmLabel: 'Add to Calendar',
+                    onConfirm: async () => {
+                      const created = await createGoogleCalendarEvent(googleAccessToken, {
+                        summary: `${target.fellowship} Meeting: ${target.name}`,
+                        description: `${target.format} • ${target.time} • Dry Ground Recovery Nashville`,
+                        location: target.address,
+                        startIso: start.toISOString(),
+                        endIso: end.toISOString(),
+                      });
+                      recordWorkspaceExport({
+                        provider: 'google_calendar',
+                        fileId: created.id,
+                        fileName: created.summary,
+                        webViewLink: created.htmlLink || '',
+                        exportType: 'Recovery Meeting Calendar',
+                        rowCount: 1,
+                      });
+                      showToast(`Added "${target.name}" to Google Calendar!`);
+                    },
+                  });
+                }}
+                className="px-3 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold inline-flex items-center gap-1"
+              >
+                <Calendar className="w-3.5 h-3.5" />
+                <span>Calendar</span>
+              </button>
               <button
                 type="button"
                 onClick={() => {
@@ -741,7 +808,7 @@ export const MeetingsFinder: React.FC = () => {
                   setSelectedMeeting(null);
                   setShowAttendanceModal(true);
                 }}
-                className="px-4 py-2.5 rounded-xl bg-slate-800 text-slate-200 text-xs font-semibold"
+                className="px-3.5 py-2.5 rounded-xl bg-slate-800 text-slate-200 text-xs font-semibold"
               >
                 Log Slip
               </button>
@@ -867,6 +934,23 @@ export const MeetingsFinder: React.FC = () => {
           </div>
         </div>
       )}
+      <WorkspaceConfirmModal
+        request={confirmCalendarReq}
+        busy={calendarBusy}
+        onCancel={() => setConfirmCalendarReq(null)}
+        onConfirm={async () => {
+          if (!confirmCalendarReq) return;
+          setCalendarBusy(true);
+          try {
+            await confirmCalendarReq.onConfirm();
+          } catch (err) {
+            showToast(err instanceof Error ? err.message : 'Unable to add calendar event.');
+          } finally {
+            setCalendarBusy(false);
+            setConfirmCalendarReq(null);
+          }
+        }}
+      />
     </div>
   );
 };

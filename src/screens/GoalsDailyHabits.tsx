@@ -6,7 +6,7 @@ import { HabitItem } from '../types';
 type FilterTarget = 'all' | 'habits' | 'coping' | 'milestones';
 
 export const GoalsDailyHabits: React.FC = () => {
-  const { navigate, habits, toggleHabit, addHabit, showToast } = useApp();
+  const { navigate, openWorkspaceTab, habits, toggleHabit, addHabit, showToast } = useApp();
   const [filter, setFilter] = useState<FilterTarget>('all');
   const [showAddModal, setShowAddModal] = useState(false);
   const [newTitle, setNewTitle] = useState('');
@@ -214,6 +214,19 @@ export const GoalsDailyHabits: React.FC = () => {
               <span className="font-label-sm text-label-sm text-outline">
                 {Math.max(0, totalCount - completedCount)} to go
               </span>
+            </div>
+
+            <div className="mt-2.5 pt-2.5 border-t border-surface-container flex items-center justify-between">
+              <span className="text-[11px] text-on-surface-variant font-medium">
+                Keep daily habits synced on your phone
+              </span>
+              <button
+                type="button"
+                onClick={() => openWorkspaceTab('tasks-contacts')}
+                className="px-2.5 py-1 rounded-lg bg-primary-container text-on-primary text-[11px] font-bold cursor-pointer"
+              >
+                Sync Google Tasks
+              </button>
             </div>
           </div>
         </section>

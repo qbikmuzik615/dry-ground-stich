@@ -1,11 +1,18 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
+  Anchor,
+  Compass,
+  ExternalLink,
+  Globe,
+  MapPin,
   Mic,
   MicOff,
   PhoneCall,
   Send,
   Sparkles,
   Volume2,
+  Wind,
+  X,
   Zap,
   MessageSquare,
 } from 'lucide-react';
@@ -13,19 +20,33 @@ import { DryGroundLogo, IOSStatusBar } from '../components/ScreenChrome';
 import { useApp } from '../context/AppContext';
 import { useAuth } from '../context/AuthContext';
 
+interface GroundingSource {
+  type: 'maps' | 'web';
+  title: string;
+  uri: string;
+}
+
 interface CoachMessage {
   id: string;
   role: 'user' | 'model';
   text: string;
   modelUsed?: string;
+  sources?: GroundingSource[];
 }
 
-const QUICK_PROMPTS = [
-  { label: 'Plan My Day', prompt: 'Help me build a steady sober daily schedule at Creekside House today.' },
-  { label: 'Work the 12 Steps', prompt: 'I am working on Step 4 with my sponsor. How can I approach resentment honestly without getting overwhelmed?' },
-  { label: 'Manage Triggers', prompt: 'I am feeling strong urges after work today. Give me a grounded 5-minute action plan right now.' },
-  { label: 'Find NA Tonight', prompt: 'What are my options for getting to an NA meeting tonight near 37211 and staying on track for 5 meetings this week?' },
+const HALT_QUICK_PROMPTS = [
+  { label: 'Craving / Trigger Alert', prompt: 'I am having a strong craving right now. Walk me through a grounded 5-minute urge-surfing plan.' },
+  { label: 'Anxious / Can’t Sleep', prompt: 'My mind is racing tonight and I cannot sleep. Help me settle down calmly at Creekside House.' },
+  { label: 'Lonely / Isolated', prompt: 'I am feeling lonely and tempted to isolate. Help me reach out to my sponsor or house brothers.' },
+  { label: 'Step 4 Inventory', prompt: 'I am working on Step 4 with my sponsor. Help me break down a resentment honestly without shame.' },
 ];
+
+const BREATH_PHASES = [
+  { label: 'Inhale Slowly', color: 'text-cyan-300', ring: 'border-cyan-400 scale-110' },
+  { label: 'Hold Gently', color: 'text-emerald-300', ring: 'border-emerald-400 scale-110' },
+  { label: 'Exhale Completely', color: 'text-amber-300', ring: 'border-amber-400 scale-95' },
+  { label: 'Rest & Hold', color: 'text-sky-200', ring: 'border-sky-400 scale-95' },
+] as const;
 
 function encodePcm16ToBase64(float32: Float32Array): string {
   const int16 = new Int16Array(float32.length);
@@ -61,16 +82,30 @@ export const AiRecoveryCoach: React.FC = () => {
   const { apiFetch } = useAuth();
 
   const [tab, setTab] = useState<'chat' | 'voice'>('chat');
-  const [speedMode, setSpeedMode] = useState<'general' | 'fast'>('general');
+  const [speedMode, setSpeedMode] = useState<'general' | 'fast' | 'grounded'>('general');
+  const [showBreathModal, setShowBreathModal] = useState(false);
+  const [breathTick, setBreathTick] = useState(0);
+  const [showAnchorModal, setShowAnchorModal] = useState(false);
   const [input, setInput] = useState('');
   const [sending, setSending] = useState(false);
   const [messages, setMessages] = useState<CoachMessage[]>([
     {
       id: 'welcome-coach',
       role: 'model',
-      text: "Hey Jordan — I'm your Dry Ground Recovery Coach. Whether you want to plan a steady day, work through a tough trigger, prep for Step 4, or find an NA/AA meeting near 37211 tonight, we can take it one step at a time.",
+      text: "Hey Jordan — I'm here with you. Whether you want to ride out a craving, run a HALT check, prep for Step 4, or find an NA/AA meeting near 37211 tonight, we can take it one step at a time.",
     },
   ]);
+
+  useEffect(() => {
+    if (!showBreathModal) {
+      setBreathTick(0);
+      return;
+    }
+    const interval = setInterval(() => {
+      setBreathTick((t) => (t + 1) % 16);
+    }, 1000);
+    return () => clearInterval(interval);
+  }, [showBreathModal]);
 
   // Live Voice state
   const [voiceState, setVoiceState] = useState<'idle' | 'connecting' | 'live' | 'error'>('idle');
@@ -303,24 +338,49 @@ export const AiRecoveryCoach: React.FC = () => {
     setSending(true);
 
     try {
-      const response = await apiFetch<{ reply: string; model: string }>('/api/ai/chat', {
-        method: 'POST',
-        body: JSON.stringify({
-          message: clean,
-          mode: speedMode,
-          history: messages.map((m) => ({ role: m.role, text: m.text })),
-        }),
-      });
+      if (speedMode === 'grounded') {
+        const grounded = await apiFetch<{
+          summary: string;
+          sources: GroundingSource[];
+        }>('/api/ai/meetings-search', {
+          method: 'POST',
+          body: JSON.stringify({
+            query: clean,
+            fellowship: 'ALL',
+            lat: 36.0794,
+            lng: -86.6789,
+          }),
+        });
 
-      setMessages((prev) => [
-        ...prev,
-        {
-          id: `model-${Date.now()}`,
-          role: 'model',
-          text: response.reply,
-          modelUsed: response.model,
-        },
-      ]);
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: `model-${Date.now()}`,
+            role: 'model',
+            text: grounded.summary,
+            sources: grounded.sources || [],
+          },
+        ]);
+      } else {
+        const response = await apiFetch<{ reply: string; model: string }>('/api/ai/chat', {
+          method: 'POST',
+          body: JSON.stringify({
+            message: clean,
+            mode: speedMode,
+            history: messages.map((m) => ({ role: m.role, text: m.text })),
+          }),
+        });
+
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: `model-${Date.now()}`,
+            role: 'model',
+            text: response.reply,
+            modelUsed: response.model,
+          },
+        ]);
+      }
     } catch (err) {
       const errText =
         err instanceof Error ? err.message : 'Unable to reach your Recovery Coach right now.';
@@ -374,14 +434,44 @@ export const AiRecoveryCoach: React.FC = () => {
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={() => navigate('meetings-finder', 'push')}
-          className="px-2.5 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/30 text-[10px] font-bold text-emerald-200 hover:bg-emerald-500/30 transition"
+        <a
+          href="tel:988"
+          className="px-2.5 py-1.5 rounded-full bg-red-950/90 border border-red-400/60 text-[10px] font-extrabold text-red-100 hover:bg-red-900 transition inline-flex items-center gap-1 shadow-[0_0_12px_rgba(248,113,113,0.3)]"
         >
-          Meetings
-        </button>
+          <PhoneCall className="w-3 h-3 text-red-300" />
+          988 SOS
+        </a>
       </header>
+
+      {/* Direct-Dial House Manager On-Duty Banner */}
+      <div className="px-4 pt-2.5 relative z-20 shrink-0">
+        <div className="rounded-2xl bg-[#101A2B]/95 border border-[#2A3B56] px-3 py-2 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 min-w-0">
+            <div className="relative shrink-0">
+              <div className="w-8 h-8 rounded-full bg-[#1E293B] border border-cyan-400/40 flex items-center justify-center text-[11px] font-bold text-cyan-300">
+                MT
+              </div>
+              <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-[#101A2B]" />
+            </div>
+            <div className="min-w-0">
+              <p className="text-[11px] font-bold text-white truncate">
+                Marcus Thorne{' '}
+                <span className="ml-1 px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 text-[9px] font-semibold">
+                  On Duty
+                </span>
+              </p>
+              <p className="text-[10px] text-slate-400 truncate">House Manager • Replies &lt;2m</p>
+            </div>
+          </div>
+          <a
+            href="tel:6155550192"
+            className="px-2.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-bold inline-flex items-center gap-1 shrink-0 transition"
+          >
+            <PhoneCall className="w-3 h-3" />
+            Call
+          </a>
+        </div>
+      </div>
 
       {/* Mode Switcher: Text Coach vs Live Voice */}
       <div className="px-4 pt-3 pb-2 relative z-20 shrink-0">
@@ -418,70 +508,95 @@ export const AiRecoveryCoach: React.FC = () => {
 
       {tab === 'chat' ? (
         <>
-          {/* Speed selector + Quick crisis line */}
-          <div className="px-4 pb-2 flex items-center justify-between gap-2 text-[11px] shrink-0 relative z-20">
-            <div className="flex items-center gap-1 bg-white/5 border border-white/10 rounded-xl p-0.5">
+          {/* Mode selector (Deep / Quick / Live Search & Maps) + Grounding Toolkit */}
+          <div className="px-4 pb-2 flex items-center justify-between gap-1.5 text-[11px] shrink-0 relative z-20">
+            <div className="flex items-center gap-0.5 bg-white/5 border border-white/10 rounded-xl p-0.5">
               <button
                 type="button"
                 onClick={() => setSpeedMode('general')}
-                className={`px-2.5 py-1 rounded-lg font-semibold flex items-center gap-1 transition ${
+                className={`px-2 py-1 rounded-lg font-semibold flex items-center gap-1 transition cursor-pointer ${
                   speedMode === 'general'
                     ? 'bg-white/15 text-cyan-200'
                     : 'text-slate-400 hover:text-slate-200'
                 }`}
               >
                 <Sparkles className="w-3 h-3" />
-                Deep Support
+                Deep
               </button>
               <button
                 type="button"
                 onClick={() => setSpeedMode('fast')}
-                className={`px-2.5 py-1 rounded-lg font-semibold flex items-center gap-1 transition ${
+                className={`px-2 py-1 rounded-lg font-semibold flex items-center gap-1 transition cursor-pointer ${
                   speedMode === 'fast'
                     ? 'bg-white/15 text-emerald-200'
                     : 'text-slate-400 hover:text-slate-200'
                 }`}
               >
                 <Zap className="w-3 h-3" />
-                Quick Reply
+                Quick
+              </button>
+              <button
+                type="button"
+                onClick={() => setSpeedMode('grounded')}
+                className={`px-2 py-1 rounded-lg font-semibold flex items-center gap-1 transition cursor-pointer ${
+                  speedMode === 'grounded'
+                    ? 'bg-amber-400/20 text-amber-200'
+                    : 'text-slate-400 hover:text-slate-200'
+                }`}
+              >
+                <Globe className="w-3 h-3" />
+                Search &amp; Maps
               </button>
             </div>
-            <a
-              href="tel:988"
-              className="inline-flex items-center gap-1 text-[10px] font-bold text-amber-200 bg-amber-500/15 border border-amber-400/30 px-2 py-1 rounded-lg"
-            >
-              <PhoneCall className="w-3 h-3" />
-              Crisis: 988
-            </a>
+            <div className="flex items-center gap-1">
+              <button
+                type="button"
+                aria-label="Box Breathing 4-4-4-4"
+                onClick={() => setShowBreathModal(true)}
+                className="inline-flex items-center gap-1 text-[10px] font-bold text-cyan-200 bg-cyan-500/15 border border-cyan-400/30 px-2 py-1 rounded-lg hover:bg-cyan-500/25 transition cursor-pointer"
+              >
+                <Wind className="w-3 h-3" />
+                Breath
+              </button>
+              <button
+                type="button"
+                aria-label="My Sober Anchor"
+                onClick={() => setShowAnchorModal(true)}
+                className="inline-flex items-center gap-1 text-[10px] font-bold text-amber-200 bg-amber-500/15 border border-amber-400/30 px-2 py-1 rounded-lg hover:bg-amber-500/25 transition cursor-pointer"
+              >
+                <Anchor className="w-3 h-3" />
+                Anchor
+              </button>
+            </div>
           </div>
 
           {/* Chat Thread */}
           <main className="flex-1 overflow-y-auto no-scrollbar px-4 py-2 space-y-3 relative z-10">
             {/* Compact Hero Orb Header when fresh */}
             {messages.length <= 1 && (
-              <div className="flex flex-col items-center text-center py-2">
-                <div className="w-24 h-24 rounded-full relative flex items-center justify-center mb-2">
-                  <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-cyan-500/40 via-teal-400/30 to-indigo-500/40 blur-md animate-pulse" />
-                  <div className="w-20 h-20 rounded-full border border-cyan-300/40 bg-slate-950/70 flex items-center justify-center relative shadow-inner">
-                    <Sparkles className="w-8 h-8 text-cyan-300" />
+              <div className="flex flex-col items-center text-center py-1">
+                <div className="w-20 h-20 rounded-full relative flex items-center justify-center mb-1.5">
+                  <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-cyan-500/40 via-amber-400/30 to-emerald-500/40 blur-md animate-pulse" />
+                  <div className="w-16 h-16 rounded-full border border-cyan-300/40 bg-slate-950/75 flex items-center justify-center relative shadow-inner">
+                    <Sparkles className="w-7 h-7 text-cyan-300" />
                   </div>
                 </div>
-                <h2 className="text-base font-bold text-white">Meet Your Recovery Coach</h2>
-                <p className="text-xs text-slate-300 max-w-[280px] mt-0.5">
-                  Tailored to your goals, cravings, 12-step work, and Nashville resources.
+                <h2 className="text-sm font-bold text-white">I&apos;m here with you, Jordan.</h2>
+                <p className="text-[11px] text-slate-300 max-w-[280px] mt-0.5">
+                  Trauma-informed, private support grounded in 12-Step recovery.
                 </p>
               </div>
             )}
 
-            {/* Quick Prompt Chips */}
-            <div className="grid grid-cols-2 gap-2">
-              {QUICK_PROMPTS.map((chip) => (
+            {/* HALT Quick-Check Chips */}
+            <div className="grid grid-cols-2 gap-1.5">
+              {HALT_QUICK_PROMPTS.map((chip) => (
                 <button
                   key={chip.label}
                   type="button"
                   disabled={sending}
                   onClick={() => sendChatMessage(chip.prompt)}
-                  className="text-left px-3 py-2 rounded-xl bg-white/8 hover:bg-white/12 border border-white/10 text-[11px] font-semibold text-cyan-100 transition disabled:opacity-50"
+                  className="text-left px-3 py-2 rounded-xl bg-white/8 hover:bg-white/12 border border-white/10 text-[11px] font-semibold text-cyan-100 transition disabled:opacity-50 cursor-pointer"
                 >
                   {chip.label}
                 </button>
@@ -502,7 +617,33 @@ export const AiRecoveryCoach: React.FC = () => {
                         : 'bg-slate-900/90 border border-white/10 text-slate-100 rounded-bl-sm'
                     }`}
                   >
-                    {msg.text}
+                    <div>{msg.text}</div>
+                    {msg.sources && msg.sources.length > 0 && (
+                      <div className="mt-2.5 pt-2 border-t border-white/10 space-y-1.5">
+                        <p className="text-[10px] font-bold uppercase tracking-wider text-amber-300">
+                          Verified Local Sources
+                        </p>
+                        {msg.sources.slice(0, 4).map((src, idx) => (
+                          <a
+                            key={`${msg.id}-src-${idx}`}
+                            href={src.uri}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] text-cyan-200 transition"
+                          >
+                            <span className="inline-flex items-center gap-1.5 truncate">
+                              {src.type === 'maps' ? (
+                                <MapPin className="w-3 h-3 text-emerald-300 shrink-0" />
+                              ) : (
+                                <Globe className="w-3 h-3 text-amber-300 shrink-0" />
+                              )}
+                              <span className="truncate">{src.title}</span>
+                            </span>
+                            <ExternalLink className="w-3 h-3 shrink-0 opacity-75" />
+                          </a>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 </div>
               ))}
@@ -530,7 +671,11 @@ export const AiRecoveryCoach: React.FC = () => {
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask about cravings, Step work, meetings..."
+              placeholder={
+                speedMode === 'grounded'
+                  ? 'Search live Nashville NA/AA meetings or resources...'
+                  : 'Ask about cravings, Step work, meetings...'
+              }
               className="flex-1 rounded-xl bg-slate-900 border border-white/15 px-3.5 py-2.5 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-cyan-400"
             />
             <button
@@ -659,6 +804,130 @@ export const AiRecoveryCoach: React.FC = () => {
             </div>
           </div>
         </main>
+      )}
+
+      {/* Box Breathing 4-4-4-4 Interactive Modal */}
+      {showBreathModal && (
+        <div
+          className="absolute inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-5"
+          onClick={() => setShowBreathModal(false)}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-[330px] rounded-3xl bg-[#101826] border border-cyan-400/30 p-5 text-center space-y-4 shadow-2xl"
+          >
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-bold uppercase tracking-wider text-cyan-300">
+                Box Breathing 4-4-4-4
+              </span>
+              <button
+                type="button"
+                aria-label="Close breathing exercise"
+                onClick={() => setShowBreathModal(false)}
+                className="w-7 h-7 rounded-full bg-white/10 flex items-center justify-center text-slate-300 cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            {(() => {
+              const phaseIndex = Math.floor(breathTick / 4);
+              const phase = BREATH_PHASES[phaseIndex];
+              const count = 4 - (breathTick % 4);
+              return (
+                <div className="py-4 flex flex-col items-center space-y-3">
+                  <div
+                    className={`w-32 h-32 rounded-full border-4 flex flex-col items-center justify-center transition-all duration-700 bg-slate-900/90 ${phase.ring}`}
+                  >
+                    <span className="font-mono text-4xl font-bold text-white">{count}</span>
+                    <span className={`text-[11px] font-bold mt-1 ${phase.color}`}>
+                      {phase.label}
+                    </span>
+                  </div>
+                  <p className="text-xs text-slate-300 leading-relaxed">
+                    Follow 4 steady cycles to calm your nervous system and let an urge crest and
+                    pass.
+                  </p>
+                </div>
+              );
+            })()}
+            <button
+              type="button"
+              onClick={() => setShowBreathModal(false)}
+              className="w-full py-2.5 rounded-xl bg-cyan-500 text-slate-950 text-xs font-extrabold cursor-pointer"
+            >
+              I Feel Grounded
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* My Sober Anchor Modal */}
+      {showAnchorModal && (
+        <div
+          className="absolute inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-5"
+          onClick={() => setShowAnchorModal(false)}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-[330px] rounded-3xl bg-[#101826] border border-amber-400/35 p-5 space-y-3.5 shadow-2xl"
+          >
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-bold uppercase tracking-wider text-amber-300 flex items-center gap-1.5">
+                <Anchor className="w-3.5 h-3.5" />
+                My Sober Anchor
+              </span>
+              <button
+                type="button"
+                aria-label="Close sober anchor"
+                onClick={() => setShowAnchorModal(false)}
+                className="w-7 h-7 rounded-full bg-white/10 flex items-center justify-center text-slate-300 cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="rounded-2xl bg-slate-900/90 border border-white/10 p-3.5 space-y-2">
+              <p className="text-xs font-bold text-white">Day 47 Clean • Creekside House</p>
+              <p className="text-xs text-slate-300 leading-relaxed italic">
+                &ldquo;I am rebuilding trust with my mom in Murfreesboro, showing up clear-headed
+                for work, and staying steady one day at a time.&rdquo;
+              </p>
+            </div>
+            <ul className="space-y-1.5 text-[11px] text-slate-200">
+              <li className="px-3 py-2 rounded-xl bg-white/5 border border-white/10">
+                1. Call sponsor Jon Boucher before acting on any urge.
+              </li>
+              <li className="px-3 py-2 rounded-xl bg-white/5 border border-white/10">
+                2. Hit the 7:30 PM NA Recovery Together meeting on Thompson Ln.
+              </li>
+              <li className="px-3 py-2 rounded-xl bg-white/5 border border-white/10">
+                3. Remember: urges peak and fade in 15 minutes.
+              </li>
+            </ul>
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setShowAnchorModal(false);
+                  navigate('meetings-finder', 'push');
+                }}
+                className="py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold cursor-pointer"
+              >
+                Find Meeting
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setShowAnchorModal(false);
+                  navigate('steadfast-game', 'push');
+                }}
+                className="py-2.5 rounded-xl bg-cyan-500/20 border border-cyan-400/40 text-cyan-100 hover:bg-cyan-500/30 text-xs font-extrabold inline-flex items-center justify-center gap-1 cursor-pointer"
+              >
+                <Compass className="w-3.5 h-3.5" />
+                Urge-Surf Game
+              </button>
+            </div>
+          </div>
+        </div>
       )}
     </div>
   );

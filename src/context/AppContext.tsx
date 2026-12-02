@@ -5,10 +5,13 @@ import {
   INITIAL_LIFE_GOALS,
   INITIAL_NOTIFICATIONS,
   INITIAL_THREADS,
+  SCREENS_META,
 } from '../data/mockData';
 import {
   ChatThread,
   ChoreStep,
+  CurfewMusterEntry,
+  GameScoreRecord,
   HabitItem,
   HouseAnnouncementItem,
   LifeGoalCardData,
@@ -16,7 +19,25 @@ import {
   ResidentRequestItem,
   ScreenId,
   TransitionType,
+  UaScreenEntry,
+  WorkspaceExportRecord,
+  WorkspaceTabId,
 } from '../types';
+import {
+  saveCheckInToFirestore,
+  saveCurfewLogToFirestore,
+  saveGameScoreToFirestore,
+  saveMeetingAttendanceToFirestore,
+  saveResidentRequestToFirestore,
+  saveUaScreenToFirestore,
+  saveWorkspaceExportToFirestore,
+  subscribeUserCurfewLogs,
+  subscribeUserGameScores,
+  subscribeUserUaScreens,
+  subscribeWorkspaceExports,
+  syncUserProfileToFirestore,
+  updateCurfewStatusInFirestore,
+} from '../lib/firestoreSync';
 import type { AttendanceEntry } from '../utils/recoveryLogic';
 import { useAuth } from './AuthContext';
 
@@ -37,6 +58,9 @@ interface AppContextValue {
   navigate: (screen: ScreenId, transition?: TransitionType) => void;
   goBack: (fallback?: ScreenId) => void;
   resetNavigation: () => void;
+  workspaceTab: WorkspaceTabId;
+  setWorkspaceTab: (tab: WorkspaceTabId) => void;
+  openWorkspaceTab: (tab: WorkspaceTabId) => void;
 
   // Toast
   toastMessage: string | null;
@@ -110,6 +134,19 @@ interface AppContextValue {
   downloadedAudio: string[];
   toggleAudioBookmark: (id: string) => void;
   toggleAudioDownload: (id: string) => void;
+
+  curfewLogs: CurfewMusterEntry[];
+  logCurfewCheckIn: (entry: Omit<CurfewMusterEntry, 'id' | 'initials'>) => void;
+  verifyCurfewEntry: (id: string) => void;
+
+  uaScreens: UaScreenEntry[];
+  recordUaScreen: (entry: Omit<UaScreenEntry, 'id' | 'initials' | 'loggedAt'>) => void;
+
+  workspaceExports: WorkspaceExportRecord[];
+  recordWorkspaceExport: (record: Omit<WorkspaceExportRecord, 'id' | 'createdAtLabel'>) => void;
+
+  gameScores: GameScoreRecord[];
+  recordGameScore: (record: Omit<GameScoreRecord, 'id' | 'createdAtLabel'>) => void;
 }
 
 const AppContext = createContext<AppContextValue | null>(null);
@@ -135,6 +172,10 @@ interface PersistedState {
   requestedSponsors: string[];
   bookmarkedAudio: string[];
   downloadedAudio: string[];
+  curfewLogs: CurfewMusterEntry[];
+  uaScreens: UaScreenEntry[];
+  workspaceExports: WorkspaceExportRecord[];
+  gameScores: GameScoreRecord[];
 }
 
 const DEFAULT_CHECKIN: CheckInRecord = {
@@ -236,6 +277,100 @@ const INITIAL_ANNOUNCEMENTS: HouseAnnouncementItem[] = [
   },
 ];
 
+const INITIAL_CURFEW_LOGS: CurfewMusterEntry[] = [
+  {
+    id: 'seed-curfew-1',
+    residentName: 'D. Vance',
+    initials: 'DV',
+    house: 'Creekside',
+    roomBed: 'Room 201 • Bed A (Upper)',
+    cleanDays: 89,
+    checkInTime: 'Pending (~22:15 Est.)',
+    method: 'Geo-Fence ETA Ping',
+    status: 'excused_pass',
+    notes: 'Shift overtime approved until 22:30 at Nashville logistics hub.',
+    verifiedBy: 'M. Thorne',
+  },
+  {
+    id: 'seed-curfew-2',
+    residentName: 'Jordan Davis',
+    initials: 'JD',
+    house: 'Creekside',
+    roomBed: 'Room 102 • Bed A',
+    cleanDays: 47,
+    checkInTime: '20:45 CST',
+    method: 'Keycard QR Scan',
+    status: 'verified_present',
+    notes: 'Returned from Last Stop Club meeting.',
+    verifiedBy: 'M. Thorne',
+  },
+  {
+    id: 'seed-curfew-3',
+    residentName: 'Marcus Hayes',
+    initials: 'MH',
+    house: 'Whitaker',
+    roomBed: 'Room 104 • Bed B',
+    cleanDays: 142,
+    checkInTime: '21:10 CST',
+    method: 'Keycard QR Scan',
+    status: 'verified_present',
+    notes: 'Checked in ahead of 10:00 PM curfew.',
+    verifiedBy: 'M. Thorne',
+  },
+  {
+    id: 'seed-curfew-4',
+    residentName: 'Tyler Brooks',
+    initials: 'TB',
+    house: 'Benzing',
+    roomBed: 'Room 108 • Bed A',
+    cleanDays: 64,
+    checkInTime: '21:22 CST',
+    method: 'Manager Visual',
+    status: 'verified_present',
+    notes: 'Evening chore verified.',
+    verifiedBy: 'M. Thorne',
+  },
+];
+
+const INITIAL_UA_SCREENS: UaScreenEntry[] = [
+  {
+    id: 'seed-ua-1',
+    residentName: 'Jordan Davis',
+    initials: 'JD',
+    house: 'Creekside',
+    panelType: '12-Panel + FEN + EtG',
+    specimenTempF: 97.6,
+    result: 'cleared_negative',
+    staffInitials: 'MT',
+    loggedAt: '8:15 PM',
+    notes: 'All 12 strips negative; temp strip verified in range (90–100°F).',
+  },
+  {
+    id: 'seed-ua-2',
+    residentName: 'Marcus Hayes',
+    initials: 'MH',
+    house: 'Whitaker',
+    panelType: '12-Panel + FEN + EtG',
+    specimenTempF: 97.2,
+    result: 'cleared_negative',
+    staffInitials: 'MT',
+    loggedAt: '8:40 PM',
+    notes: 'Randomized weekly screen cleared.',
+  },
+  {
+    id: 'seed-ua-3',
+    residentName: 'D. Vance',
+    initials: 'DV',
+    house: 'Creekside',
+    panelType: '12-Panel + FEN + EtG',
+    specimenTempF: 97.0,
+    result: 'pending_specimen',
+    staffInitials: 'MT',
+    loggedAt: 'Scheduled 22:20',
+    notes: 'Scheduled upon arrival from approved overtime shift.',
+  },
+];
+
 function loadInitialState(): PersistedState {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
@@ -260,6 +395,10 @@ function loadInitialState(): PersistedState {
         requestedSponsors: parsed.requestedSponsors ?? [],
         bookmarkedAudio: parsed.bookmarkedAudio ?? ['hero-step1'],
         downloadedAudio: parsed.downloadedAudio ?? ['hero-step1', 'a1', 'a5'],
+        curfewLogs: parsed.curfewLogs ?? INITIAL_CURFEW_LOGS,
+        uaScreens: parsed.uaScreens ?? INITIAL_UA_SCREENS,
+        workspaceExports: parsed.workspaceExports ?? [],
+        gameScores: parsed.gameScores ?? [],
       };
     }
   } catch {
@@ -284,14 +423,32 @@ function loadInitialState(): PersistedState {
     requestedSponsors: [],
     bookmarkedAudio: ['hero-step1'],
     downloadedAudio: ['hero-step1', 'a1', 'a5'],
+    curfewLogs: INITIAL_CURFEW_LOGS,
+    uaScreens: INITIAL_UA_SCREENS,
+    workspaceExports: [],
+    gameScores: [],
   };
+}
+
+function getInitialScreen(): ScreenId {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const requested = params.get('screen');
+    if (requested && SCREENS_META.some((s) => s.id === requested)) {
+      return requested as ScreenId;
+    }
+  } catch {
+    // ignore URL errors
+  }
+  return 'approach-1-home';
 }
 
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { user, apiFetch } = useAuth();
-  const [currentScreen, setCurrentScreen] = useState<ScreenId>('approach-1-home');
+  const [currentScreen, setCurrentScreen] = useState<ScreenId>(getInitialScreen);
   const [transition, setTransition] = useState<TransitionType>('none');
-  const [history, setHistory] = useState<ScreenId[]>(['approach-1-home']);
+  const [history, setHistory] = useState<ScreenId[]>(() => [getInitialScreen()]);
+  const [workspaceTab, setWorkspaceTab] = useState<WorkspaceTabId>('meet-calendar');
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   const [state, setState] = useState<PersistedState>(loadInitialState);
@@ -418,6 +575,53 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     };
   }, [user, apiFetch]);
 
+  // Attach real-time Firestore listeners only when authenticated
+  useEffect(() => {
+    if (!user) return;
+    void syncUserProfileToFirestore({
+      uid: user.uid,
+      displayName: user.displayName || state.signatureName || 'Jordan Davis',
+      email: user.email,
+      house: 'Creekside',
+      rulesSigned: state.rulesSigned,
+      signatureName: state.signatureName,
+    }).catch(() => {});
+
+    const unsubCurfew = subscribeUserCurfewLogs(user.uid, (remoteLogs) => {
+      if (remoteLogs.length === 0) return;
+      setState((prev) => {
+        const remoteIds = new Set(remoteLogs.map((r) => r.id));
+        const seedOnly = prev.curfewLogs.filter((c) => c.id.startsWith('seed-') && !remoteIds.has(c.id));
+        return { ...prev, curfewLogs: [...remoteLogs, ...seedOnly] };
+      });
+    });
+
+    const unsubUa = subscribeUserUaScreens(user.uid, (remoteUa) => {
+      if (remoteUa.length === 0) return;
+      setState((prev) => {
+        const remoteIds = new Set(remoteUa.map((r) => r.id));
+        const seedOnly = prev.uaScreens.filter((u) => u.id.startsWith('seed-') && !remoteIds.has(u.id));
+        return { ...prev, uaScreens: [...remoteUa, ...seedOnly] };
+      });
+    });
+
+    const unsubExports = subscribeWorkspaceExports(user.uid, (remoteExports) => {
+      setState((prev) => ({ ...prev, workspaceExports: remoteExports }));
+    });
+
+    const unsubGameScores = subscribeUserGameScores(user.uid, (remoteScores) => {
+      if (remoteScores.length === 0) return;
+      setState((prev) => ({ ...prev, gameScores: remoteScores }));
+    });
+
+    return () => {
+      unsubCurfew();
+      unsubUa();
+      unsubExports();
+      unsubGameScores();
+    };
+  }, [user]);
+
   const showToast = useCallback((msg: string) => {
     setToastMessage(msg);
   }, []);
@@ -453,6 +657,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setHistory(['approach-1-home']);
   }, []);
 
+  const openWorkspaceTab = useCallback(
+    (tab: WorkspaceTabId) => {
+      setWorkspaceTab(tab);
+      navigate('workspace-sync', 'push');
+    },
+    [navigate]
+  );
+
   const setSignatureName = (v: string) => setState((s) => ({ ...s, signatureName: v }));
   const setRulesAgreed = (v: boolean) => setState((s) => ({ ...s, rulesAgreed: v }));
 
@@ -464,6 +676,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       apiFetch('/api/resident/rules-sign', {
         method: 'POST',
         body: JSON.stringify({ signatureName: signedName }),
+      }).catch(() => {});
+      void syncUserProfileToFirestore({
+        uid: user.uid,
+        displayName: user.displayName || signedName,
+        email: user.email,
+        house: 'Creekside',
+        rulesSigned: true,
+        signatureName: signedName,
       }).catch(() => {});
     }
   };
@@ -620,6 +840,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           aiReflection: snapshot.aiReflection || '',
         }),
       }).catch(() => {});
+      void saveCheckInToFirestore({
+        uid: user.uid,
+        moodIndex: snapshot.moodIndex,
+        moodIntensity: snapshot.moodIntensity,
+        urgeLevel: snapshot.urgeLevel,
+        journalText: snapshot.journalText,
+      }).catch(() => {});
     }
   };
 
@@ -659,6 +886,15 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       apiFetch('/api/resident/attendance', {
         method: 'POST',
         body: JSON.stringify(entry),
+      }).catch(() => {});
+      void saveMeetingAttendanceToFirestore({
+        uid: user.uid,
+        fellowship: entry.fellowship,
+        meetingName: entry.meetingName,
+        address: entry.address,
+        chairInitials: cleanInitials,
+        verified: cleanInitials.length > 0,
+        attendedAtLabel: newEntry.attendedAt,
       }).catch(() => {});
     }
   };
@@ -705,6 +941,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           }
         })
         .catch(() => {});
+      void saveResidentRequestToFirestore({
+        uid: user.uid,
+        house: req.house,
+        category: req.category,
+        subject: req.subject,
+        details: req.details,
+        confidential: req.confidential,
+      }).catch(() => {});
     }
   };
 
@@ -849,6 +1093,115 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     });
   };
 
+  const logCurfewCheckIn = (entry: Omit<CurfewMusterEntry, 'id' | 'initials'>) => {
+    const initials =
+      entry.residentName
+        .trim()
+        .split(/\s+/)
+        .slice(0, 2)
+        .map((p) => p[0]?.toUpperCase() || '')
+        .join('') || 'DG';
+    const localId = `curfew-local-${Date.now()}`;
+    const newItem: CurfewMusterEntry = {
+      ...entry,
+      id: localId,
+      initials,
+      verifiedBy: user?.displayName || 'M. Thorne',
+    };
+    setState((s) => ({ ...s, curfewLogs: [newItem, ...s.curfewLogs] }));
+    showToast(`Curfew check-in logged for ${entry.residentName}`);
+    if (user) {
+      void saveCurfewLogToFirestore(user.uid, entry).catch(() => {});
+    }
+  };
+
+  const verifyCurfewEntry = (id: string) => {
+    const nowTime = `${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} CST`;
+    let target: CurfewMusterEntry | undefined;
+    setState((s) => ({
+      ...s,
+      curfewLogs: s.curfewLogs.map((c) => {
+        if (c.id !== id) return c;
+        target = {
+          ...c,
+          status: 'verified_present',
+          checkInTime: nowTime,
+          method: 'Manager Visual',
+          verifiedBy: user?.displayName || 'M. Thorne',
+        };
+        return target;
+      }),
+    }));
+    showToast('Curfew arrival verified & anchored to muster log');
+    if (user && target && !id.startsWith('seed-') && !id.startsWith('curfew-local-')) {
+      void updateCurfewStatusInFirestore(id, {
+        checkInTime: nowTime,
+        method: 'Manager Visual',
+        status: 'verified_present',
+        notes: target.notes,
+      }).catch(() => {});
+    }
+  };
+
+  const recordUaScreen = (entry: Omit<UaScreenEntry, 'id' | 'initials' | 'loggedAt'>) => {
+    const initials =
+      entry.residentName
+        .trim()
+        .split(/\s+/)
+        .slice(0, 2)
+        .map((p) => p[0]?.toUpperCase() || '')
+        .join('') || 'DG';
+    const nowTime = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+    const newItem: UaScreenEntry = {
+      ...entry,
+      id: `ua-local-${Date.now()}`,
+      initials,
+      loggedAt: nowTime,
+    };
+    setState((s) => ({ ...s, uaScreens: [newItem, ...s.uaScreens] }));
+    showToast(`12-Panel UA screen recorded for ${entry.residentName}`);
+    if (user) {
+      void saveUaScreenToFirestore(user.uid, entry).catch(() => {});
+    }
+  };
+
+  const recordWorkspaceExport = (
+    record: Omit<WorkspaceExportRecord, 'id' | 'createdAtLabel'>
+  ) => {
+    const newRecord: WorkspaceExportRecord = {
+      ...record,
+      id: `exp-local-${Date.now()}`,
+      createdAtLabel: 'Just now',
+    };
+    setState((s) => ({
+      ...s,
+      workspaceExports: [newRecord, ...s.workspaceExports.slice(0, 19)],
+    }));
+    if (user) {
+      void saveWorkspaceExportToFirestore(user.uid, record).catch(() => {});
+    }
+  };
+
+  const recordGameScore = useCallback(
+    (record: Omit<GameScoreRecord, 'id' | 'createdAtLabel'>) => {
+      const newRecord: GameScoreRecord = {
+        ...record,
+        id: `game-local-${Date.now()}`,
+        createdAtLabel: 'Just now',
+      };
+      setState((s) => ({
+        ...s,
+        gameScores: [newRecord, ...s.gameScores]
+          .sort((a, b) => b.score - a.score)
+          .slice(0, 20),
+      }));
+      if (user) {
+        void saveGameScoreToFirestore(user.uid, record).catch(() => {});
+      }
+    },
+    [user]
+  );
+
   return (
     <AppContext.Provider
       value={{
@@ -858,6 +1211,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         navigate,
         goBack,
         resetNavigation,
+        workspaceTab,
+        setWorkspaceTab,
+        openWorkspaceTab,
         toastMessage,
         showToast,
         rulesSigned: state.rulesSigned,
@@ -903,6 +1259,15 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         downloadedAudio: state.downloadedAudio,
         toggleAudioBookmark,
         toggleAudioDownload,
+        curfewLogs: state.curfewLogs,
+        logCurfewCheckIn,
+        verifyCurfewEntry,
+        uaScreens: state.uaScreens,
+        recordUaScreen,
+        workspaceExports: state.workspaceExports,
+        recordWorkspaceExport,
+        gameScores: state.gameScores,
+        recordGameScore,
       }}
     >
       {children}

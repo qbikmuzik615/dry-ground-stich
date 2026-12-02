@@ -5,6 +5,7 @@ import { useApp } from '../context/AppContext';
 export const IntakeSignRules: React.FC = () => {
   const {
     navigate,
+    openWorkspaceTab,
     rulesSigned,
     signatureName,
     rulesAgreed,
@@ -221,6 +222,23 @@ export const IntakeSignRules: React.FC = () => {
               <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path d="M9 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" />
               </svg>
+            </button>
+          </div>
+          <div className="mt-2.5 flex items-center justify-between bg-purple-50/70 border border-purple-200/80 rounded-xl px-3 py-2 gap-2">
+            <div className="min-w-0">
+              <p className="text-[11px] font-bold text-purple-950 truncate">
+                Google Forms — Digital Intake Application
+              </p>
+              <p className="text-[10px] text-purple-800 truncate">
+                Create shareable intake form &amp; review submissions
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => openWorkspaceTab('intake-forms')}
+              className="shrink-0 px-2.5 py-1.5 rounded-lg bg-purple-700 hover:bg-purple-800 text-white text-[11px] font-bold cursor-pointer"
+            >
+              Google Form
             </button>
           </div>
         </section>

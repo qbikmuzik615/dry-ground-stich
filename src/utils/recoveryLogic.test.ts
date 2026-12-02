@@ -7,6 +7,13 @@ import {
   filterNashvilleResources,
   isSafeExternalUrl,
 } from './recoveryLogic';
+import {
+  buildAttendanceSheetRows,
+  buildCompliancePacketHtml,
+  buildCurfewUaSheetRows,
+  buildRosterSheetRows,
+  parseSheetPreviewValues,
+} from '../lib/workspaceApi';
 
 test('calculateDaysClean computes accurate UTC day count and handles future/invalid dates', () => {
   const ref = new Date('2026-11-29T12:00:00Z');
@@ -65,3 +72,72 @@ test('filterNashvilleResources filters by category and keyword', () => {
   assert.equal(filterNashvilleResources(resources, 'Food Pantries', '').length, 1);
   assert.equal(filterNashvilleResources(resources, 'All', 'Hermitage').length, 1);
 });
+
+test('Workspace Sheets row builders format structured headers and rows accurately', () => {
+  const roster = buildRosterSheetRows([
+    { name: 'Jordan Davis', house: 'Creekside', cleanDate: 'Apr 2, 2025', meetingsWeek: '4 / 5', status: 'Active', rulesSigned: true },
+  ]);
+  assert.equal(roster.length, 2);
+  assert.equal(roster[0][0], 'Resident Name');
+  assert.equal(roster[1][5], 'Signed');
+
+  const att = buildAttendanceSheetRows([
+    { id: '1', fellowship: 'NA', meetingName: 'Recovery Together', address: '890 Thompson Ln', chairInitials: 'M.T.', verified: true, attendedAt: 'Mon 7:30 PM' },
+  ]);
+  assert.equal(att.length, 2);
+  assert.equal(att[1][4], 'Yes');
+
+  const { curfewRows, uaRows } = buildCurfewUaSheetRows(
+    [
+      {
+        id: 'c1',
+        residentName: 'D. Vance',
+        initials: 'DV',
+        house: 'Creekside',
+        roomBed: 'Room 201',
+        cleanDays: 89,
+        checkInTime: '22:15',
+        method: 'Geo-Fence ETA Ping',
+        status: 'excused_pass',
+        notes: 'Overtime',
+      },
+    ],
+    [
+      {
+        id: 'u1',
+        residentName: 'Jordan Davis',
+        initials: 'JD',
+        house: 'Creekside',
+        panelType: '12-Panel + FEN + EtG',
+        specimenTempF: 97.6,
+        result: 'cleared_negative',
+        staffInitials: 'MT',
+        loggedAt: '8:15 PM',
+        notes: 'Cleared',
+      },
+    ]
+  );
+  assert.equal(curfewRows.length, 2);
+  assert.equal(uaRows.length, 2);
+  assert.equal(uaRows[1][3], '97.6');
+});
+
+test('buildCompliancePacketHtml safely escapes HTML special characters and parseSheetPreviewValues normalizes rows', () => {
+  const html = buildCompliancePacketHtml({
+    residentName: 'Jordan <script>alert(1)</script>',
+    house: 'Creekside',
+    rulesSigned: true,
+    signatureName: 'Jordan & Co',
+    attendanceCount: 4,
+    curfewLogs: [],
+    uaScreens: [],
+    requests: [],
+  });
+  assert.equal(html.includes('<script>alert(1)</script>'), false);
+  assert.equal(html.includes('&lt;script&gt;alert(1)&lt;/script&gt;'), true);
+  assert.equal(html.includes('Jordan &amp; Co'), true);
+
+  assert.deepEqual(parseSheetPreviewValues([['Name', 42, null]]), [['Name', '42', '']]);
+  assert.deepEqual(parseSheetPreviewValues(null), []);
+});
+

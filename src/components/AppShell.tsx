@@ -3,7 +3,6 @@ import {
   ArrowLeft,
   Compass,
   Home,
-  LogIn,
   LogOut,
   ShieldCheck,
   Sparkles,
@@ -16,7 +15,9 @@ import { AiRecoveryCoach } from '../screens/AiRecoveryCoach';
 import { Approach1ModernHome } from '../screens/Approach1ModernHome';
 import { Approach2FocusedHome } from '../screens/Approach2FocusedHome';
 import { Approach3WellnessHome } from '../screens/Approach3WellnessHome';
+import { CalendarScreen } from '../screens/CalendarScreen';
 import { CommunityChores } from '../screens/CommunityChores';
+import { CurfewUaOps } from '../screens/CurfewUaOps';
 import { DailyCheckInJournal } from '../screens/DailyCheckInJournal';
 import { GoalsDailyHabits } from '../screens/GoalsDailyHabits';
 import { IntakeSignRules } from '../screens/IntakeSignRules';
@@ -29,7 +30,10 @@ import { ResidentHome } from '../screens/ResidentHome';
 import { ResourcesGuide } from '../screens/ResourcesGuide';
 import { SponsorPeerMessaging } from '../screens/SponsorPeerMessaging';
 import { SponsorsDirectory } from '../screens/SponsorsDirectory';
+import { SteadfastGame } from '../screens/SteadfastGame';
+import { WorkspaceHub } from '../screens/WorkspaceHub';
 import { ScreenId, ScreenMeta } from '../types';
+import { GoogleSignInButton } from './GoogleSignInButton';
 import { DryGroundLogo } from './ScreenChrome';
 
 const CATEGORIES: ScreenMeta['category'][] = [
@@ -58,6 +62,10 @@ function renderScreen(screen: ScreenId): React.ReactNode {
       return <RequestsFeedback />;
     case 'admin-dashboard':
       return <AdminDashboard />;
+    case 'curfew-ua-ops':
+      return <CurfewUaOps />;
+    case 'workspace-sync':
+      return <WorkspaceHub />;
     case 'daily-checkin':
       return <DailyCheckInJournal />;
     case 'goals-habits':
@@ -70,6 +78,8 @@ function renderScreen(screen: ScreenId): React.ReactNode {
       return <CommunityChores />;
     case 'notifications':
       return <NotificationsScreen />;
+    case 'calendar-view':
+      return <CalendarScreen />;
     case 'meetings-finder':
       return <MeetingsFinder />;
     case 'media-library':
@@ -78,6 +88,8 @@ function renderScreen(screen: ScreenId): React.ReactNode {
       return <SponsorPeerMessaging />;
     case 'sponsors-directory':
       return <SponsorsDirectory />;
+    case 'steadfast-game':
+      return <SteadfastGame />;
     default:
       return <Approach1ModernHome />;
   }
@@ -103,7 +115,11 @@ export const AppShell: React.FC = () => {
     SCREENS_META.find((item) => item.id === currentScreen) ?? SCREENS_META[0];
   const completedHabits = habits.filter((h) => h.completed).length;
   const unreadAlerts = notifications.filter((n) => n.unread).length;
-  const isWidePortal = currentScreen === 'admin-dashboard';
+  const isWidePortal =
+    currentScreen === 'admin-dashboard' ||
+    currentScreen === 'curfew-ua-ops' ||
+    currentScreen === 'workspace-sync' ||
+    currentScreen === 'calendar-view';
 
   const handleAuthToggle = async () => {
     try {
@@ -118,6 +134,10 @@ export const AppShell: React.FC = () => {
       if (authError) showToast(authError);
     }
   };
+
+  if (currentScreen === 'steadfast-game') {
+    return <SteadfastGame />;
+  }
 
   return (
     <div className="min-h-dvh w-full bg-[#EFECE6] text-slate-900 flex items-center justify-center lg:px-6 lg:py-4">
@@ -147,24 +167,29 @@ export const AppShell: React.FC = () => {
             <div className="py-2.5 border-b border-stone-200/70 flex items-center justify-between gap-2">
               <div className="min-w-0">
                 <p className="text-[11px] font-bold text-slate-800 truncate">
-                  {user ? user.email : 'Resident Cloud Sync'}
+                  {user ? user.email : 'Google Cloud Sync'}
                 </p>
                 <p className="text-[10px] text-stone-500 truncate">
-                  {user ? 'Signed in with Google' : 'Sign in to save across devices'}
+                  {user ? 'Signed in • Workspace Suite ready' : 'Sign in for Google Workspace Suite'}
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={handleAuthToggle}
-                className={`px-2.5 py-1.5 rounded-xl text-[11px] font-bold inline-flex items-center gap-1 shrink-0 transition cursor-pointer ${
-                  user
-                    ? 'bg-stone-100 hover:bg-stone-200 text-slate-700'
-                    : 'bg-[#244238] hover:bg-[#1B332B] text-white'
-                }`}
-              >
-                {user ? <LogOut className="w-3 h-3" /> : <LogIn className="w-3 h-3" />}
-                <span>{user ? 'Sign Out' : 'Sign In'}</span>
-              </button>
+              {user ? (
+                <button
+                  type="button"
+                  onClick={handleAuthToggle}
+                  className="px-2.5 py-1.5 rounded-xl text-[11px] font-bold inline-flex items-center gap-1 shrink-0 transition cursor-pointer bg-stone-100 hover:bg-stone-200 text-slate-700"
+                >
+                  <LogOut className="w-3 h-3" />
+                  <span>Sign Out</span>
+                </button>
+              ) : (
+                <GoogleSignInButton
+                  onClick={handleAuthToggle}
+                  compact
+                  label="Sign in"
+                  className="shrink-0"
+                />
+              )}
             </div>
 
             {/* Quick Navigation Actions */}

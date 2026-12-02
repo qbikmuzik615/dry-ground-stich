@@ -26,7 +26,7 @@ interface GroundedResourceResponse {
 }
 
 export const ResourcesGuide: React.FC = () => {
-  const { navigate, completedHowToSteps, toggleHowToStep, showToast } = useApp();
+  const { navigate, openWorkspaceTab, completedHowToSteps, toggleHowToStep, showToast } = useApp();
   const { apiFetch } = useAuth();
 
   const [activeTab, setActiveTab] = useState<'howto' | 'directory'>('howto');
@@ -164,6 +164,22 @@ export const ResourcesGuide: React.FC = () => {
                 Step-by-step handbook guide for IDs, SNAP, free 3-year WeGo Journey Pass, food
                 pantries, Uber WeGo Link, employment within 7 business days, and sponsors.
               </p>
+              <div className="mt-3 pt-2.5 border-t border-stone-100 flex items-center justify-between gap-2">
+                <button
+                  type="button"
+                  onClick={() => openWorkspaceTab('docs-gmail')}
+                  className="flex-1 py-2 px-3 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-[11px] font-bold text-center cursor-pointer"
+                >
+                  Resume Doc &amp; Gmail Job Toolkit
+                </button>
+                <button
+                  type="button"
+                  onClick={() => openWorkspaceTab('tasks-contacts')}
+                  className="px-3 py-2 rounded-xl bg-[#EAF0EB] hover:bg-[#DCE7DE] text-[#1B332B] text-[11px] font-bold cursor-pointer"
+                >
+                  Sync Tasks
+                </button>
+              </div>
             </section>
 
             {/* 10 Handbook Steps */}

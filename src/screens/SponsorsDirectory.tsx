@@ -1,15 +1,31 @@
 import React, { useState } from 'react';
 import { IOSStatusBar, SafeAvatar } from '../components/ScreenChrome';
+import {
+  WorkspaceConfirmModal,
+  type WorkspaceConfirmRequest,
+} from '../components/WorkspaceConfirmModal';
 import { ASSETS, SPONSORS_DATA } from '../data/mockData';
 import { useApp } from '../context/AppContext';
+import { useAuth } from '../context/AuthContext';
+import { createGoogleContact } from '../lib/workspaceSuiteApi';
 
 type SponsorFilter = 'all' | 'aa-na' | 'faith' | '5plus' | 'nashville';
 
 export const SponsorsDirectory: React.FC = () => {
-  const { navigate, requestedSponsors, toggleSponsorRequest, showToast } = useApp();
+  const {
+    navigate,
+    openWorkspaceTab,
+    requestedSponsors,
+    toggleSponsorRequest,
+    showToast,
+    recordWorkspaceExport,
+  } = useApp();
+  const { googleAccessToken } = useAuth();
   const [activeFilter, setActiveFilter] = useState<SponsorFilter>('all');
   const [search, setSearch] = useState('');
   const [showStoryModal, setShowStoryModal] = useState(false);
+  const [confirmContact, setConfirmContact] = useState<WorkspaceConfirmRequest | null>(null);
+  const [savingContact, setSavingContact] = useState(false);
 
   const filters: { id: SponsorFilter; label: string }[] = [
     { id: 'all', label: 'All (14)' },
@@ -295,13 +311,53 @@ export const SponsorsDirectory: React.FC = () => {
                       </span>
                       <span>{requested ? 'Requested' : 'Request Connection'}</span>
                     </button>
+                    <button
+                      type="button"
+                      aria-label={`Save ${sp.name} to Google Contacts`}
+                      onClick={() => {
+                        if (!googleAccessToken) {
+                          showToast('Sign in with Google to save sponsors to Google Contacts');
+                          openWorkspaceTab('tasks-contacts');
+                          return;
+                        }
+                        const parts = sp.name.trim().split(/\s+/);
+                        setConfirmContact({
+                          title: `Save ${sp.name} to Google Contacts?`,
+                          description: `Adds ${sp.name} (${sp.role} — ${sp.affiliation}) to your Google Contacts directory.`,
+                          targetName: `${sp.name} • ${sp.role}`,
+                          confirmLabel: 'Save Contact',
+                          onConfirm: async () => {
+                            const saved = await createGoogleContact(googleAccessToken, {
+                              givenName: parts[0],
+                              familyName: parts.slice(1).join(' '),
+                              title: sp.role,
+                              organization: 'Dry Ground Recovery Network',
+                              notes: `${sp.affiliation}${sp.schedule ? ` • ${sp.schedule}` : ''}`,
+                            });
+                            recordWorkspaceExport({
+                              provider: 'google_contacts',
+                              fileId: saved.resourceName,
+                              fileName: saved.displayName,
+                              webViewLink: 'https://contacts.google.com/',
+                              exportType: 'Sponsor Saved to Contacts',
+                              rowCount: 1,
+                            });
+                            showToast(`${sp.name} saved to Google Contacts!`);
+                          },
+                        });
+                      }}
+                      className="px-3 py-3 rounded-xl bg-surface-container text-primary hover:bg-surface-container-high active:scale-[0.98] text-xs font-bold transition-all shrink-0 inline-flex items-center gap-1 cursor-pointer"
+                    >
+                      <span className="material-symbols-outlined text-[16px]">contacts</span>
+                      <span>Save</span>
+                    </button>
                     {sp.hasStory && (
                       <button
                         type="button"
                         onClick={() => setShowStoryModal(true)}
-                        className="story-btn px-4 py-3 rounded-xl bg-surface-container text-secondary hover:bg-surface-container-high active:scale-[0.98] font-title-md text-title-md transition-all shrink-0"
+                        className="story-btn px-3.5 py-3 rounded-xl bg-surface-container text-secondary hover:bg-surface-container-high active:scale-[0.98] font-title-md text-title-md transition-all shrink-0"
                       >
-                        View Story
+                        Story
                       </button>
                     )}
                   </div>
@@ -456,6 +512,23 @@ export const SponsorsDirectory: React.FC = () => {
           </div>
         </div>
       )}
+      <WorkspaceConfirmModal
+        request={confirmContact}
+        busy={savingContact}
+        onCancel={() => setConfirmContact(null)}
+        onConfirm={async () => {
+          if (!confirmContact) return;
+          setSavingContact(true);
+          try {
+            await confirmContact.onConfirm();
+          } catch (err) {
+            showToast(err instanceof Error ? err.message : 'Unable to save contact.');
+          } finally {
+            setSavingContact(false);
+            setConfirmContact(null);
+          }
+        }}
+      />
     </div>
   );
 };

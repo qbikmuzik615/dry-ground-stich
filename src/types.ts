@@ -7,6 +7,8 @@ export type ScreenId =
   | 'resources-guide'
   | 'requests-feedback'
   | 'admin-dashboard'
+  | 'curfew-ua-ops'
+  | 'workspace-sync'
   | 'life-goals'
   | 'intake-rules'
   | 'notifications'
@@ -16,7 +18,9 @@ export type ScreenId =
   | 'meetings-finder'
   | 'media-library'
   | 'messaging'
-  | 'community-chores';
+  | 'community-chores'
+  | 'calendar-view'
+  | 'steadfast-game';
 
 export type TransitionType = 'push' | 'push_back' | 'slide_up' | 'none';
 
@@ -144,4 +148,72 @@ export interface AudioTrack {
   hasWorkbook?: boolean;
   artworkVariant: 'emblem' | 'river' | 'journal' | 'sanctuary' | 'sunrise';
   notesSummary: string;
+}
+
+export interface CurfewMusterEntry {
+  id: string;
+  residentName: string;
+  initials: string;
+  house: 'Creekside' | 'Whitaker' | 'Benzing';
+  roomBed: string;
+  cleanDays: number;
+  checkInTime: string;
+  method: 'Keycard QR Scan' | 'Manager Visual' | 'Geo-Fence ETA Ping' | 'Approved Pass';
+  status: 'pending' | 'excused_pass' | 'verified_present';
+  notes: string;
+  verifiedBy?: string;
+}
+
+export interface UaScreenEntry {
+  id: string;
+  residentName: string;
+  initials: string;
+  house: 'Creekside' | 'Whitaker' | 'Benzing';
+  panelType: string;
+  specimenTempF: number;
+  result: 'pending_specimen' | 'cleared_negative' | 'presumptive_lab_sent' | 'lab_confirmed';
+  staffInitials: string;
+  loggedAt: string;
+  notes: string;
+}
+
+export type WorkspaceTabId =
+  | 'meet-calendar'
+  | 'chat-rides'
+  | 'intake-forms'
+  | 'docs-gmail'
+  | 'tasks-contacts'
+  | 'sheets-drive';
+
+export type WorkspaceProvider =
+  | 'google_sheets'
+  | 'google_drive'
+  | 'google_docs'
+  | 'google_forms'
+  | 'google_meet'
+  | 'gmail'
+  | 'google_calendar'
+  | 'google_tasks'
+  | 'google_chat'
+  | 'google_contacts';
+
+export interface WorkspaceExportRecord {
+  id: string;
+  provider: WorkspaceProvider;
+  fileId: string;
+  fileName: string;
+  webViewLink: string;
+  exportType: string;
+  rowCount: number;
+  createdAtLabel: string;
+}
+
+export interface GameScoreRecord {
+  id: string;
+  score: number;
+  lanterns: number;
+  hazardsCalmed: number;
+  milestoneLabel: string;
+  outcome: 'VICTORY' | 'GAME_OVER';
+  createdAtLabel: string;
 }

@@ -54,6 +54,13 @@ export const SCREENS_META: ScreenMeta[] = [
     theme: 'dark',
   },
   {
+    id: 'steadfast-game',
+    title: 'Steadfast Harbor — Urge-Surfing Focus Game',
+    shortTitle: 'Steadfast Harbor',
+    category: 'AI & Recovery',
+    theme: 'dark',
+  },
+  {
     id: 'daily-checkin',
     title: 'Dry Ground Recovery - Daily Check-In & 16 Weekly Questions',
     shortTitle: 'Daily Check-In',
@@ -103,6 +110,13 @@ export const SCREENS_META: ScreenMeta[] = [
     theme: 'light',
   },
   {
+    id: 'calendar-view',
+    title: 'Dry Ground Recovery - House & Recovery Calendar',
+    shortTitle: 'House Calendar',
+    category: 'Community & Support',
+    theme: 'light',
+  },
+  {
     id: 'meetings-finder',
     title: 'Dry Ground Recovery - Meetings Finder & Live NA/AA Map',
     shortTitle: 'Meetings & Map',
@@ -141,6 +155,20 @@ export const SCREENS_META: ScreenMeta[] = [
     id: 'admin-dashboard',
     title: 'Dry Ground Recovery - House Overview (Admin & Staff)',
     shortTitle: 'House Overview (Admin)',
+    category: 'Staff Operations',
+    theme: 'light',
+  },
+  {
+    id: 'curfew-ua-ops',
+    title: 'Curfew Muster & 12-Panel Rapid UA Screening',
+    shortTitle: 'Curfew & UA Ops',
+    category: 'Staff Operations',
+    theme: 'dark',
+  },
+  {
+    id: 'workspace-sync',
+    title: 'Google Workspace Suite (Meet, Chat, Forms, Docs, Gmail, Tasks, Contacts, Sheets & Drive)',
+    shortTitle: 'Workspace Suite',
     category: 'Staff Operations',
     theme: 'light',
   },
