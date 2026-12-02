@@ -20,7 +20,52 @@ export type ScreenId =
   | 'messaging'
   | 'community-chores'
   | 'calendar-view'
+  | 'reports-finance'
   | 'steadfast-game';
+
+export type UserRole = 'resident' | 'house_manager' | 'admin';
+
+export type AppThemeMode = 'clean-light' | 'modern-dark' | 'wellness-earth';
+
+export interface ManagedResidentRecord {
+  id: string;
+  formResponseId?: string;
+  initials: string;
+  name: string;
+  email: string;
+  phone: string;
+  venmoHandle: string;
+  house: 'Creekside' | 'Whitaker' | 'Benzing';
+  bedNumber: string;
+  cleanDate: string;
+  fellowship: 'NA' | 'AA' | 'CA' | 'SMART';
+  emergencyContact: string;
+  employmentNotes: string;
+  rulesSigned: boolean;
+  status: 'Active' | 'Intake' | 'Alumni';
+  meetingsThisWeek: number;
+  meetingsRequired: number;
+  weeklyRate: number;
+  balanceDue: number;
+  lastPaymentDate: string;
+  lastPaymentMethod: 'Venmo' | 'Cash App' | 'Zelle' | 'Check' | 'Card';
+  source: 'in_app' | 'google_forms';
+  intakeSubmittedAt: string;
+}
+
+export interface PaymentTransaction {
+  id: string;
+  residentId: string;
+  residentName: string;
+  house: 'Creekside' | 'Whitaker' | 'Benzing';
+  amount: number;
+  method: 'Venmo' | 'Cash App' | 'Zelle' | 'Check' | 'Card';
+  referenceCode: string;
+  status: 'paid' | 'pending' | 'overdue';
+  periodLabel: string;
+  recordedAt: string;
+  receiptSentVia: Array<'in_app' | 'sms' | 'gmail'>;
+}
 
 export type TransitionType = 'push' | 'push_back' | 'slide_up' | 'none';
 

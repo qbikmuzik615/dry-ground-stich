@@ -3,11 +3,14 @@ import {
   INITIAL_CHORE_STEPS,
   INITIAL_HABITS,
   INITIAL_LIFE_GOALS,
+  INITIAL_MANAGED_RESIDENTS,
   INITIAL_NOTIFICATIONS,
   INITIAL_THREADS,
+  INITIAL_TRANSACTIONS,
   SCREENS_META,
 } from '../data/mockData';
 import {
+  AppThemeMode,
   ChatThread,
   ChoreStep,
   CurfewMusterEntry,
@@ -15,11 +18,14 @@ import {
   HabitItem,
   HouseAnnouncementItem,
   LifeGoalCardData,
+  ManagedResidentRecord,
   NotificationItem,
+  PaymentTransaction,
   ResidentRequestItem,
   ScreenId,
   TransitionType,
   UaScreenEntry,
+  UserRole,
   WorkspaceExportRecord,
   WorkspaceTabId,
 } from '../types';
@@ -38,6 +44,13 @@ import {
   syncUserProfileToFirestore,
   updateCurfewStatusInFirestore,
 } from '../lib/firestoreSync';
+import type { ParsedFormResponse } from '../lib/workspaceSuiteApi';
+import { dryGroundAudio } from '../utils/audioEngine';
+import {
+  getDefaultScreenForRole,
+  makeInitials,
+  mapGoogleFormResponseToResident,
+} from '../utils/operationsLogic';
 import type { AttendanceEntry } from '../utils/recoveryLogic';
 import { useAuth } from './AuthContext';
 
@@ -52,6 +65,16 @@ export interface CheckInRecord {
 }
 
 interface AppContextValue {
+  // Role, Login, Theme & Audio
+  activeRole: UserRole;
+  isLoggedIn: boolean;
+  loginAsRole: (role: UserRole) => void;
+  logoutToLogin: () => void;
+  themeMode: AppThemeMode;
+  setThemeMode: (mode: AppThemeMode) => void;
+  soundEnabled: boolean;
+  toggleSoundEnabled: () => void;
+
   currentScreen: ScreenId;
   transition: TransitionType;
   history: ScreenId[];
@@ -147,13 +170,50 @@ interface AppContextValue {
 
   gameScores: GameScoreRecord[];
   recordGameScore: (record: Omit<GameScoreRecord, 'id' | 'createdAtLabel'>) => void;
+
+  // Connected Operations: Residents Roster, Google Forms Pipeline & Financial/Venmo Ledger
+  residents: ManagedResidentRecord[];
+  transactions: PaymentTransaction[];
+  addResidentIntake: (params: {
+    name: string;
+    house: 'Creekside' | 'Whitaker' | 'Benzing';
+    email?: string;
+    phone?: string;
+    venmoHandle?: string;
+    fellowship?: 'NA' | 'AA' | 'CA' | 'SMART';
+    emergencyContact?: string;
+    employmentNotes?: string;
+  }) => void;
+  ingestGoogleFormResponses: (responses: ParsedFormResponse[]) => {
+    addedCount: number;
+    skippedCount: number;
+  };
+  recordPayment: (params: {
+    residentId: string;
+    transactionId?: string;
+    amount: number;
+    method: PaymentTransaction['method'];
+    referenceCode: string;
+    periodLabel?: string;
+    sendInAppReceipt?: boolean;
+  }) => void;
+  sendPaymentNotification: (params: {
+    residentId: string;
+    transactionId?: string;
+    channel: 'in_app' | 'sms' | 'gmail';
+    type: 'receipt' | 'reminder';
+    title: string;
+    body: string;
+  }) => void;
 }
 
 const AppContext = createContext<AppContextValue | null>(null);
 
-const STORAGE_KEY = 'dry_ground_recovery_state_v2';
+const STORAGE_KEY = 'dry_ground_recovery_state_v3';
 
 interface PersistedState {
+  themeMode: AppThemeMode;
+  soundEnabled: boolean;
   rulesSigned: boolean;
   signatureName: string;
   rulesAgreed: boolean;
@@ -176,6 +236,8 @@ interface PersistedState {
   uaScreens: UaScreenEntry[];
   workspaceExports: WorkspaceExportRecord[];
   gameScores: GameScoreRecord[];
+  residents: ManagedResidentRecord[];
+  transactions: PaymentTransaction[];
 }
 
 const DEFAULT_CHECKIN: CheckInRecord = {
@@ -377,6 +439,8 @@ function loadInitialState(): PersistedState {
     if (raw) {
       const parsed = JSON.parse(raw);
       return {
+        themeMode: parsed.themeMode ?? 'clean-light',
+        soundEnabled: parsed.soundEnabled ?? true,
         rulesSigned: parsed.rulesSigned ?? false,
         signatureName: parsed.signatureName ?? 'Jordan Davis',
         rulesAgreed: parsed.rulesAgreed ?? true,
@@ -399,12 +463,16 @@ function loadInitialState(): PersistedState {
         uaScreens: parsed.uaScreens ?? INITIAL_UA_SCREENS,
         workspaceExports: parsed.workspaceExports ?? [],
         gameScores: parsed.gameScores ?? [],
+        residents: parsed.residents ?? INITIAL_MANAGED_RESIDENTS,
+        transactions: parsed.transactions ?? INITIAL_TRANSACTIONS,
       };
     }
   } catch {
     // ignore storage errors
   }
   return {
+    themeMode: 'clean-light',
+    soundEnabled: true,
     rulesSigned: false,
     signatureName: 'Jordan Davis',
     rulesAgreed: true,
@@ -427,31 +495,61 @@ function loadInitialState(): PersistedState {
     uaScreens: INITIAL_UA_SCREENS,
     workspaceExports: [],
     gameScores: [],
+    residents: INITIAL_MANAGED_RESIDENTS,
+    transactions: INITIAL_TRANSACTIONS,
   };
 }
 
-function getInitialScreen(): ScreenId {
+function getInitialBootParams(): {
+  role: UserRole;
+  loggedIn: boolean;
+  screen: ScreenId;
+  themeOverride?: AppThemeMode;
+} {
   try {
     const params = new URLSearchParams(window.location.search);
-    const requested = params.get('screen');
-    if (requested && SCREENS_META.some((s) => s.id === requested)) {
-      return requested as ScreenId;
-    }
+    const rawRole = params.get('role');
+    const role: UserRole =
+      rawRole === 'admin' || rawRole === 'house_manager' || rawRole === 'resident'
+        ? rawRole
+        : 'resident';
+    const rawScreen = params.get('screen');
+    const validScreen =
+      rawScreen && SCREENS_META.some((s) => s.id === rawScreen)
+        ? (rawScreen as ScreenId)
+        : undefined;
+    const rawTheme = params.get('theme');
+    const themeOverride: AppThemeMode | undefined =
+      rawTheme === 'clean-light' || rawTheme === 'modern-dark' || rawTheme === 'wellness-earth'
+        ? rawTheme
+        : undefined;
+    const autostart = params.get('autostart') === '1' || Boolean(validScreen) || Boolean(rawRole);
+    return {
+      role,
+      loggedIn: autostart,
+      screen: validScreen ?? getDefaultScreenForRole(role),
+      themeOverride,
+    };
   } catch {
-    // ignore URL errors
+    return { role: 'resident', loggedIn: false, screen: 'resident-home' };
   }
-  return 'approach-1-home';
 }
 
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { user, apiFetch } = useAuth();
-  const [currentScreen, setCurrentScreen] = useState<ScreenId>(getInitialScreen);
+  const [boot] = useState(getInitialBootParams);
+  const [activeRole, setActiveRole] = useState<UserRole>(boot.role);
+  const [isLoggedIn, setIsLoggedIn] = useState<boolean>(boot.loggedIn);
+  const [currentScreen, setCurrentScreen] = useState<ScreenId>(boot.screen);
   const [transition, setTransition] = useState<TransitionType>('none');
-  const [history, setHistory] = useState<ScreenId[]>(() => [getInitialScreen()]);
-  const [workspaceTab, setWorkspaceTab] = useState<WorkspaceTabId>('meet-calendar');
+  const [history, setHistory] = useState<ScreenId[]>(() => [boot.screen]);
+  const [workspaceTab, setWorkspaceTab] = useState<WorkspaceTabId>('intake-forms');
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
-  const [state, setState] = useState<PersistedState>(loadInitialState);
+  const [state, setState] = useState<PersistedState>(() => {
+    const initial = loadInitialState();
+    return boot.themeOverride ? { ...initial, themeMode: boot.themeOverride } : initial;
+  });
 
   useEffect(() => {
     try {
@@ -460,6 +558,22 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       // ignore storage quota errors
     }
   }, [state]);
+
+  // Apply 3-mode global theme class and data attribute to documentElement
+  useEffect(() => {
+    const root = document.documentElement;
+    root.setAttribute('data-theme', state.themeMode);
+    if (state.themeMode === 'modern-dark') {
+      root.classList.add('dark');
+    } else {
+      root.classList.remove('dark');
+    }
+  }, [state.themeMode]);
+
+  // Keep Web Audio engine mute state synced with app header toggle
+  useEffect(() => {
+    dryGroundAudio.setMuted(!state.soundEnabled);
+  }, [state.soundEnabled]);
 
   // Hydrate resident records from Cloud SQL when signed in with Google
   useEffect(() => {
@@ -632,30 +746,66 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     return () => clearTimeout(t);
   }, [toastMessage]);
 
+  const loginAsRole = useCallback((role: UserRole) => {
+    const defaultScreen = getDefaultScreenForRole(role);
+    setActiveRole(role);
+    setIsLoggedIn(true);
+    setTransition('none');
+    setCurrentScreen(defaultScreen);
+    setHistory([defaultScreen]);
+    dryGroundAudio.playChime('tap');
+  }, []);
+
+  const logoutToLogin = useCallback(() => {
+    dryGroundAudio.stopAll();
+    setIsLoggedIn(false);
+  }, []);
+
+  const setThemeMode = useCallback((mode: AppThemeMode) => {
+    setState((s) => ({ ...s, themeMode: mode }));
+    dryGroundAudio.playChime('tap');
+  }, []);
+
+  const toggleSoundEnabled = useCallback(() => {
+    setState((s) => {
+      const next = !s.soundEnabled;
+      dryGroundAudio.setMuted(!next);
+      if (next) {
+        dryGroundAudio.playChime('tap');
+      }
+      return { ...s, soundEnabled: next };
+    });
+  }, []);
+
   const navigate = useCallback((screen: ScreenId, trans: TransitionType = 'push') => {
     setTransition(trans);
     setCurrentScreen(screen);
     setHistory((prev) => (prev[prev.length - 1] === screen ? prev : [...prev.slice(-14), screen]));
   }, []);
 
-  const goBack = useCallback((fallback: ScreenId = 'approach-1-home') => {
-    setTransition('push_back');
-    setHistory((prev) => {
-      if (prev.length > 1) {
-        const next = prev.slice(0, -1);
-        setCurrentScreen(next[next.length - 1]);
-        return next;
-      }
-      setCurrentScreen(fallback);
-      return [fallback];
-    });
-  }, []);
+  const goBack = useCallback(
+    (fallback?: ScreenId) => {
+      const safeFallback = fallback ?? getDefaultScreenForRole(activeRole);
+      setTransition('push_back');
+      setHistory((prev) => {
+        if (prev.length > 1) {
+          const next = prev.slice(0, -1);
+          setCurrentScreen(next[next.length - 1]);
+          return next;
+        }
+        setCurrentScreen(safeFallback);
+        return [safeFallback];
+      });
+    },
+    [activeRole]
+  );
 
   const resetNavigation = useCallback(() => {
+    const home = getDefaultScreenForRole(activeRole);
     setTransition('none');
-    setCurrentScreen('approach-1-home');
-    setHistory(['approach-1-home']);
-  }, []);
+    setCurrentScreen(home);
+    setHistory([home]);
+  }, [activeRole]);
 
   const openWorkspaceTab = useCallback(
     (tab: WorkspaceTabId) => {
@@ -670,7 +820,17 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const completeRulesSigning = () => {
     const signedName = state.signatureName.trim() || 'Jordan Davis';
-    setState((s) => ({ ...s, rulesSigned: true, signatureName: signedName }));
+    setState((s) => ({
+      ...s,
+      rulesSigned: true,
+      signatureName: signedName,
+      residents: s.residents.map((r) =>
+        r.id === 'res-jordan' || r.name.toLowerCase() === signedName.toLowerCase()
+          ? { ...r, rulesSigned: true, status: 'Active' }
+          : r
+      ),
+    }));
+    dryGroundAudio.playChime('success');
     showToast('House Rules & Agreement electronically signed');
     if (user) {
       apiFetch('/api/resident/rules-sign', {
@@ -1202,9 +1362,244 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     [user]
   );
 
+  const addResidentIntake: AppContextValue['addResidentIntake'] = (params) => {
+    const cleanName = params.name.trim();
+    if (!cleanName) return;
+    const slug = cleanName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    const id = `res-${Date.now()}`;
+    const today = new Date().toISOString().slice(0, 10);
+    const newResident: ManagedResidentRecord = {
+      id,
+      initials: makeInitials(cleanName),
+      name: cleanName,
+      email: params.email?.trim() || `${slug || 'resident'}@dryground.org`,
+      phone: params.phone?.trim() || '(615) 555-0140',
+      venmoHandle: params.venmoHandle?.trim() || `@${slug || 'resident'}-nash`,
+      house: params.house,
+      bedNumber: params.house === 'Creekside' ? 'Rm 204 • Bed B' : params.house === 'Whitaker' ? 'Rm 203 • Bed A' : 'Rm 109 • Bed B',
+      cleanDate: today,
+      fellowship: params.fellowship || 'NA',
+      emergencyContact: params.emergencyContact?.trim() || 'Pending verification',
+      employmentNotes: params.employmentNotes?.trim() || 'Orientation scheduled this week',
+      rulesSigned: false,
+      status: 'Intake',
+      meetingsThisWeek: 0,
+      meetingsRequired: 5,
+      weeklyRate: 175,
+      balanceDue: 350,
+      lastPaymentDate: 'Pending move-in',
+      lastPaymentMethod: 'Venmo',
+      source: 'in_app',
+      intakeSubmittedAt: today,
+    };
+    const initialInvoice: PaymentTransaction = {
+      id: `tx-intake-${Date.now()}`,
+      residentId: id,
+      residentName: cleanName,
+      house: params.house,
+      amount: 350,
+      method: 'Venmo',
+      referenceCode: `INT-${String(Date.now()).slice(-4)}`,
+      status: 'pending',
+      periodLabel: 'Move-In Fee + Week 1 Bed Rent',
+      recordedAt: today,
+      receiptSentVia: [],
+    };
+    setState((s) => ({
+      ...s,
+      residents: [newResident, ...s.residents],
+      transactions: [initialInvoice, ...s.transactions],
+    }));
+    dryGroundAudio.playChime('success');
+    showToast(`Started intake & $350 move-in billing for ${cleanName} (${params.house})`);
+  };
+
+  const ingestGoogleFormResponses: AppContextValue['ingestGoogleFormResponses'] = (responses) => {
+    let addedCount = 0;
+    let skippedCount = 0;
+    const existingIds = new Set(
+      state.residents.map((r) => r.formResponseId).filter((v): v is string => Boolean(v))
+    );
+    const newResidents: ManagedResidentRecord[] = [];
+    const newInvoices: PaymentTransaction[] = [];
+
+    for (const resp of responses) {
+      if (existingIds.has(resp.responseId)) {
+        skippedCount += 1;
+        continue;
+      }
+      const { resident, initialInvoice } = mapGoogleFormResponseToResident(resp);
+      existingIds.add(resp.responseId);
+      newResidents.push(resident);
+      newInvoices.push(initialInvoice);
+      addedCount += 1;
+    }
+
+    if (addedCount > 0) {
+      setState((s) => ({
+        ...s,
+        residents: [...newResidents, ...s.residents],
+        transactions: [...newInvoices, ...s.transactions],
+        notifications: [
+          {
+            id: `n-gform-${Date.now()}`,
+            category: 'House Notices',
+            title: `Google Forms Intake Synced (${addedCount} new)`,
+            body: `Populated ${newResidents.map((r) => `${r.name} (${r.house})`).join(', ')} into Admin Roster, Occupancy Reports, and Venmo Rent Ledger.`,
+            timeAgo: 'Just now',
+            unread: true,
+            isToday: true,
+            tag: 'Google Forms Sync',
+          },
+          ...s.notifications,
+        ],
+      }));
+      dryGroundAudio.playChime('success');
+      showToast(
+        `Synced ${addedCount} Google Form applicant(s) into Roster, Reports & Venmo Ledger`
+      );
+    } else {
+      showToast('All loaded Google Form responses are already synced to the app.');
+    }
+
+    return { addedCount, skippedCount };
+  };
+
+  const recordPayment: AppContextValue['recordPayment'] = (params) => {
+    const today = new Date().toISOString().slice(0, 10);
+    const cleanRef =
+      params.referenceCode.trim() || `${params.method.slice(0, 3).toUpperCase()}-${String(Date.now()).slice(-5)}`;
+    const resident = state.residents.find((r) => r.id === params.residentId);
+    if (!resident) return;
+
+    setState((s) => {
+      const nextResidents = s.residents.map((r) =>
+        r.id === params.residentId
+          ? {
+              ...r,
+              balanceDue: Math.max(0, r.balanceDue - params.amount),
+              lastPaymentDate: today,
+              lastPaymentMethod: params.method,
+              status: r.status === 'Intake' && r.rulesSigned ? 'Active' : r.status,
+            }
+          : r
+      );
+
+      let matchedExisting = false;
+      const updatedTx = s.transactions.map((t) => {
+        if (params.transactionId && t.id === params.transactionId) {
+          matchedExisting = true;
+          return {
+            ...t,
+            amount: params.amount,
+            method: params.method,
+            referenceCode: cleanRef,
+            status: 'paid' as const,
+            recordedAt: today,
+            receiptSentVia: params.sendInAppReceipt
+              ? Array.from(new Set([...t.receiptSentVia, 'in_app' as const]))
+              : t.receiptSentVia,
+          };
+        }
+        return t;
+      });
+
+      const finalTransactions: PaymentTransaction[] = matchedExisting
+        ? updatedTx
+        : [
+            {
+              id: `tx-paid-${Date.now()}`,
+              residentId: resident.id,
+              residentName: resident.name,
+              house: resident.house,
+              amount: params.amount,
+              method: params.method,
+              referenceCode: cleanRef,
+              status: 'paid',
+              periodLabel: params.periodLabel || 'Weekly Housing Rent',
+              recordedAt: today,
+              receiptSentVia: params.sendInAppReceipt ? ['in_app'] : [],
+            },
+            ...updatedTx,
+          ];
+
+      const nextNotifications = params.sendInAppReceipt
+        ? [
+            {
+              id: `n-pay-${Date.now()}`,
+              category: 'House Notices' as const,
+              title: `Payment Receipt — $${params.amount.toFixed(2)} (${params.method})`,
+              body: `Received $${params.amount.toFixed(2)} from ${resident.name} (${resident.house}) • Ref ${cleanRef}. Balance updated.`,
+              timeAgo: 'Just now',
+              unread: true,
+              isToday: true,
+              tag: 'Payment Receipt',
+            },
+            ...s.notifications,
+          ]
+        : s.notifications;
+
+      return {
+        ...s,
+        residents: nextResidents,
+        transactions: finalTransactions,
+        notifications: nextNotifications,
+      };
+    });
+
+    dryGroundAudio.playChime('payment');
+    showToast(`Recorded $${params.amount.toFixed(2)} ${params.method} payment for ${resident.name}`);
+  };
+
+  const sendPaymentNotification: AppContextValue['sendPaymentNotification'] = (params) => {
+    setState((s) => ({
+      ...s,
+      notifications: [
+        {
+          id: `n-fin-${Date.now()}`,
+          category: 'House Notices',
+          title: params.title,
+          body: params.body,
+          timeAgo: 'Just now',
+          unread: true,
+          isToday: true,
+          tag:
+            params.type === 'receipt'
+              ? `Receipt (${params.channel.toUpperCase()})`
+              : `Balance Reminder (${params.channel.toUpperCase()})`,
+        },
+        ...s.notifications,
+      ],
+      transactions: params.transactionId
+        ? s.transactions.map((t) =>
+            t.id === params.transactionId
+              ? {
+                  ...t,
+                  receiptSentVia: Array.from(new Set([...t.receiptSentVia, params.channel])),
+                }
+              : t
+          )
+        : s.transactions,
+    }));
+    dryGroundAudio.playChime('success');
+    showToast(
+      params.type === 'receipt'
+        ? `Payment receipt logged & sent via ${params.channel.toUpperCase()}`
+        : `Past-due reminder sent via ${params.channel.toUpperCase()}`
+    );
+  };
+
   return (
     <AppContext.Provider
       value={{
+        activeRole,
+        isLoggedIn,
+        loginAsRole,
+        logoutToLogin,
+        themeMode: state.themeMode,
+        setThemeMode,
+        soundEnabled: state.soundEnabled,
+        toggleSoundEnabled,
         currentScreen,
         transition,
         history,
@@ -1268,6 +1663,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         recordWorkspaceExport,
         gameScores: state.gameScores,
         recordGameScore,
+        residents: state.residents,
+        transactions: state.transactions,
+        addResidentIntake,
+        ingestGoogleFormResponses,
+        recordPayment,
+        sendPaymentNotification,
       }}
     >
       {children}

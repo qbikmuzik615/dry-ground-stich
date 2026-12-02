@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   /* Core Brand Sage & Forest Palette */
@@ -28,7 +29,7 @@
   --color-sand-200: #ECE2DA;
   --color-sand-300: #DECFC2;
 
-  /* Earth Wellness Palette (Approach 3) */
+  /* Earth Wellness Palette */
   --color-earth-50: #F8F9F6;
   --color-earth-100: #EFF3EE;
   --color-earth-200: #DDE6DC;
@@ -40,7 +41,7 @@
   --color-earth-800: #1F3229;
   --color-earth-900: #15221C;
 
-  /* Approach 1 Midnight & Approach 2 Violet */
+  /* Midnight & Portal Accents */
   --color-midnight: #0b0f17;
   --color-midnight-surface: #131b26;
   --color-midnight-light: #1b2535;
@@ -51,7 +52,7 @@
   --color-portal-600: #7c3aed;
   --color-portal-700: #6d28d9;
 
-  /* Material 3 Wellness Design Tokens (Chores, Goals, Life Goals, Media, Messaging, Sponsors) */
+  /* Semantic Surface & Content Tokens (dynamically themed below) */
   --color-surface-bright: #faf9f6;
   --color-surface: #faf9f6;
   --color-surface-dim: #dbdad7;
@@ -120,12 +121,227 @@
   --shadow-elevated: 0 14px 34px -4px rgba(29, 53, 42, 0.12);
 }
 
+/* ============================================================================
+   3 Global Theme Modes: Clean Light, Modern Dark, Wellness Earth
+   ============================================================================ */
+:root,
+[data-theme="clean-light"] {
+  --dg-canvas: #F8FAFC;
+  --dg-surface: #FFFFFF;
+  --dg-surface-muted: #F1F5F9;
+  --dg-border: #E2E8F0;
+  --dg-text: #0F172A;
+  --dg-text-muted: #475569;
+  --dg-sidebar: #FFFFFF;
+  --dg-sidebar-text: #1E293B;
+  --dg-accent: #102E24;
+  --dg-accent-fg: #FFFFFF;
+  --dg-accent-soft: #E6F2EC;
+}
+
+[data-theme="wellness-earth"] {
+  --dg-canvas: #F5F1E8;
+  --dg-surface: #FCFBF7;
+  --dg-surface-muted: #ECE6D9;
+  --dg-border: #DED5C3;
+  --dg-text: #1E2E24;
+  --dg-text-muted: #526358;
+  --dg-sidebar: #163026;
+  --dg-sidebar-text: #ECF5F0;
+  --dg-accent: #2A4A3B;
+  --dg-accent-fg: #FFFFFF;
+  --dg-accent-soft: #E5EFE8;
+
+  --color-surface-bright: #f5f1e8;
+  --color-surface: #f5f1e8;
+  --color-surface-container-lowest: #fcfbf7;
+  --color-surface-container-low: #f2ece0;
+  --color-surface-container: #ebe4d5;
+  --color-surface-container-high: #e2dac9;
+  --color-surface-container-highest: #d8ceba;
+  --color-background: #f5f1e8;
+  --color-on-surface: #1e2e24;
+  --color-on-surface-variant: #4c5d52;
+  --color-primary: #2a4a3b;
+  --color-secondary: #476856;
+}
+
+[data-theme="modern-dark"] {
+  --dg-canvas: #0B111B;
+  --dg-surface: #121B29;
+  --dg-surface-muted: #1A2638;
+  --dg-border: #25344A;
+  --dg-text: #F1F5F9;
+  --dg-text-muted: #94A3B8;
+  --dg-sidebar: #0E1622;
+  --dg-sidebar-text: #E2E8F0;
+  --dg-accent: #10B981;
+  --dg-accent-fg: #041A12;
+  --dg-accent-soft: rgba(16, 185, 129, 0.14);
+
+  --color-surface-bright: #0b111b;
+  --color-surface: #0b111b;
+  --color-surface-dim: #070b12;
+  --color-surface-variant: #1e2a3b;
+  --color-surface-container-lowest: #121b29;
+  --color-surface-container-low: #162131;
+  --color-surface-container: #1b283b;
+  --color-surface-container-high: #223147;
+  --color-surface-container-highest: #2b3d57;
+  --color-background: #0b111b;
+  --color-on-surface: #f1f5f9;
+  --color-on-surface-variant: #94a3b8;
+  --color-on-background: #f1f5f9;
+  --color-outline: #64748b;
+  --color-outline-variant: #334155;
+  --color-primary: #10b981;
+  --color-primary-container: #064e3b;
+  --color-on-primary: #041a12;
+  --color-on-primary-container: #a7f3d0;
+  --color-primary-fixed: #064e3b;
+  --color-on-primary-fixed: #d1fae5;
+  --color-secondary: #34d399;
+  --color-secondary-container: #065f46;
+  --color-on-secondary-container: #d1fae5;
+}
+
 @layer base {
   body {
     font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    background-color: var(--dg-canvas);
+    color: var(--dg-text);
     -webkit-font-smoothing: antialiased;
     -webkit-tap-highlight-color: transparent;
   }
+}
+
+/* Harmonize legacy light screen containers when Modern Dark or Wellness Earth is active */
+[data-theme="modern-dark"] .dg-screen-stage {
+  background-color: var(--dg-canvas);
+  color: var(--dg-text);
+}
+[data-theme="modern-dark"] .dg-screen-stage .bg-\[\#FAF8F5\],
+[data-theme="modern-dark"] .dg-screen-stage .bg-\[\#F6F3EC\],
+[data-theme="modern-dark"] .dg-screen-stage .bg-\[\#FAF8F4\],
+[data-theme="modern-dark"] .dg-screen-stage .bg-\[\#F7F5EE\],
+[data-theme="modern-dark"] .dg-screen-stage .bg-\[\#F8F9F6\],
+[data-theme="modern-dark"] .dg-screen-stage .bg-sand-50 {
+  background-color: #0b111b;
+  color: #f1f5f9;
+}
+[data-theme="modern-dark"] .dg-screen-stage .bg-white,
+[data-theme="modern-dark"] .dg-screen-stage .bg-white\/95,
+[data-theme="modern-dark"] .dg-screen-stage .bg-white\/90 {
+  background-color: #121b29;
+  color: #f1f5f9;
+}
+[data-theme="modern-dark"] .dg-screen-stage .bg-stone-50,
+[data-theme="modern-dark"] .dg-screen-stage .bg-stone-100,
+[data-theme="modern-dark"] .dg-screen-stage .bg-\[\#EAF0EB\],
+[data-theme="modern-dark"] .dg-screen-stage .bg-\[\#EEF3EF\],
+[data-theme="modern-dark"] .dg-screen-stage .bg-\[\#F6EAE2\],
+[data-theme="modern-dark"] .dg-screen-stage .bg-\[\#EEEBF4\] {
+  background-color: #1a2638;
+  color: #e2e8f0;
+}
+[data-theme="modern-dark"] .dg-screen-stage .text-slate-900,
+[data-theme="modern-dark"] .dg-screen-stage .text-slate-800,
+[data-theme="modern-dark"] .dg-screen-stage .text-slate-700,
+[data-theme="modern-dark"] .dg-screen-stage .text-\[\#102E24\],
+[data-theme="modern-dark"] .dg-screen-stage .text-\[\#244238\],
+[data-theme="modern-dark"] .dg-screen-stage .text-brand-900,
+[data-theme="modern-dark"] .dg-screen-stage .text-brand-800 {
+  color: #f1f5f9;
+}
+[data-theme="modern-dark"] .dg-screen-stage .text-stone-600,
+[data-theme="modern-dark"] .dg-screen-stage .text-stone-500,
+[data-theme="modern-dark"] .dg-screen-stage .text-slate-600,
+[data-theme="modern-dark"] .dg-screen-stage .text-slate-500 {
+  color: #94a3b8;
+}
+[data-theme="modern-dark"] .dg-screen-stage .border-stone-200,
+[data-theme="modern-dark"] .dg-screen-stage .border-stone-200\/80,
+[data-theme="modern-dark"] .dg-screen-stage .border-stone-200\/90,
+[data-theme="modern-dark"] .dg-screen-stage .border-slate-200,
+[data-theme="modern-dark"] .dg-screen-stage .border-\[\#D8E5DB\],
+[data-theme="modern-dark"] .dg-screen-stage .border-\[\#EAD5C8\],
+[data-theme="modern-dark"] .dg-screen-stage .border-\[\#DDD7EA\] {
+  border-color: #25344a;
+}
+
+[data-theme="wellness-earth"] .dg-screen-stage .bg-\[\#FAF8F5\],
+[data-theme="wellness-earth"] .dg-screen-stage .bg-\[\#F6F3EC\] {
+  background-color: #f5f1e8;
+}
+[data-theme="wellness-earth"] .dg-screen-stage .bg-white {
+  background-color: #fcfbf7;
+}
+[data-theme="clean-light"] .dg-screen-stage .bg-\[\#FAF8F5\],
+[data-theme="clean-light"] .dg-screen-stage .bg-\[\#F6F3EC\] {
+  background-color: #f8fafc;
+}
+/* Harmonize previously hardcoded dark screens when Clean Light or Wellness Earth is active */
+[data-theme="clean-light"] .dg-screen-stage .bg-\[\#0B1218\],
+[data-theme="clean-light"] .dg-screen-stage .bg-\[\#080c13\],
+[data-theme="clean-light"] .dg-screen-stage .bg-ambient-mesh,
+[data-theme="clean-light"] .dg-screen-stage .bg-slate-950 {
+  background-color: #f8fafc;
+  background-image: none;
+  color: #0f172a;
+}
+[data-theme="wellness-earth"] .dg-screen-stage .bg-\[\#0B1218\],
+[data-theme="wellness-earth"] .dg-screen-stage .bg-\[\#080c13\],
+[data-theme="wellness-earth"] .dg-screen-stage .bg-ambient-mesh,
+[data-theme="wellness-earth"] .dg-screen-stage .bg-slate-950 {
+  background-color: #f5f1e8;
+  background-image: none;
+  color: #1e2e24;
+}
+[data-theme="clean-light"] .dg-screen-stage .bg-\[\#131D28\],
+[data-theme="clean-light"] .dg-screen-stage .bg-slate-900,
+[data-theme="clean-light"] .dg-screen-stage .bg-slate-900\/90,
+[data-theme="clean-light"] .dg-screen-stage .glass-card-dark {
+  background-color: #ffffff;
+  background-image: none;
+  border-color: #e2e8f0;
+  color: #0f172a;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+[data-theme="wellness-earth"] .dg-screen-stage .bg-\[\#131D28\],
+[data-theme="wellness-earth"] .dg-screen-stage .bg-slate-900,
+[data-theme="wellness-earth"] .dg-screen-stage .bg-slate-900\/90,
+[data-theme="wellness-earth"] .dg-screen-stage .glass-card-dark {
+  background-color: #fcfbf7;
+  background-image: none;
+  border-color: #ded5c3;
+  color: #1e2e24;
+  box-shadow: 0 1px 3px rgba(30, 46, 36, 0.06);
+}
+[data-theme="clean-light"] .dg-screen-stage .bg-slate-900\/70,
+[data-theme="clean-light"] .dg-screen-stage .bg-slate-800\/70,
+[data-theme="clean-light"] .dg-screen-stage .bg-slate-800 {
+  background-color: #f1f5f9;
+  color: #0f172a;
+}
+[data-theme="wellness-earth"] .dg-screen-stage .bg-slate-900\/70,
+[data-theme="wellness-earth"] .dg-screen-stage .bg-slate-800\/70,
+[data-theme="wellness-earth"] .dg-screen-stage .bg-slate-800 {
+  background-color: #ece6d9;
+  color: #1e2e24;
+}
+[data-theme="clean-light"] .dg-screen-stage .dg-adaptive-dark .text-white,
+[data-theme="clean-light"] .dg-screen-stage .dg-adaptive-dark .text-slate-100,
+[data-theme="clean-light"] .dg-screen-stage .dg-adaptive-dark .text-slate-200,
+[data-theme="wellness-earth"] .dg-screen-stage .dg-adaptive-dark .text-white,
+[data-theme="wellness-earth"] .dg-screen-stage .dg-adaptive-dark .text-slate-100,
+[data-theme="wellness-earth"] .dg-screen-stage .dg-adaptive-dark .text-slate-200 {
+  color: var(--dg-text);
+}
+[data-theme="clean-light"] .dg-screen-stage .dg-adaptive-dark .text-slate-300,
+[data-theme="clean-light"] .dg-screen-stage .dg-adaptive-dark .text-slate-400,
+[data-theme="wellness-earth"] .dg-screen-stage .dg-adaptive-dark .text-slate-300,
+[data-theme="wellness-earth"] .dg-screen-stage .dg-adaptive-dark .text-slate-400 {
+  color: var(--dg-text-muted);
 }
 
 /* Custom typography utility classes matching Stitch M3 specs */

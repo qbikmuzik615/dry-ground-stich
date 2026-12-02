@@ -1,10 +1,17 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { DryGroundLogo, IOSStatusBar } from '../components/ScreenChrome';
 import { AUDIO_TRACKS } from '../data/mockData';
 import { useApp } from '../context/AppContext';
 import { AudioTrack } from '../types';
+import { dryGroundAudio, type AmbientMood } from '../utils/audioEngine';
 
 type MediaCategory = 'All Audio' | AudioTrack['category'];
+
+function getMoodForTrack(track: AudioTrack): AmbientMood {
+  if (track.artworkVariant === 'sunrise') return 'sunrise';
+  if (track.category === 'Guided Meditations' || track.artworkVariant === 'river') return 'calm';
+  return 'warm';
+}
 
 const TrackArtwork: React.FC<{ variant: AudioTrack['artworkVariant'] }> = ({ variant }) => {
   if (variant === 'emblem') {
@@ -86,7 +93,10 @@ export const MediaLibrary: React.FC = () => {
   const [category, setCategory] = useState<MediaCategory>('All Audio');
   const [bookmarksOnly, setBookmarksOnly] = useState(false);
   const [activeTrackId, setActiveTrackId] = useState<string>('hero-step1');
-  const [isPlaying, setIsPlaying] = useState<boolean>(true);
+  const [isPlaying, setIsPlaying] = useState<boolean>(false);
+  const [voiceEnabled, setVoiceEnabled] = useState<boolean>(true);
+  const [ambientEnabled, setAmbientEnabled] = useState<boolean>(true);
+  const [volume, setVolume] = useState<number>(0.65);
   const [elapsedSec, setElapsedSec] = useState<number>(1455);
   const [notesTrack, setNotesTrack] = useState<AudioTrack | null>(null);
   const [sleepTimerMin, setSleepTimerMin] = useState<number | null>(null);
@@ -95,6 +105,31 @@ export const MediaLibrary: React.FC = () => {
   const heroTrack = AUDIO_TRACKS.find((t) => t.id === activeTrackId) ?? AUDIO_TRACKS[0];
   const progressPct = Math.min(100, Math.round((elapsedSec / heroTrack.durationSec) * 100));
 
+  const startRealPlayback = useCallback(
+    (track: AudioTrack, useAmbient: boolean, useVoice: boolean, vol: number) => {
+      dryGroundAudio.setVolume(vol);
+      if (useAmbient) {
+        dryGroundAudio.startAmbient(getMoodForTrack(track));
+      } else {
+        dryGroundAudio.stopAmbient();
+      }
+      if (useVoice) {
+        const spokenScript = `${track.title}. ${track.speaker}. ${track.notesSummary}`;
+        dryGroundAudio.speakScript(spokenScript);
+      } else {
+        dryGroundAudio.stopSpeech();
+      }
+    },
+    []
+  );
+
+  // Stop audio cleanly if user leaves Media Library
+  useEffect(() => {
+    return () => {
+      dryGroundAudio.stopAll();
+    };
+  }, []);
+
   useEffect(() => {
     if (!isPlaying) return;
     const id = setInterval(() => {
@@ -102,6 +137,16 @@ export const MediaLibrary: React.FC = () => {
     }, 1000);
     return () => clearInterval(id);
   }, [isPlaying, heroTrack.durationSec]);
+
+  const handleTogglePlay = () => {
+    if (isPlaying) {
+      dryGroundAudio.stopAll();
+      setIsPlaying(false);
+    } else {
+      startRealPlayback(heroTrack, ambientEnabled, voiceEnabled, volume);
+      setIsPlaying(true);
+    }
+  };
 
   const categories: MediaCategory[] = [
     'All Audio',
@@ -128,7 +173,8 @@ export const MediaLibrary: React.FC = () => {
     setActiveTrackId(track.id);
     setElapsedSec(Math.round((track.listenedPercent / 100) * track.durationSec));
     setIsPlaying(true);
-    showToast(`Playing: ${track.title}`);
+    startRealPlayback(track, ambientEnabled, voiceEnabled, volume);
+    showToast(`Playing audio: ${track.title}`);
   };
 
   return (
@@ -142,8 +188,8 @@ export const MediaLibrary: React.FC = () => {
             <button
               type="button"
               aria-label="Go back"
-              onClick={() => navigate('approach-1-home', 'push_back')}
-              className="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface active:scale-95 transition-transform"
+              onClick={() => navigate('resident-home', 'push_back')}
+              className="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface active:scale-95 transition-transform cursor-pointer"
             >
               <span className="material-symbols-outlined text-[20px]">arrow_back</span>
             </button>
@@ -310,9 +356,10 @@ export const MediaLibrary: React.FC = () => {
                 </button>
                 <button
                   type="button"
+                  data-testid="media-play-toggle"
                   aria-label={isPlaying ? 'Pause playback' : 'Play playback'}
-                  onClick={() => setIsPlaying((p) => !p)}
-                  className="w-12 h-12 rounded-full bg-surface-container-lowest text-primary shadow-md flex items-center justify-center active:scale-95 transition-transform"
+                  onClick={handleTogglePlay}
+                  className="w-12 h-12 rounded-full bg-surface-container-lowest text-primary shadow-md flex items-center justify-center active:scale-95 transition-transform cursor-pointer"
                 >
                   <span className="material-symbols-outlined material-symbols-filled text-[28px]">
                     {isPlaying ? 'pause' : 'play_arrow'}
@@ -346,6 +393,66 @@ export const MediaLibrary: React.FC = () => {
                   {downloadedAudio.includes(heroTrack.id) ? 'download_done' : 'file_download'}
                 </span>
               </button>
+            </div>
+
+            {/* Real Audio Engine Controls: Ambient Soundscape, Voice Narration & Volume */}
+            <div className="relative z-10 mt-3 pt-3 border-t border-white/15 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    const next = !ambientEnabled;
+                    setAmbientEnabled(next);
+                    if (isPlaying) {
+                      if (next) dryGroundAudio.startAmbient(getMoodForTrack(heroTrack));
+                      else dryGroundAudio.stopAmbient();
+                    }
+                  }}
+                  className={`px-2.5 py-1 rounded-lg font-semibold transition cursor-pointer ${
+                    ambientEnabled ? 'bg-white/20 text-white' : 'bg-white/5 text-white/60'
+                  }`}
+                >
+                  Soundscape: {ambientEnabled ? 'On' : 'Off'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const next = !voiceEnabled;
+                    setVoiceEnabled(next);
+                    if (isPlaying) {
+                      if (next) {
+                        dryGroundAudio.speakScript(
+                          `${heroTrack.title}. ${heroTrack.speaker}. ${heroTrack.notesSummary}`
+                        );
+                      } else {
+                        dryGroundAudio.stopSpeech();
+                      }
+                    }
+                  }}
+                  className={`px-2.5 py-1 rounded-lg font-semibold transition cursor-pointer ${
+                    voiceEnabled ? 'bg-white/20 text-white' : 'bg-white/5 text-white/60'
+                  }`}
+                >
+                  Voice Narration: {voiceEnabled ? 'On' : 'Off'}
+                </button>
+              </div>
+              <label className="flex items-center gap-2 text-white/90">
+                <span>Vol</span>
+                <input
+                  type="range"
+                  min={0}
+                  max={1}
+                  step={0.05}
+                  aria-label="Audio volume"
+                  value={volume}
+                  onChange={(e) => {
+                    const v = Number(e.target.value);
+                    setVolume(v);
+                    dryGroundAudio.setVolume(v);
+                  }}
+                  className="w-20 accent-emerald-300"
+                />
+              </label>
             </div>
           </div>
         </div>

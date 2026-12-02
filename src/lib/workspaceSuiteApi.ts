@@ -310,7 +310,7 @@ export interface ParsedFormResponse {
   responseId: string;
   submittedAt: string;
   respondentEmail: string;
-  answers: Array<{ questionId: string; value: string }>;
+  answers: Array<{ questionId: string; question?: string; value: string }>;
 }
 
 export function parseGoogleFormResponses(raw: {
