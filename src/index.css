@@ -126,10 +126,10 @@
    ============================================================================ */
 :root,
 [data-theme="clean-light"] {
-  --dg-canvas: #F8FAFC;
+  --dg-canvas: #F6F8FA;
   --dg-surface: #FFFFFF;
   --dg-surface-muted: #F1F5F9;
-  --dg-border: #E2E8F0;
+  --dg-border: rgba(15, 23, 42, 0.08);
   --dg-text: #0F172A;
   --dg-text-muted: #475569;
   --dg-sidebar: #FFFFFF;
@@ -137,58 +137,76 @@
   --dg-accent: #102E24;
   --dg-accent-fg: #FFFFFF;
   --dg-accent-soft: #E6F2EC;
+  --dg-glass: rgba(255, 255, 255, 0.86);
+  --dg-shadow-card: 0 10px 30px -12px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.03);
+  --dg-shadow-elevated: 0 20px 44px -14px rgba(16, 46, 36, 0.18), 0 4px 12px -2px rgba(15, 23, 42, 0.06);
+  --dg-ring-track: #E2ECE6;
+  --dg-ring-fill: #1D4D3B;
+  --dg-terracotta: #C76348;
 }
 
 [data-theme="wellness-earth"] {
-  --dg-canvas: #F5F1E8;
-  --dg-surface: #FCFBF7;
-  --dg-surface-muted: #ECE6D9;
-  --dg-border: #DED5C3;
-  --dg-text: #1E2E24;
+  --dg-canvas: #F4EFE6;
+  --dg-surface: #FDFBF7;
+  --dg-surface-muted: #EDE6D8;
+  --dg-border: rgba(42, 74, 59, 0.12);
+  --dg-text: #1D2E25;
   --dg-text-muted: #526358;
-  --dg-sidebar: #163026;
+  --dg-sidebar: #162E24;
   --dg-sidebar-text: #ECF5F0;
   --dg-accent: #2A4A3B;
   --dg-accent-fg: #FFFFFF;
-  --dg-accent-soft: #E5EFE8;
+  --dg-accent-soft: #E4EEE7;
+  --dg-glass: rgba(253, 251, 247, 0.88);
+  --dg-shadow-card: 0 12px 32px -12px rgba(42, 74, 59, 0.11), 0 2px 6px -1px rgba(42, 74, 59, 0.04);
+  --dg-shadow-elevated: 0 20px 44px -12px rgba(29, 53, 42, 0.22), 0 4px 12px -2px rgba(29, 53, 42, 0.08);
+  --dg-ring-track: #E2DACB;
+  --dg-ring-fill: #3D624F;
+  --dg-terracotta: #C76348;
 
-  --color-surface-bright: #f5f1e8;
-  --color-surface: #f5f1e8;
-  --color-surface-container-lowest: #fcfbf7;
+  --color-surface-bright: #f4efe6;
+  --color-surface: #f4efe6;
+  --color-surface-container-lowest: #fdfbf7;
   --color-surface-container-low: #f2ece0;
   --color-surface-container: #ebe4d5;
   --color-surface-container-high: #e2dac9;
   --color-surface-container-highest: #d8ceba;
-  --color-background: #f5f1e8;
-  --color-on-surface: #1e2e24;
+  --color-background: #f4efe6;
+  --color-on-surface: #1d2e25;
   --color-on-surface-variant: #4c5d52;
   --color-primary: #2a4a3b;
   --color-secondary: #476856;
 }
 
 [data-theme="modern-dark"] {
-  --dg-canvas: #0B111B;
-  --dg-surface: #121B29;
-  --dg-surface-muted: #1A2638;
-  --dg-border: #25344A;
+  --dg-canvas: #090E16;
+  --dg-surface: #111A27;
+  --dg-surface-muted: #182334;
+  --dg-border: rgba(148, 163, 184, 0.14);
   --dg-text: #F1F5F9;
   --dg-text-muted: #94A3B8;
-  --dg-sidebar: #0E1622;
+  --dg-sidebar: #0D1521;
   --dg-sidebar-text: #E2E8F0;
   --dg-accent: #10B981;
   --dg-accent-fg: #041A12;
-  --dg-accent-soft: rgba(16, 185, 129, 0.14);
+  --dg-accent-soft: rgba(16, 185, 129, 0.15);
+  --dg-glass: rgba(17, 26, 39, 0.84);
+  --dg-shadow-card: 0 14px 36px -12px rgba(0, 0, 0, 0.52), inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+  --dg-shadow-elevated: 0 22px 50px -12px rgba(0, 0, 0, 0.72), inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+  --dg-ring-track: rgba(148, 163, 184, 0.16);
+  --dg-ring-fill: #34D399;
+  --dg-terracotta: #F08A6C;
 
-  --color-surface-bright: #0b111b;
-  --color-surface: #0b111b;
-  --color-surface-dim: #070b12;
+  --color-surface-bright: #090e16;
+  --color-surface: #090e16;
+  --color-surface-dim: #06090f;
   --color-surface-variant: #1e2a3b;
-  --color-surface-container-lowest: #121b29;
-  --color-surface-container-low: #162131;
-  --color-surface-container: #1b283b;
+  --color-surface-container-lowest: #111a27;
+  --color-surface-container-low: #152030;
+  --color-surface-container: #1a273a;
   --color-surface-container-high: #223147;
   --color-surface-container-highest: #2b3d57;
-  --color-background: #0b111b;
+  --color-background: #090e16;
   --color-on-surface: #f1f5f9;
   --color-on-surface-variant: #94a3b8;
   --color-on-background: #f1f5f9;
@@ -213,6 +231,23 @@
     -webkit-font-smoothing: antialiased;
     -webkit-tap-highlight-color: transparent;
   }
+}
+
+.dg-card {
+  background-color: var(--dg-surface);
+  border: 1px solid var(--dg-border);
+  box-shadow: var(--dg-shadow-card);
+}
+
+.dg-tactile {
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 200ms ease, border-color 180ms ease;
+}
+.dg-tactile:active {
+  transform: scale(0.985);
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 /* Harmonize legacy light screen containers when Modern Dark or Wellness Earth is active */
